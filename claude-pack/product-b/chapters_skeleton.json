@@ -1,0 +1,298 @@
+[
+ [
+  0,
+  "AI Automation Pack \u2014 FREE in Full"
+ ],
+ [
+  6,
+  "20 AI Automations for Small Business"
+ ],
+ [
+  7,
+  "What this book is (and is not)"
+ ],
+ [
+  10,
+  "How to use this playbook"
+ ],
+ [
+  12,
+  "Chapter 1: The four tools you'll use"
+ ],
+ [
+  17,
+  "Chapter 2: The five rules of automation that doesn't"
+ ],
+ [
+  19,
+  "Chapter 3: Privacy and safety basics"
+ ],
+ [
+  21,
+  "Automation 1: Email triage, start the day knowing what"
+ ],
+ [
+  26,
+  "Automation 2: Draft replies in your voice"
+ ],
+ [
+  30,
+  "Automation 3: Meeting notes to summary and action items"
+ ],
+ [
+  34,
+  "Automation 4: Lead follow-up drafts that don't go stale"
+ ],
+ [
+  38,
+  "Automation 5: Instant new-lead response and CRM logging"
+ ],
+ [
+  43,
+  "Automation 6: Invoice reminders that chase politely so"
+ ],
+ [
+  48,
+  "Automation 7: Quote and proposal first drafts"
+ ],
+ [
+  52,
+  "Automation 8: One piece of content becomes a week of"
+ ],
+ [
+  57,
+  "Automation 9: Review replies in minutes, in your voice"
+ ],
+ [
+  61,
+  "Automation 10: An FAQ chatbot that answers from your"
+ ],
+ [
+  66,
+  "Automation 11: CRM data entry without the copying and"
+ ],
+ [
+  70,
+  "Automation 12: Scheduling and appointment reminders"
+ ],
+ [
+  74,
+  "Automation 13: Receipt and expense capture without the"
+ ],
+ [
+  78,
+  "Automation 14: A weekly business digest you actually"
+ ],
+ [
+  82,
+  "Automation 15: Support inbox sorting with drafted"
+ ],
+ [
+  87,
+  "Automation 16: A month of content ideas from your real"
+ ],
+ [
+  91,
+  "Automation 17: Job posts and applicant first-pass"
+ ],
+ [
+  95,
+  "Automation 18: Contract, subscription, and renewal"
+ ],
+ [
+  99,
+  "Automation 19: Turn reviews and finished jobs into"
+ ],
+ [
+  104,
+  "Automation 20: Your morning brief, calendar, tasks, and"
+ ],
+ [
+  108,
+  "Closing: Your first 30 days"
+ ],
+ [
+  132,
+  "Troubleshooting: the six failures everyone hits"
+ ],
+ [
+  136,
+  "Appendix: Tool comparison at a glance"
+ ],
+ [
+  139,
+  "Part 2 \u2014 Prompt and Template Vault"
+ ],
+ [
+  140,
+  "The companion to Automate the Busywork"
+ ],
+ [
+  141,
+  "Email and Communication (1-6)"
+ ],
+ [
+  147,
+  "Sales and Leads (7-12)"
+ ],
+ [
+  153,
+  "Money and Admin (13-18)"
+ ],
+ [
+  159,
+  "Content and Social (19-24)"
+ ],
+ [
+  164,
+  "Customers and Support (25-30)"
+ ],
+ [
+  169,
+  "Operations and Planning (31-36)"
+ ],
+ [
+  175,
+  "Marketing and Website (37-42)"
+ ],
+ [
+  181,
+  "Hiring and Team (43-46)"
+ ],
+ [
+  185,
+  "Learning and Decisions (47-50)"
+ ],
+ [
+  189,
+  "Part 2: The 10 Automation Recipe Cards"
+ ],
+ [
+  190,
+  "Recipe 1, New Lead Instant Response"
+ ],
+ [
+  193,
+  "Recipe 2, Invoice Reminder Ladder"
+ ],
+ [
+  196,
+  "Recipe 3, Meeting Notes Pipeline"
+ ],
+ [
+  199,
+  "Recipe 4, Review Alert and Draft Reply"
+ ],
+ [
+  201,
+  "Recipe 5, Quote Follow-Up Sequence"
+ ],
+ [
+  204,
+  "Recipe 6, Content Repurposing Queue"
+ ],
+ [
+  206,
+  "Recipe 7, FAQ Chatbot Feeder"
+ ],
+ [
+  209,
+  "Recipe 8, CRM Hygiene Sweep"
+ ],
+ [
+  212,
+  "Recipe 9, Appointment No-Show Rescue"
+ ],
+ [
+  215,
+  "Recipe 10, Friday Digest Builder"
+ ],
+ [
+  218,
+  "Part 3 \u2014 The Pro Course"
+ ],
+ [
+  219,
+  "The 147 dollars upsell to the AI Automation Starter Pack"
+ ],
+ [
+  223,
+  "Lesson 1.1: The Busywork Audit"
+ ],
+ [
+  228,
+  "Lesson 1.2: Choosing Your First Three"
+ ],
+ [
+  232,
+  "Lesson 1.3: Baselines and Honest Measurement"
+ ],
+ [
+  235,
+  "Lesson 2.1: Build Your Voice Profile"
+ ],
+ [
+  239,
+  "Lesson 2.2: Instruction Design, Prompts That Behave"
+ ],
+ [
+  243,
+  "Lesson 2.3: Quality Control, Trust, but Verify on a"
+ ],
+ [
+  247,
+  "Lesson 3.1: Zapier, Properly"
+ ],
+ [
+  251,
+  "Lesson 3.2: Make, for When You Outgrow Simple"
+ ],
+ [
+  255,
+  "Lesson 3.3: Webhooks, Forms, and the Plumbing Nobody"
+ ],
+ [
+  260,
+  "Lesson 4.1: The Lead Machine, End to End"
+ ],
+ [
+  264,
+  "Lesson 4.2: Support Systems That Sound Like You"
+ ],
+ [
+  269,
+  "Lesson 4.3: Reviews, Reputation, and the Content"
+ ],
+ [
+  273,
+  "Lesson 5.1: Money Systems, Invoices, Chasing, and Cash"
+ ],
+ [
+  277,
+  "Lesson 5.2: CRM as a System, Not a Spreadsheet You Feel"
+ ],
+ [
+  281,
+  "Lesson 5.3: Reporting and the Owner's Dashboard"
+ ],
+ [
+  285,
+  "Lesson 6.1: Testing, Errors, and the Art of Failing"
+ ],
+ [
+  290,
+  "Lesson 6.2: Privacy, Compliance, and Keeping Customer"
+ ],
+ [
+  294,
+  "Lesson 6.3: Scaling and the Weekly Habit"
+ ],
+ [
+  299,
+  "Appendix: Your Implementation Checklist"
+ ],
+ [
+  303,
+  "The Complete Pack \u2014 Free Here"
+ ]
+]
