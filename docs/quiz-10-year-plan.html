@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What's Your 10-Year Style? — A Build Your 10 Year Plan Quiz</title>
+<style>body{font-family:Georgia,serif;background:#0e0e1a;color:#e8e4d8;margin:0;padding:24px;line-height:1.55}main{max-width:640px;margin:0 auto}h1{font-size:26px;line-height:1.25}.sub{color:#b8b2a0}.q{margin:26px 0}.q h2{font-size:18px;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;background:#1a1a2e;color:#e8e4d8;border:1px solid #3a3a5e;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer}.opt:hover{border-color:#c9a227}.opt.sel{background:#2a2a4a;border-color:#c9a227}#result{display:none;background:#1a1a2e;border:1px solid #c9a227;border-radius:12px;padding:20px;margin-top:28px}#go{background:#c9a227;color:#12121f;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}small{color:#8a8578}</style></head><body><main>
+<h1>What's your 10-year style?</h1>
+<p class="sub">We simulated $500 down plus $150 every two weeks for 10 years — 10,000 possible decades for every plan, from plain index funds to 2x single-stock funds. The best plan is not the one with the biggest median. It is the one you can still hold in year seven of a bad decade. Answer 5 questions, find your style, and get the free sample with the full results table and a blank plan worksheet.</p>
+<div id="quiz"></div>
+<button id="go" style="display:none">Show my style</button>
+<div id="result"></div>
+<script>
+var Q=[
+ {q:"Your plan is down 30% in a bad year. You…",o:[["Hold. The deposits keep going — that was the deal I made with myself","steady"],["Hold, and feel fine. A cheaper decade is a better decade","growth"],["Check each of my companies — if the story holds, I hold","stocks"],["See a sale. If anything, I add","max"]]},
+ {q:"Pick the engine you trust most:",o:[["A bit of everything — the whole market, some dividends","steady"],["The Nasdaq-100 — big tech, no leverage","growth"],["A few great companies I actually believe in","stocks"],["Leveraged funds — 2x and 3x, aimed carefully","max"]]},
+ {q:"At year 10, what matters most?",o:[["Never finishing below what I put in","steady"],["Strong growth with swings I can sleep through","growth"],["Beating the index with names I chose on purpose","stocks"],["The highest number I can honestly reach — risk accepted","max"]]},
+ {q:"How hands-on do you want to be?",o:[["Set it and forget it — deposits on autopilot","steady"],["Check in a few times a year","growth"],["Follow my companies and rebalance at deposits","stocks"],["Actively manage weights — trimming winners is part of the plan","max"]]},
+ {q:"Honest answer: a 65% drawdown — your plan cut by two-thirds at the worst point. You…",o:[["Couldn't stay in. I know myself","steady"],["Would hate it, but the plan survives if the rules were written in advance","growth"],["Depends which names fell — I'd judge each one","stocks"],["Have already priced that in. That's the deal with leverage","max"]]}
+];
+var R={
+ steady:{t:"Your style: The Steady Indexer",d:"Your plans: Core Index (VOO 60 / QQQ 30 / SCHD 10) or a solo index fund. In 10,000 simulated decades on $39,500 contributed: median $80–95K, bad case $47–52K, drawdowns around 30%. Not the biggest numbers — the ones most people can actually hold for ten years."},
+ growth:{t:"Your style: The Growth Indexer",d:"Your plans: QQQ alone (median $115,079, bad case $56,506) or Index + Kicker — VOO 50 / QQQ 30 / TQQQ 20 (median $134,661, bad case $52,653, drawdown 42.8%). Growth with a rough-but-survivable ride, in one or two funds."},
+ stocks:{t:"Your style: The Stock Picker",d:"Your plans: Mega-Cap Stocks — NVDA 40 / MSFT 30 / AAPL 30 (median $359,912, bad case $113,334) — or AAPL/MSFT/TQQQ mixes (medians $258–343K). The strongest honest numbers in the study, if you can watch single names fall 40–50% and keep depositing."},
+ max:{t:"Your style: The Leveraged Maximizer",d:"Your plans: TQQQ-heavy mixes and the 2x single-stock funds (AAPU/MSFU/TQQQ). The biggest medians on paper — up to $618,926 in the extended run — with bad cases at or below contributions on the pure-leveraged plans and drawdowns of 57–79%. These plans only pay if you are still in them at year 10. Read the warnings in the sample twice."}
+};
+var scores={steady:0,growth:0,stocks:0,max:0}, picked={};
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var h=document.createElement('h2'); h.textContent=(qi+1)+'. '+item.q; d.appendChild(h);
+ item.o.forEach(function(o){
+   var b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+   b.onclick=function(){ picked[qi]=o[1]; var sib=d.querySelectorAll('.opt'); sib.forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); check(); };
+   d.appendChild(b);
+ });
+ quiz.appendChild(d);
+});
+function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
+document.getElementById('go').onclick=function(){
+ Object.values(picked).forEach(function(k){ scores[k]++; });
+ var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
+ var r=R[top], box=document.getElementById('result');
+ box.style.display='block';
+ box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Build Your 10 Year Plan</i> gives you the full results table for every simulated plan (medians, bad cases, drawdowns), the warnings that travel with the big numbers, and a blank plan worksheet to fill in for your style. Enter your email and it is yours:</p>' + FORMHTML;
+ box.scrollIntoView({behavior:'smooth'});
+};
+var FORMHTML = '<scr'+'ipt async data-uid="176fe8c78c" src="https://prateek-pannu.kit.com/176fe8c78c/index.js"></scr'+'ipt>';
+</script>
+<p><small>Educational material about long-term investing simulations. Simulations of past returns are not predictions and do not guarantee any outcome. Nothing here is financial advice; leveraged funds carry substantial risk, including possible loss of principal.</small></p>
+</main></body></html>
