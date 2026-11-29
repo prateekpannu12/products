@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Which Scene Should You Script First? — A Neville Goddard Imaginal Act Quiz</title>
+<style>body{font-family:Georgia,serif;background:#0e0e1a;color:#e8e4d8;margin:0;padding:24px;line-height:1.55}main{max-width:640px;margin:0 auto}h1{font-size:26px;line-height:1.25}.sub{color:#b8b2a0}.q{margin:26px 0}.q h2{font-size:18px;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;background:#1a1a2e;color:#e8e4d8;border:1px solid #3a3a5e;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer}.opt:hover{border-color:#c9a227}.opt.sel{background:#2a2a4a;border-color:#c9a227}#result{display:none;background:#1a1a2e;border:1px solid #c9a227;border-radius:12px;padding:20px;margin-top:28px}#go{background:#c9a227;color:#12121f;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}small{color:#8a8578}</style></head><body><main>
+<h1>Which scene should you script first?</h1>
+<p class="sub">Neville Goddard taught that one short imaginal act — a scene that implies your wish is already fulfilled — impressed nightly in the State Akin To Sleep, hardens into fact. Answer 5 questions and find the scene type your desire is asking for. Then get the free sample with the exact AI prompt to script it.</p>
+<div id="quiz"></div>
+<button id="go" style="display:none">Show my scene</button>
+<div id="result"></div>
+<script>
+var Q=[
+ {q:"A year from now, what do you most want to be different?",o:[["Money comes easily, and I feel calm about it","money"],["I am loved, chosen, and settled in a relationship","love"],["My work is recognised and well paid","career"],["I live in the home and place I keep picturing","home"],["I walk into any room calm and self-assured","self"]]},
+ {q:"When you picture it already true, where are you?",o:[["At my kitchen table, morning light, everything handled","money"],["At home with someone, an ordinary happy moment","love"],["At work, being thanked or congratulated","career"],["Inside the home I want, on an ordinary evening","home"],["Somewhere I used to feel small — and now I don't","self"]]},
+ {q:"What would prove to you that it has already happened?",o:[["A payment lands and I smile without surprise","money"],["A hand held, a laugh, an 'us' moment","love"],["'We're so glad you're here' — said to me","career"],["Keys, rooms, light — it's just where I live now","home"],["Someone treats me differently because of who I've become","self"]]},
+ {q:"Which feeling do you want as you fall asleep?",o:[["Quiet security — it's taken care of","money"],["Warmth — I am loved","love"],["Pride — I did it","career"],["Belonging — I'm home","home"],["Peace — I am enough","self"]]},
+ {q:"How have you mostly been approaching this desire?",o:[["Checking, worrying, doing the maths again","money"],["Waiting and wondering about someone","love"],["Working hard and hoping it gets noticed","career"],["Saving photos and listings of the life I want","home"],["Trying to fix myself first","self"]]}
+];
+var R={
+ money:{t:"Your scene: Money & Receiving",d:"Script a small, ordinary moment that implies money already flows to you calmly — a notification, a balance, a bill paid without a thought. Not the winning moment. The ordinary one after it."},
+ love:{t:"Your scene: Love & Relationship",d:"Script a settled domestic moment that implies the relationship already exists — never the chase, never the meeting. The quiet proof of 'us'."},
+ career:{t:"Your scene: Career & Recognition",d:"Script the moment just after the recognition — the handshake, the words, the feeling of belonging — as if it happened this morning."},
+ home:{t:"Your scene: Home & Life",d:"Script one ordinary evening inside the home you want — sounds, light, smells — as if you have lived there for years."},
+ self:{t:"Your scene: Confidence & Self-Concept",d:"Script a moment where someone responds to you differently because of who you have become. You are not becoming. In the scene, you already are."}
+};
+var scores={money:0,love:0,career:0,home:0,self:0}, picked={};
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var h=document.createElement('h2'); h.textContent=(qi+1)+'. '+item.q; d.appendChild(h);
+ item.o.forEach(function(o){
+   var b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+   b.onclick=function(){ picked[qi]=o[1]; var sib=d.querySelectorAll('.opt'); sib.forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); check(); };
+   d.appendChild(b);
+ });
+ quiz.appendChild(d);
+});
+function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
+document.getElementById('go').onclick=function(){
+ Object.values(picked).forEach(function(k){ scores[k]++; });
+ var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
+ var r=R[top], box=document.getElementById('result');
+ box.style.display='block';
+ box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Script Your Scene</i> gives you the exact AI prompt for your scene type, a worked example, and the nightly SATS practice. Enter your email and it is yours:</p>' + FORMHTML;
+ box.scrollIntoView({behavior:'smooth'});
+};
+var FORMHTML = '<scr'+'ipt async data-uid="b350c8259f" src="https://prateek-pannu.kit.com/b350c8259f/index.js"></scr'+'ipt>';
+</script>
+<p><small>Educational material on a spiritual practice. Nothing here guarantees any outcome; your results are your own.</small></p>
+</main></body></html>
