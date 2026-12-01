@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What's Your Home Missing? — A Home Finds Quiz</title>
+<style>body{font-family:Georgia,serif;background:#0e0e1a;color:#e8e4d8;margin:0;padding:24px;line-height:1.55}main{max-width:640px;margin:0 auto}h1{font-size:26px;line-height:1.25}.sub{color:#b8b2a0}.q{margin:26px 0}.q h2{font-size:18px;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;background:#1a1a2e;color:#e8e4d8;border:1px solid #3a3a5e;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer}.opt:hover{border-color:#c9a227}.opt.sel{background:#2a2a4a;border-color:#c9a227}#result{display:none;background:#1a1a2e;border:1px solid #c9a227;border-radius:12px;padding:20px;margin-top:28px}#result a{color:#e8c85a}#go{background:#c9a227;color:#12121f;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}small{color:#8a8578}</style></head><body><main>
+<h1>What's your home missing?</h1>
+<p class="sub">Most homes don't need a renovation — they need two or three small things that change how a room feels. Answer 5 questions and get matched to your home-finds type, plus a free copy of <i>The Home Finds Guide</i>: our four favourite finds with what they actually do, who they're for, and the honest limitation nobody puts in the ads.</p>
+<div id="quiz"></div>
+<button id="go" style="display:none">Show me what my home is missing</button>
+<div id="result"></div>
+<script>
+var Q=[
+ {q:"Which room bugs you the most right now?",o:[["The bedroom — it feels flat and I don't unwind in it","calm"],["The living room — it's fine, just boring","glow"],["Every room after dark — the lighting is harsh","glow"],["The bathroom and kitchen — cleaning them is a battle","tidy"]]},
+ {q:"It's 9 p.m. What do you wish your space did better?",o:[["Felt calmer — help me switch off","calm"],["Looked like those cosy rooms I keep saving","glow"],["Smelled amazing the second I walk in","calm"],["Stayed clean without me thinking about it","tidy"]]},
+ {q:"A friend walks in. What reaction do you secretly want?",o:[["\"Whoa — what is THAT?\"","wow"],["\"Your place feels so relaxing\"","calm"],["\"It looks like a boutique hotel in here\"","glow"],["\"How is your place always this tidy?\"","tidy"]]},
+ {q:"Pick a small luxury:",o:[["Falling asleep under a ceiling full of stars","glow"],["A plant that floats and slowly spins in mid-air","wow"],["A warm flame glow with a scent that fills the room","calm"],["A gadget that scrubs the shower for me","tidy"]]},
+ {q:"Be honest — what's your budget mood for home stuff?",o:[["Small treats that make a big difference","glow"],["One statement piece people remember","wow"],["Whatever makes evenings feel better","calm"],["Only things that save me real time","tidy"]]}
+];
+var R={
+ glow:{t:"Your type: Glow-Up Lighting",d:"Your home's problem isn't the furniture — it's the light. Harsh overhead lighting makes every room feel flat, and two small lamps fix more than a new sofa would. Your matches: the <b>Galaxy Star Projector</b> (turns a bedroom ceiling into a moving nebula — ambient light, not reading light) and the <b>Sunset Projection Lamp</b> (a warm golden-hour gradient on any wall; purely decorative, and that's the point).",links:[["Galaxy Star Projector on Amazon.ca","https://www.amazon.ca/s?k=galaxy+star+projector+astronaut"],["Sunset Projection Lamp on Amazon.ca","https://www.amazon.ca/s?k=sunset+projection+lamp"]]},
+ calm:{t:"Your type: The Calm Corner",d:"You don't need a bigger home — you need one corner that tells your nervous system the day is over. Your hero match: the <b>Flame Aroma Diffuser</b> — an ultrasonic diffuser with a realistic flame-effect glow that scents a room while looking like a tiny fireplace. Honest note: it's a small tank, so it needs refilling every few hours of use. Pair it with the Galaxy Star Projector below and the corner is complete.",links:[["Flame Aroma Diffuser on Amazon.ca","https://www.amazon.ca/s?k=flame+aroma+diffuser"],["Galaxy Star Projector on Amazon.ca","https://www.amazon.ca/s?k=galaxy+star+projector+astronaut"]]},
+ wow:{t:"Your type: The Wow Factor",d:"You want the piece people point at. Your match: the <b>Levitating Plant Pot</b> — a magnetic planter that floats and slowly rotates above its base, so the plant gets light from every side. Honest note: it's small, and balancing it the first time takes a minute of patience — then it just hovers there, quietly showing off. The Sunset Lamp is your supporting act.",links:[["Levitating Plant Pot on Amazon.ca","https://www.amazon.ca/s?k=levitating+plant+pot"],["Sunset Projection Lamp on Amazon.ca","https://www.amazon.ca/s?k=sunset+projection+lamp"]]},
+ tidy:{t:"Your type: Clever & Tidy",d:"Your home doesn't need more decor — it needs fewer chores. Your matches are the workhorses: an <b>Electric Spin Scrubber</b> (a cordless brush that does the shower and grout work your arm hates — it still needs you to guide it, but the scrubbing force is its job) and <b>Motion-Sensor Lights</b> for hallways, stairs and under cabinets, so the small trips stop being fumbling trips.",links:[["Electric Spin Scrubber on Amazon.ca","https://www.amazon.ca/s?k=electric+spin+scrubber"],["Motion Sensor Lights on Amazon.ca","https://www.amazon.ca/s?k=motion+sensor+lights+indoor+rechargeable"]]}
+};
+var picked={}, scores={glow:0,calm:0,wow:0,tidy:0}, quiz=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var h=document.createElement('h2'); h.textContent=(qi+1)+'. '+item.q; d.appendChild(h);
+ item.o.forEach(function(o){
+  var b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+  b.onclick=function(){ picked[qi]=o[1]; var sib=d.querySelectorAll('.opt'); sib.forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); check(); };
+  d.appendChild(b);
+ });
+ quiz.appendChild(d);
+});
+function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
+document.getElementById('go').onclick=function(){
+ Object.values(picked).forEach(function(k){ scores[k]++; });
+ var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
+ var r=R[top], box=document.getElementById('result');
+ box.style.display='block';
+ var linksHtml=r.links.map(function(l){ return '<p>→ <a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a></p>'; }).join('');
+ box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p>'+linksHtml+'<p><b>Get the free guide</b> — <i>The Home Finds Guide</i> covers all four hero finds (star projector, flame diffuser, sunset lamp, levitating pot) with what each one actually does, who it suits, and the honest limitation. Enter your email and it is yours:</p>' + FORMHTML;
+ box.scrollIntoView({behavior:'smooth'});
+};
+var FORMHTML = '<scr'+'ipt async data-uid="baef43a99c" src="https://prateek-pannu.kit.com/baef43a99c/index.js"></scr'+'ipt>';
+</script>
+<p><small>Product links go to Amazon.ca; check the listing for the current price, availability and details, which change often. Forever AI showcases products with AI-generated videos and does not claim to have tested every item — read recent buyer reviews on the listing before you buy. Nothing on this page is sponsored by Amazon or the manufacturers.</small></p>
+</main><script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
