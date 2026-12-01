@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Where Does Your Day Go? — An AI Automation Quiz</title>
+<style>body{font-family:Georgia,serif;background:#0e0e1a;color:#e8e4d8;margin:0;padding:24px;line-height:1.55}main{max-width:640px;margin:0 auto}h1{font-size:26px;line-height:1.25}.sub{color:#b8b2a0}.q{margin:26px 0}.q h2{font-size:18px;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;background:#1a1a2e;color:#e8e4d8;border:1px solid #3a3a5e;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer}.opt:hover{border-color:#c9a227}.opt.sel{background:#2a2a4a;border-color:#c9a227}#result{display:none;background:#1a1a2e;border:1px solid #c9a227;border-radius:12px;padding:20px;margin-top:28px}#go{background:#c9a227;color:#12121f;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}small{color:#8a8578}</style></head><body><main>
+<h1>Where does your day actually go?</h1>
+<p class="sub">Most owners don't lose their evenings to one big job — they lose them to the same small jobs, repeated: the inbox, the follow-ups that never went out, the reviews sitting unanswered, the admin nobody sees. Answer 5 questions, find your biggest time drain, and get a free sample with 3 complete automations from <i>Automate the Busywork</i> — the exact setups and copy-paste prompts, not teasers.</p>
+<div id="quiz"></div>
+<button id="go" style="display:none">Show my biggest time drain</button>
+<div id="result"></div>
+<script>
+var Q=[
+ {q:"Your day starts with email. What's true?",o:[["40+ unread, and the first hour is gone before real work starts","inbox"],["It's fine — the leaks are later in the day","leads"],["I batch it, but client messages still slip through","inbox"],["Email is handled. It's everything after that eats me alive","admin"]]},
+ {q:"A good lead enquired last week and never replied to your quote. What happened next?",o:[["Nothing. I meant to follow up and the week ate it","leads"],["I sent one follow-up, then felt awkward and stopped","leads"],["I follow up fine — it's new enquiries that wait too long for a first reply","admin"],["Leads are covered. My problem is elsewhere","rep"]]},
+ {q:"Your Google reviews right now:",o:[["Several are sitting unanswered — I know I should reply","rep"],["I reply eventually, but each one takes me 10 minutes to word","rep"],["Reviews are handled. Chasing invoices is my unpaid second job","admin"],["Fine. It's the inbox that owns me","inbox"]]},
+ {q:"Pick the evening task you'd hand off first:",o:[["Sorting the day's email into what actually matters","inbox"],["Writing follow-ups that don't sound desperate","leads"],["Answering reviews in my own voice","rep"],["Meeting notes, receipts, and the paperwork pile","admin"]]},
+ {q:"Honest answer: how do you feel about letting AI draft business messages?",o:[["Great — if a human (me) checks everything before it sends","inbox"],["That's exactly the help I need for follow-ups","leads"],["For reviews, yes — in my voice, with my final say","rep"],["Drafts, summaries, sorting — yes. Sending on its own — no","admin"]]}
+];
+var R={
+ inbox:{t:"Your biggest drain: The Inbox",d:"Your first automation is email triage — your inbox sorted into five labels each morning, with a 5-line brief telling you the three things that actually need you today. It's Automation 1 in the free sample, complete with the setup and the copy-paste prompt."},
+ leads:{t:"Your biggest drain: The Follow-Up Gap",d:"Most work isn't lost at the quote — it's lost in the silence after it. Your first automation is the follow-up rhythm (day 2, 5, 10, 30) with AI-drafted messages that stay friendly and pressure-free. It's Automation 4 in the free sample, complete with the setup and the copy-paste prompt."},
+ rep:{t:"Your biggest drain: The Unanswered Review",d:"Reviews drive local business, and replies matter — but each one costs you 10 minutes, so they pile up. Your first automation is review replies in minutes, in your voice, batched twice a week. It's Automation 9 in the free sample, complete with the setup and the copy-paste prompt."},
+ admin:{t:"Your biggest drain: The Invisible Admin",d:"Meeting notes, receipts, invoices, first replies — the work nobody sees that eats the hours anyway. The free sample's three automations (inbox triage, follow-up drafts, review replies) are your on-ramp; the full pack adds instant new-lead response with CRM logging, polite invoice chasing, meeting notes into action items, and receipt capture without the shoebox."}
+};
+var scores={inbox:0,leads:0,rep:0,admin:0}, picked={};
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var h=document.createElement('h2'); h.textContent=(qi+1)+'. '+item.q; d.appendChild(h);
+ item.o.forEach(function(o){
+   var b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+   b.onclick=function(){ picked[qi]=o[1]; var sib=d.querySelectorAll('.opt'); sib.forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); check(); };
+   d.appendChild(b);
+ });
+ quiz.appendChild(d);
+});
+function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
+document.getElementById('go').onclick=function(){
+ Object.values(picked).forEach(function(k){ scores[k]++; });
+ var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
+ var r=R[top], box=document.getElementById('result');
+ box.style.display='block';
+ box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Automate the Busywork</i> gives you 3 complete automations from the full 20-automation pack: email triage, lead follow-up drafts, and review replies — each with the problem, the tool stack, the numbered setup, and the copy-paste prompt. Enter your email and it is yours:</p>' + FORMHTML;
+ box.scrollIntoView({behavior:'smooth'});
+};
+var FORMHTML = '<scr'+'ipt async data-uid="109e018de5" src="https://prateek-pannu.kit.com/109e018de5/index.js"></scr'+'ipt>';
+</script>
+<p><small>Educational material about using AI tools for small-business tasks. Automations draft, sort, and remind — a human reviews before anything sends. Nothing here guarantees income, clients, or business results, and it is not a substitute for professional advice about your specific business, tax, or legal situation.</small></p>
+</main></body></html>
