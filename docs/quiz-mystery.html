@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Which Mystery Should You Crack First? — A Forever AI Quiz</title>
+<style>body{font-family:Georgia,serif;background:#0d0d17;color:#e8e4d8;margin:0;padding:24px;line-height:1.55}main{max-width:640px;margin:0 auto}h1{font-size:26px;line-height:1.25}.sub{color:#b8b2a0}.q{margin:26px 0}.q h2{font-size:18px;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;background:#171728;color:#e8e4d8;border:1px solid #3a3a5e;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer}.opt:hover{border-color:#c9a227}.opt.sel{background:#26264a;border-color:#c9a227}#result{display:none;background:#171728;border:1px solid #c9a227;border-radius:12px;padding:20px;margin-top:28px}#go{background:#c9a227;color:#12121f;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}small{color:#8a8578}</style></head><body><main>
+<h1>Which mystery should you crack first?</h1>
+<p class="sub">Some mysteries are famous because nobody knows. Ours are worked the other way: the story, the evidence board, the theories scored, and an honest verdict — from not knowing to knowing. Answer 5 questions and we will point you at your first case file. Your free sample — the complete Wow! Signal case file — is waiting at the end.</p>
+<div id="quiz"></div>
+<button id="go" style="display:none">Open my case file</button>
+<div id="result"></div>
+<script>
+var Q=[
+ {q:"Which setting pulls you in most?",o:[["Deep space — signals from the dark","space"],["The ocean — sounds and things from the deep","ocean"],["Remote wild places — mountains, snow, silence","wild"],["A city street — an ordinary place, an impossible event","vanished"]]},
+ {q:"What kind of unanswered question hooks you?",o:[["Something was heard once, and never again","space"],["Something was recorded, and science had to explain it","ocean"],["People went in whole and came out wrong","wild"],["A person appeared in the record — and was never identified","vanished"]]},
+ {q:"Pick the detail you cannot let go of:",o:[["A code written in a margin: 6EQUJ5","space"],["A sound louder than any known animal","ocean"],["A tent cut open from the inside","wild"],["A scrap of paper torn from a rare book, hidden in a pocket","vanished"]]},
+ {q:"How do you want a case to end?",o:[["Genuinely open — the honest answer is 'still unknown'","space"],["Mostly solved — if the evidence earns it","ocean"],["Explained, but the explanation leaves a residue","wild"],["Solved or not, I want the evidence weighed fairly","vanished"]]},
+ {q:"Your ideal first case file is:",o:[["Short, strange, and cosmic","space"],["Deep, documented, and eerie","ocean"],["Grim, physical, and contested","wild"],["Human, quiet, and haunting","vanished"]]}
+];
+var R={
+ space:{t:"Your first case: The Wow! Signal (1977)",d:"A signal that rose 30 times above the noise for exactly 72 seconds beside the hydrogen line — and never repeated in fifty years of listening. Your free sample below is this exact case file, worked in full."},
+ ocean:{t:"Your first case: The Bloop (1997)",d:"An ultra-low-frequency sound so powerful it was heard 5,000 km apart, blamed on creatures for a decade before NOAA weighed the evidence. Your free sample below is the Wow! Signal file — the Bloop file, scored theory by theory, is in the full volume."},
+ wild:{t:"Your first case: Dyatlov Pass (1959)",d:"Nine experienced hikers, a tent cut from the inside, injuries no simple story covers, and an official verdict that still starts arguments. Your free sample below is the Wow! Signal file — the Dyatlov file, with every major theory scored, is in the full volume."},
+ vanished:{t:"Your first case: The Somerton Man (1948)",d:"A well-dressed man found on an Adelaide beach, every label removed from his clothes, and two words hidden in his pocket: Tamam Shud — 'it is ended.' Your free sample below is the Wow! Signal file — the Somerton file is in the full volume."}
+};
+var scores={space:0,ocean:0,wild:0,vanished:0}, picked={};
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var h=document.createElement('h2'); h.textContent=(qi+1)+'. '+item.q; d.appendChild(h);
+ item.o.forEach(function(o){
+   var b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+   b.onclick=function(){ picked[qi]=o[1]; d.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); check(); };
+   d.appendChild(b);
+ });
+ quiz.appendChild(d);
+});
+function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
+var FORMHTML = '<scr'+'ipt async data-uid="9f8b1fe0c8" src="https://prateek-pannu.kit.com/9f8b1fe0c8/index.js"></scr'+'ipt>';
+document.getElementById('go').onclick=function(){
+ Object.values(picked).forEach(function(k){ scores[k]++; });
+ var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
+ var r=R[top], box=document.getElementById('result');
+ box.style.display='block';
+ box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get your free case file</b> — enter your email and Case File #001 is yours: the story, the evidence board, the theories scored, the honest verdict.</p>' + FORMHTML;
+ box.scrollIntoView({behavior:'smooth'});
+};
+</script>
+<p><small>Every case is worked from the public record. Where the evidence runs out, the file says so — no invented answers.</small></p>
+</main></body></html>
