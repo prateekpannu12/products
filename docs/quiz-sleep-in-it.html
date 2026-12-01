@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What Keeps You From Sleeping In It? — A Sleep In It Quiz</title>
+<style>body{font-family:Georgia,serif;background:#0e0e1a;color:#e8e4d8;margin:0;padding:24px;line-height:1.55}main{max-width:640px;margin:0 auto}h1{font-size:26px;line-height:1.25}.sub{color:#b8b2a0}.q{margin:26px 0}.q h2{font-size:18px;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;background:#1a1a2e;color:#e8e4d8;border:1px solid #3a3a5e;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer}.opt:hover{border-color:#c9a227}.opt.sel{background:#2a2a4a;border-color:#c9a227}#result{display:none;background:#1a1a2e;border:1px solid #c9a227;border-radius:12px;padding:20px;margin-top:28px}#go{background:#c9a227;color:#12121f;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}small{color:#8a8578}</style></head><body><main>
+<h1>What keeps you from sleeping in it?</h1>
+<p class="sub">Neville Goddard taught that the state you fall asleep in decides what you experience — you do not attract what you want, you experience what you are, and what you are is settled in the drowsy minutes before sleep. <i>Sleep In It</i> is 21 nights of living from the end, one small practice a night, all aimed at those last ten minutes. Answer 5 questions, find what is blocking your nights, and get Night One free — complete: the Barbados story, the teaching, and tonight's practice.</p>
+<div id="quiz"></div>
+<button id="go" style="display:none">Show me what is blocking my nights</button>
+<div id="result"></div>
+<script>
+var Q=[
+ {q:"When you think about what you want most, how does it usually feel?",o:[["Like a photograph I am looking at from outside — I can see it, but I am not in it","end"],["Exciting for a moment, then the wanting comes straight back","end"],["Mostly like a list of everything that would have to happen first","scene"],["I try not to think about it at night — it keeps me awake","settle"]]},
+ {q:"Describe your usual last ten minutes before sleep.",o:[["Phone, news, messages — whatever is still open from the day","settle"],["Replaying the day and arguing with parts of it","settle"],["I do try to picture the end, but I picture how it might happen","scene"],["Honestly, there is no usual — every night is different","rhythm"]]},
+ {q:"If you had to build one short scene that could only happen after your wish was already fulfilled, what happens?",o:[["I freeze — I can picture the big outcome, not a small ordinary moment after it","scene"],["I build the scene, but I keep adding the steps that get me there","scene"],["I can build it in the daytime; at night it falls apart","settle"],["I have built scenes before — I just never kept one going night after night","rhythm"]]},
+ {q:"How long does a new nightly practice usually last for you?",o:[["A few strong nights, then life interrupts and I quietly stop","rhythm"],["I have never really started — I keep reading about it instead","rhythm"],["I am consistent, but I am still thinking of the end, not from it","end"],["Consistency is fine — it is settling my mind at lights-out that fails","settle"]]},
+ {q:"Abdullah told Neville: 'You are already in Barbados.' What is your honest first reaction?",o:[["'But I am not' — the facts feel louder than the sentence","end"],["'How, though?' — I immediately want the route, not the end","scene"],["I believe it in the evening and lose it by bedtime","settle"],["I believe it — I just need a structure that carries me 21 nights","rhythm"]]}
+];
+var R={
+ end:{t:"Your blocker: Thinking OF the End, Not FROM It",d:"Picturing what you want from outside it quietly confirms, every time, that you are not there yet. Night One of Sleep In It is built on exactly this difference: Neville in broke, Depression-era New York, skipping the ship, the money and the whole middle, and waking up each morning in his father's house in Barbados — until he sailed, first class. Your free Night One gives you the full story, the teaching, and tonight's practice: write your end as a finished fact, in the past tense, and feel for the quiet relief of it being done."},
+ scene:{t:"Your blocker: Your Scene Still Contains the How",d:"A scene that includes the route — the money arriving, the conversation going well, the steps working out — keeps you in the middle of the story instead of the end of it. Neville did not visualise a ship. He slept in the end: the first morning home, nothing to arrange. Night One shows you how to choose one desire, state it as a finished fact, and sketch one short moment that could only happen after it is done. The full 21 nights then build that scene properly, night by night."},
+ settle:{t:"Your blocker: The Mind That Won't Settle at Lights-Out",d:"The teaching only works in the drowsy state Neville called the State Akin To Sleep — and a mind still replaying the day cannot enter it. That is why Sleep In It aims everything at the last ten minutes: one finished-fact sentence, one rough scene, and a night line to drift on — 'It is done, and I am already there.' Night One is free and complete, with its practice sheet, so you can try the settling tonight rather than reading about it for another month."},
+ rhythm:{t:"Your blocker: No Rhythm to Carry the Practice",d:"One strong night changes nothing; the assumption hardens across nights. Sleep In It is deliberately small — 21 nights, one practice a night, a practice sheet and a night line each time — because the structure, not willpower, is what carries you past night four. Night One starts the count tonight: the Barbados story, the teaching on thinking from the end, and the first practice sheet. Run it again for the next desire when the 21 are done."}
+};
+var scores={end:0,scene:0,settle:0,rhythm:0}, picked={};
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var h=document.createElement('h2'); h.textContent=(qi+1)+'. '+item.q; d.appendChild(h);
+ item.o.forEach(function(o){
+  var b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+  b.onclick=function(){ picked[qi]=o[1]; var sib=d.querySelectorAll('.opt'); sib.forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); check(); };
+  d.appendChild(b);
+ });
+ quiz.appendChild(d);
+});
+function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
+document.getElementById('go').onclick=function(){
+ Object.values(picked).forEach(function(k){ scores[k]++; });
+ var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
+ var r=R[top], box=document.getElementById('result');
+ box.style.display='block';
+ box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get Night One free</b> — the complete first night of <i>Sleep In It: 21 Nights of Living From the End</i> (the Barbados story, the teaching, tonight\'s practice and the Night 1 practice sheet). Enter your email and it is yours:</p>' + FORMHTML;
+ box.scrollIntoView({behavior:'smooth'});
+};
+var FORMHTML = '<scr'+'ipt async data-uid="9749f1fc36" src="https://prateek-pannu.kit.com/9749f1fc36/index.js"></scr'+'ipt>';
+</script>
+<p><small>Sleep In It is a reflective practice program based on the teachings of Neville Goddard. It is educational and inspirational material; it does not guarantee any outcome — financial, romantic, health-related, or otherwise — and it is not medical, financial, or professional advice. If you have a sleep disorder or a health concern, please consult a qualified professional.</small></p>
+</main></body></html>
