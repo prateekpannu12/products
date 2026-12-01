@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Where Do Your Leads Slip Away? — A Realtor Quiz</title>
+<style>body{font-family:Georgia,serif;background:#0e0e1a;color:#e8e4d8;margin:0;padding:24px;line-height:1.55}main{max-width:640px;margin:0 auto}h1{font-size:26px;line-height:1.25}.sub{color:#b8b2a0}.q{margin:26px 0}.q h2{font-size:18px;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;background:#1a1a2e;color:#e8e4d8;border:1px solid #3a3a5e;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer}.opt:hover{border-color:#c9a227}.opt.sel{background:#2a2a4a;border-color:#c9a227}#result{display:none;background:#1a1a2e;border:1px solid #c9a227;border-radius:12px;padding:20px;margin-top:28px}#go{background:#c9a227;color:#12121f;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}small{color:#8a8578}</style></head><body><main>
+<h1>Where do your leads slip away?</h1>
+<p class="sub">Your next client is probably already in your phone — you are just not following up. Most realtors don't lose business at the first conversation; they lose it in the silence after it: the second touch that never went out, the open-house visitor nobody logged, the past client nobody checked in on. Answer 5 questions, find your biggest leak, and get a free sample with 5 complete follow-up scripts from <i>Realtor Organised: The Template Pack</i> — the exact scripts buyers get, not teasers — plus a first look at the CRM Tracker.</p>
+<div id="quiz"></div>
+<button id="go" style="display:none">Show me where my leads slip away</button>
+<div id="result"></div>
+<script>
+var Q=[
+ {q:"A new lead enquired yesterday and didn't reply to your first message. What happens next?",o:[["Nothing, honestly — I meant to follow up and the week ate it","followup"],["I send one more message, then feel awkward and stop","followup"],["I follow up fine — it's keeping track of everyone that falls apart","tracker"],["New leads are covered. It's my past clients who never hear from me","pastclient"]]},
+ {q:"Where do your leads actually live right now?",o:[["In my phone, my DMs, and my memory","tracker"],["In a spreadsheet I started and stopped updating","tracker"],["Mostly in my inbox — I search when I need someone","followup"],["In one place, but with no next follow-up date on anyone","tracker"]]},
+ {q:"Think about your last open house. What happened to the visitors afterwards?",o:[["Some signed in on paper — I never did much with the list","openhouse"],["I followed up with the keen ones and lost the rest","openhouse"],["Open houses aren't my leak — quiet new leads are","followup"],["I don't run many open houses; past clients are my missed source","pastclient"]]},
+ {q:"A listing in your area just expired. What do you do?",o:[["Nothing — I wouldn't know what to say without sounding pushy","listings"],["I think about calling, then another agent gets there first","listings"],["Expired listings aren't my focus — my own pipeline leaks first","followup"],["I'd reach out, if I had a system that surfaced them in time","tracker"]]},
+ {q:"When did you last ask a happy past client for a review or a referral?",o:[["I can't remember — it feels awkward to ask","pastclient"],["Right after closing, when I remember — which is rare","pastclient"],["I ask, but there's no system, so it depends on my week","pastclient"],["Reviews are handled. It's the day-3, day-7 follow-ups I miss","followup"]]}
+];
+var R={
+ followup:{t:"Your biggest leak: The Follow-Up Gap",d:"Most leads aren't lost at the quote or the first message — they're lost in the silence after it, because most agents stop after touch two. Your free sample includes the day-1 second touch and the day-3 value touch, word for word, and the full pack adds the 7-Day Follow-Up System: the six-touch sequence that catches the leads your competitors abandon."},
+ tracker:{t:"Your biggest leak: No System Holding Anyone",d:"Scripts get you the reply — a system is what makes sure nobody slips away between replies. Your free sample ends with a first look at the Client & Lead CRM Tracker: every lead in one sheet, with a stage, a next follow-up date, and a next action for every single person. The full tracker has 21 columns, including budget, pre-approval status, and days since last contact."},
+ openhouse:{t:"Your biggest leak: The Open-House Aftermath",d:"You did the work to get people through the door — then the sign-in sheet went quiet. The full pack's Open House Kit pairs a printable sign-in sheet that asks the questions that matter with 5 follow-up emails written for you and a timing cheat sheet, so every visitor gets a next step while they still remember the house."},
+ listings:{t:"Your biggest leak: The Listings You Never Approach",d:"Most expired listings aren't a price problem — they're a presentation, timing, or exposure problem, and each one has a different fix. Your free sample includes the complete expired-listing letter: an honest, no-pressure note offering a one-page relaunch plan. The full Scripts Pack adds FSBO openers and scripts for every pipeline stage — 30 in total."},
+ pastclient:{t:"Your biggest leak: The Past Clients Who Forget You",d:"The cheapest next deal is a past client who already trusts you — if you stay in touch and ask at the right moment. Your free sample includes the complete review-request script, written for within 48 hours of closing while the experience is fresh. The full pack builds the whole follow-up rhythm around it, so asking never depends on your memory."}
+};
+var scores={followup:0,tracker:0,openhouse:0,listings:0,pastclient:0}, picked={};
+var quiz=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var h=document.createElement('h2'); h.textContent=(qi+1)+'. '+item.q; d.appendChild(h);
+ item.o.forEach(function(o){
+  var b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+  b.onclick=function(){ picked[qi]=o[1]; var sib=d.querySelectorAll('.opt'); sib.forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); check(); };
+  d.appendChild(b);
+ });
+ quiz.appendChild(d);
+});
+function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
+document.getElementById('go').onclick=function(){
+ Object.values(picked).forEach(function(k){ scores[k]++; });
+ var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
+ var r=R[top], box=document.getElementById('result');
+ box.style.display='block';
+ box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Realtor Organised</i> gives you 5 complete scripts from the full 30-script pack (a listing-enquiry DM reply, the day-1 and day-3 follow-ups, the expired-listing letter, and the post-closing review request) plus a first look at the CRM Tracker. Enter your email and it is yours:</p>' + FORMHTML;
+ box.scrollIntoView({behavior:'smooth'});
+};
+var FORMHTML = '<scr'+'ipt async data-uid="3c2261a3b3" src="https://prateek-pannu.kit.com/3c2261a3b3/index.js"></scr'+'ipt>';
+</script>
+<p><small>Realtor Organised is an organisation and productivity product. It does not guarantee leads, sales, commissions, or income of any kind; your results depend on your market, effort, and experience. The templates and scripts are educational tools, not legal, financial, or brokerage-compliance advice — always follow your brokerage's policies and your local real estate board's rules, including anti-spam and telemarketing laws in your jurisdiction. "Realtor" is used descriptively for real estate professionals; this product is not affiliated with or endorsed by the National Association of REALTORS&reg;, CREA, or any real estate board.</small></p>
+</main></body></html>
