@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What Product Should AI Build for You First? — An AI Product Build Quiz</title>
+<style>body{font-family:Georgia,serif;background:#0e0e1a;color:#e8e4d8;margin:0;padding:24px;line-height:1.55}main{max-width:640px;margin:0 auto}h1{font-size:26px;line-height:1.25}.sub{color:#b8b2a0}.q{margin:26px 0}.q h2{font-size:18px;margin-bottom:10px}.opt{display:block;width:100%;text-align:left;background:#1a1a2e;color:#e8e4d8;border:1px solid #3a3a5e;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer}.opt:hover{border-color:#c9a227}.opt.sel{background:#2a2a4a;border-color:#c9a227}#result{display:none;background:#1a1a2e;border:1px solid #c9a227;border-radius:12px;padding:20px;margin-top:28px}#result a{color:#e8c85a}#go{background:#c9a227;color:#12121f;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin-top:10px}small{color:#8a8578}</style></head><body><main>
+<h1>What product should AI build for you first?</h1>
+<p class="sub">AI can now draft a real digital product — a guide, a template pack, a planner, a workbook — in days instead of months. The real question is which product, and whether you want to build it yourself or have it built for you. Answer 5 questions and get matched to your first build, plus a free copy of <i>The AI Product Build Starter Pack</i>: our 7-step build checklist and the exact prompt pack we use.</p>
+<div id="quiz"></div>
+<button id="go" style="display:none">Show me my first build</button>
+<div id="result"></div>
+<script>
+var Q=[
+ {q:"Where are you starting from?",o:[["I have an idea but nothing written down yet","dfy"],["I know my topic cold — I just never packaged it","diy"],["I have notes, posts or material scattered everywhere","guided"],["Honestly, I am not sure anyone would buy what I make","valid"]]},
+ {q:"How do you feel about doing the building yourself?",o:[["I would rather approve drafts than write them","dfy"],["I want to learn the pipeline and do it myself","diy"],["A mix — guide me, but I want my hands on it","guided"],["Depends on proof it can sell first","valid"]]},
+ {q:"What is your scarcest resource?",o:[["Time — my week is already full","dfy"],["Know-how — I have never built a product before","guided"],["Confidence — I keep second-guessing the idea","valid"],["Nothing major — I just need a system","diy"]]},
+ {q:"Which product sounds most like yours?",o:[["A practical guide that teaches what I know","diy"],["A template pack people can use right away","dfy"],["A planner or workbook in my niche","guided"],["Whatever the demand data says people want","valid"]]},
+ {q:"Be honest — what would make you actually start this month?",o:[["Someone handing me a finished draft to react to","dfy"],["A checklist and prompts I can follow step by step","diy"],["A guided first build, with feedback at each step","guided"],["Seeing real interest before I spend anything","valid"]]}
+];
+var R={
+ dfy:{t:"Your first build: Done-For-You",d:"Your answers point one way: your time is the bottleneck, not your knowledge. The right first move is a product built for you — you approve the outline and the final draft while the 7-step build runs without eating your week. Start with the free Starter Pack: it shows the exact checklist your build would follow, so you can judge the process before committing to anything."},
+ diy:{t:"Your first build: Do-It-Yourself, With the System",d:"You have the material and the will — what you were missing is the pipeline. Your first product should be a practical guide or template pack in the topic you already know cold, built section by section with AI inside an outline you chose. The free Starter Pack gives you the 7-step checklist and the copy-paste prompt pack (idea sharpener, outline builder, section drafter, honesty pass, sales page drafter) to run it yourself."},
+ guided:{t:"Your first build: Guided DIY",d:"You want your hands on the product, but not alone with a blank page. Your first build should be a planner, workbook or guide built in guided steps — an outline first, then one section at a time with feedback at each step, so it never stalls. The free Starter Pack shows you the full 7-step path and the prompts at every stage."},
+ valid:{t:"Your first build: Validate First",d:"Smart answer. Your first move is not building — it is proof of demand: a short quiz or sample chapter that captures real interest before a single full product gets built. That is exactly how this funnel works, and the free Starter Pack walks the whole demand-first sequence: problem, smallest sellable version, lead capture, then build what the answers ask for."}
+};
+var picked={}, scores={dfy:0,diy:0,guided:0,valid:0}, quiz=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div'); d.className='q';
+ var h=document.createElement('h2'); h.textContent=(qi+1)+'. '+item.q; d.appendChild(h);
+ item.o.forEach(function(o){
+  var b=document.createElement('button'); b.className='opt'; b.textContent=o[0];
+  b.onclick=function(){ picked[qi]=o[1]; var sib=d.querySelectorAll('.opt'); sib.forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); check(); };
+  d.appendChild(b);
+ });
+ quiz.appendChild(d);
+});
+function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
+document.getElementById('go').onclick=function(){
+ Object.values(picked).forEach(function(k){ scores[k]++; });
+ var best=Object.keys(scores).reduce(function(a,b){ return scores[b]>scores[a]?b:a; });
+ var r=R[best], res=document.getElementById('result');
+ res.style.display='block';
+ res.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free Starter Pack</b> — the build checklist + prompt pack (PDF). Enter your email and it is yours:</p>' + FORMHTML + '<p><small>We build what the quiz answers ask for — your result helps shape the first AI Product Build offer. No spam, unsubscribe anytime.</small></p>';
+ res.scrollIntoView({behavior:'smooth'});
+};
+var FORMHTML = '<scr'+'ipt async data-uid="131878a3e4" src="https://prateek-pannu.kit.com/131878a3e4/index.js"></scr'+'ipt>';
+</script>
+<script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</main></body></html>
