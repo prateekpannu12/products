@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Imaginal Act AI — Build the scene, sleep in it, revise the day</title>
+<meta name="description" content="A Neville Goddard practice guide: build one first-person scene, sleep in it with a guided SATS wind-down, revise the day, and track 21 nights. By Forever AI.">
+<style>
+:root{--navy:#0f2845;--panel:#16355a;--panel2:#1c3f69;--line:#2c5282;--gold:#f2cd94;--text:#f6efe2;--muted:#b9c3d3;--err:#ffb4a2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.25;color:var(--gold)}
+h1{font-size:30px;margin:8px 0 14px}
+h2{font-size:24px;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 6px}
+a{color:var(--gold)}
+p{margin:0 0 12px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sub{color:var(--muted);font-size:18px}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:13px 20px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;text-align:center;font-family:inherit}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.small{padding:8px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 12px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-left:50px;margin:0 0 18px}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-family:Georgia,serif;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.tier{display:flex;flex-direction:column}
+.tier .price{font-family:Georgia,serif;font-size:34px;color:var(--gold);margin:4px 0 8px}
+.tier ul{padding-left:20px;margin:0 0 16px;flex:1}
+.tier.featured{border-color:var(--gold)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
+summary{cursor:pointer;font-family:Georgia,serif;color:var(--gold);font-size:17px}
+details p{margin:10px 0 0}
+.note{font-size:14px;color:var(--muted)}
+footer{padding:30px 0 50px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+/* app */
+.apphead{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px solid var(--line)}
+.apphead .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:6px}
+.apphead .brand{font-family:Georgia,serif;color:var(--gold);font-size:18px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 18px 8px;max-width:720px;margin:0 auto}
+.tab{flex:1 0 auto;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+.tab[aria-selected="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.panel{padding:24px 0 60px}
+label{display:block;margin:16px 0 6px;font-weight:600}
+label .hint{display:block;font-weight:normal;font-size:14px;color:var(--muted)}
+input[type=text],input[type=date],textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:16px;font-family:inherit}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea{min-height:76px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:15px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:var(--panel)}
+.err{color:var(--err);font-size:15px;margin-top:10px}
+.warn{background:#3a2f1c;border:1px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:15px;margin-top:12px}
+.script{font-family:Georgia,serif;font-size:18px;line-height:1.7;white-space:pre-wrap}
+.meta{font-size:14px;color:var(--muted)}
+.loop{font-family:Georgia,serif;color:var(--gold)}
+.fix h3{font-size:17px}
+.night{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.night input[type=checkbox]{width:24px;height:24px;accent-color:#f2cd94}
+.night .nlabel{font-weight:600}
+.night .nlabel span{font-weight:normal;color:var(--muted);font-size:14px;margin-left:6px}
+.night .nnote{grid-column:2}
+.night .nnote input{padding:7px 10px;font-size:14px}
+.night.today .nlabel{color:var(--gold)}
+.stats{display:flex;gap:12px}
+.stat{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-family:Georgia,serif;font-size:30px;color:var(--gold);font-weight:normal}
+.loglist{list-style:none;padding:0;margin:0}
+.loglist li{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}
+@media(min-width:640px){h1{font-size:40px}.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+</style>
+<script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<!-- ===================== LANDING VIEW ===================== -->
+<div id="landing">
+<header class="wrap" style="padding-top:36px;padding-bottom:30px" id="top">
+  <div class="eyebrow">Forever AI · A Neville Goddard practice guide</div>
+  <h1>What's the scene you keep falling asleep still wanting?</h1>
+  <p class="sub">The Imaginal Act AI helps you turn that wish into one short scene, lived from the inside. Then it walks you through sleeping in it and rewriting the day, night after night for 21 nights.</p>
+  <div class="btnrow">
+    <a class="btn" href="#app">Open the app</a>
+    <!-- BUY BUTTON: live PayPal $39 Founding Year Pass -->
+    <a class="btn ghost" href="https://www.paypal.com/ncp/payment/WZ5NBEGF7C8VY" data-buy>Founding Year Pass · $39</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>If you've tried this before</h2>
+    <p>Most people don't give up on Neville because the idea stops making sense. They give up at a particular moment. The scene feels like pretending. They watch themselves like a character in a film. They drop off two seconds in, or lie awake straining. Or ninety nights go by and nothing looks different.</p>
+    <p>This app is built around those moments. Each one has a specific fix inside.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Build the scene</h3><p>Answer four short questions: the end result, who's there, one thing you can physically feel, and the words someone says to you. You get back a first-person, present-tense scene of about 150 words, written to be looped.</p></li>
+      <li><h3>Sleep in it</h3><p>A guided wind-down takes you into the drowsy state Neville called the state akin to sleep (SATS). Then you replay the scene from inside your own eyes until it feels natural, and fall asleep there.</p></li>
+      <li><h3>Revise the day</h3><p>Before bed, pick the one moment from today that let you down. Replay it the way you wish it had gone, so you end the day on the new version.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What's inside</h2>
+    <div class="grid two">
+      <div class="card"><h3>Scene Builder</h3><p>Guided questions for money, love, career, home or self-concept. They become one tight, loopable scene that ends with the wish already fulfilled.</p></div>
+      <div class="card"><h3>SATS guide</h3><p>The wind-down step by step, with a fix for each common snag: falling asleep instantly, lying awake, not being able to picture anything, watching yourself from outside.</p></div>
+      <div class="card"><h3>Revision</h3><p>An end-of-day flow. You write the moment, write the ending it should have had, and get a replay script for bed.</p></div>
+      <div class="card"><h3>21-Night tracker</h3><p>A dated log of 21 nights with notes, nights completed and your current streak. Practice you can count, not points.</p></div>
+      <div class="card"><h3>Spoken sessions</h3><p>Hear your scene, your revision and the full wind-down read aloud, so you can close your eyes and follow along.</p></div>
+      <div class="card"><h3>Private by design</h3><p>Your scenes, revisions and tracker are saved only in this browser on your device. Nothing you write is uploaded.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Choose your way in</h2>
+    <div class="grid two">
+      <div class="card tier">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>The Imaginal Act quiz: find the scene your desire is asking for</li>
+          <li>The "Script Your Scene" sample</li>
+        </ul>
+        <a class="btn ghost" href="https://prateekpannu12.github.io/products/quiz-imaginal-act.html">Take the free quiz</a>
+      </div>
+      <div class="card tier featured">
+        <h3>Founding Year Pass</h3>
+        <div class="price">$39 <span class="note">/ year</span></div>
+        <ul>
+          <li>The full app: Scene Builder, SATS guide, Revision, 21-Night tracker</li>
+          <li>Spoken sessions for your scene, revision and wind-down</li>
+          <li>12 months of access for a single payment</li>
+          <li>30-day money-back guarantee</li>
+        </ul>
+        <!-- BUY BUTTON: live PayPal $39 Founding Year Pass -->
+        <a class="btn" href="https://www.paypal.com/ncp/payment/WZ5NBEGF7C8VY" data-buy>Get the Founding Year Pass · $39</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>What is this, exactly?</summary><p>It's a practice tool for Neville Goddard's method: the imaginal act, the state akin to sleep, revision and living in the end. It doesn't explain the theory at length. It walks you through doing the practice each night and keeps a record so you stick with it.</p></details>
+    <details><summary>Does it write my scene with AI?</summary><p>The Scene Builder puts your own answers together into a script that follows the method's rules: first person only, one short scene, ending in the wish fulfilled. A live AI conversation is planned for a later version.</p></details>
+    <details><summary>How do I get access after paying with PayPal?</summary><p>After checkout, your access link is emailed to the address on your PayPal receipt, usually within 24 hours. If it hasn't arrived, email <a href="mailto:mailpeni@hotmail.com">mailpeni@hotmail.com</a> with your PayPal receipt number and we'll sort it out. You don't need a separate account or membership.</p></details>
+    <details><summary>Is there a guarantee?</summary><p>Yes. If the app isn't for you, email <a href="mailto:mailpeni@hotmail.com">mailpeni@hotmail.com</a> within 30 days of purchase and you'll get a full refund through PayPal. You don't need to give a reason.</p></details>
+    <details><summary>Is it a subscription?</summary><p>No. The Founding Year Pass is one payment of $39 for 12 months of access. It doesn't renew automatically.</p></details>
+    <details><summary>Where is my data stored?</summary><p>Only in your browser's local storage on the device you use. If you clear your browser data or switch devices, your saved scene and tracker won't come with you.</p></details>
+    <details><summary>How do I contact you?</summary><p>Email <a href="mailto:mailpeni@hotmail.com">mailpeni@hotmail.com</a>.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>An honest note</h2>
+    <p class="note">The Imaginal Act AI is a practice tool based on Neville Goddard's teachings. It is not medical, psychological, financial or legal advice, and it isn't a substitute for professional care. Results are not guaranteed. What you do with your nights, and your life, is up to you.</p>
+    <div class="btnrow">
+      <a class="btn" href="#app">Open the app</a>
+      <!-- BUY BUTTON: live PayPal $39 Founding Year Pass -->
+      <a class="btn ghost" href="https://www.paypal.com/ncp/payment/WZ5NBEGF7C8VY" data-buy>Founding Year Pass · $39</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Forever AI · <a href="../privacy-policy.html">Privacy policy</a> · <a href="mailto:mailpeni@hotmail.com">mailpeni@hotmail.com</a></p>
+  </div>
+</footer>
+</div>
+
+<!-- ===================== APP VIEW ===================== -->
+<div id="app" hidden>
+<div class="apphead">
+  <div class="wrap">
+    <span class="brand">The Imaginal Act AI</span>
+    <a href="#" class="btn ghost small" id="toLanding">← Overview</a>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="scene" aria-selected="true">Scene</button>
+    <button class="tab" role="tab" data-tab="sats" aria-selected="false">SATS</button>
+    <button class="tab" role="tab" data-tab="revise" aria-selected="false">Revise</button>
+    <button class="tab" role="tab" data-tab="nights" aria-selected="false">21 Nights</button>
+  </div>
+</div>
+
+<p class="wrap note" id="noSpeech" hidden style="padding-top:12px">Spoken playback isn't available in this browser. You can still read every script on screen.</p>
+
+<!-- SCENE BUILDER -->
+<div class="panel wrap" id="tab-scene" role="tabpanel">
+  <h2>Scene Builder</h2>
+  <p class="meta">One short scene that happens after the wish is fulfilled, seen through your own eyes. Keep your answers short and specific.</p>
+
+  <label>1. What is it about?</label>
+  <div class="chips" id="areaChips">
+    <button type="button" class="chip" data-area="money" aria-pressed="false">Money</button>
+    <button type="button" class="chip" data-area="love" aria-pressed="false">Love</button>
+    <button type="button" class="chip" data-area="career" aria-pressed="false">Career</button>
+    <button type="button" class="chip" data-area="home" aria-pressed="false">Home</button>
+    <button type="button" class="chip" data-area="self" aria-pressed="false">Self-concept</button>
+  </div>
+
+  <label for="sEnd">2. The end result, in one line
+    <span class="hint">Write it as already done, in the first person.</span></label>
+  <input type="text" id="sEnd" maxlength="90" autocomplete="off">
+
+  <label for="sWho">3. Who is there with you?
+    <span class="hint">Someone who would naturally be part of the moment after it's done.</span></label>
+  <input type="text" id="sWho" maxlength="60" autocomplete="off">
+
+  <label for="sFeel">4. One thing you can physically feel
+    <span class="hint">Neville's test: a handshake, a ring on your finger. Choose touch, weight or temperature, not just a picture.</span></label>
+  <input type="text" id="sFeel" maxlength="80" autocomplete="off">
+
+  <label for="sWords">5. The exact words someone says to you
+    <span class="hint">Something you'd only hear if it had already happened.</span></label>
+  <input type="text" id="sWords" maxlength="80" autocomplete="off">
+
+  <div class="btnrow"><button type="button" class="btn" id="sGenerate">Build my scene</button></div>
+  <div class="err" id="sErr" hidden></div>
+  <div class="warn" id="sWarn" hidden>It sounds like you might be <em>watching</em> yourself in the scene. Rewrite it from inside your own body, looking out through your own eyes. If you can see your own face, you're outside the scene.</div>
+
+  <div id="sOut" hidden>
+    <div class="card" style="margin-top:20px">
+      <div class="eyebrow">Your scene</div>
+      <p class="script" id="sText"></p>
+      <p class="meta" id="sCount"></p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">If you fall asleep in seconds, loop just this</div>
+      <p class="loop" id="sLoop"></p>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn" id="sListen" data-speech>▶ Listen</button>
+      <button type="button" class="btn ghost" id="sStop" data-speech>■ Stop</button>
+      <button type="button" class="btn ghost" id="sSave">Save as tonight's scene</button>
+      <button type="button" class="btn ghost" id="sCopy">Copy</button>
+    </div>
+    <p class="meta" id="sStatus" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- SATS GUIDE -->
+<div class="panel wrap" id="tab-sats" role="tabpanel" hidden>
+  <h2>Sleeping in the scene (SATS)</h2>
+  <p class="meta">SATS is the drowsy, half-awake state just before sleep, when effort drops away. Run your scene there, at the edge of sleep, rather than wide awake.</p>
+  <div class="btnrow">
+    <button type="button" class="btn" id="windListen" data-speech>▶ Guided wind-down</button>
+    <button type="button" class="btn ghost" id="windStop" data-speech>■ Stop</button>
+  </div>
+  <p class="meta" id="windNote">The spoken wind-down includes your saved scene if you've saved one in the Scene tab.</p>
+
+  <ol class="steps" style="margin-top:20px">
+    <li><h3>Relax the body</h3><p>Lie down, or sit in a chair if you tend to drop off fast. Let your jaw, shoulders and hands go heavy. Take three slow breaths, with each out-breath a little longer than the in-breath.</p></li>
+    <li><h3>Let yourself get drowsy</h3><p>Don't try to sleep and don't try to stay alert. Let your attention soften until thoughts drift. That drowsy, unforced feeling is the state you want.</p></li>
+    <li><h3>Step into the scene</h3><p>Be in the scene, not looking at it. You're in your own body, looking out of your own eyes. Feel the one physical detail first, then hear the words said to you.</p></li>
+    <li><h3>Loop it</h3><p>When the short moment ends, start it again. Same detail, same words, same relief. Keep going until it feels ordinary and natural, like a memory rather than a hope.</p></li>
+    <li><h3>Fall asleep in it</h3><p>Let the last thing you feel be the wish already done. Don't check whether it "worked". Just sleep.</p></li>
+  </ol>
+
+  <h2 style="margin-top:30px">When it isn't working</h2>
+  <div class="fix">
+    <div class="card"><h3>"I fall asleep two seconds in."</h3><p>Drop the full scene. Loop a single phrase instead, such as the one under your scene in the Scene tab or simply "Thank you, it's done." A phrase still works as you drift off. You can also practise sitting up, or earlier in the evening.</p></div>
+    <div class="card"><h3>"I lie awake for hours, straining."</h3><p>You're working too hard. Make the scene shorter, run it a few relaxed times, then let yourself sleep normally. This isn't a test you can fail by losing focus. Easy repetition does more than forcing it.</p></div>
+    <div class="card"><h3>"I can't visualise anything."</h3><p>You don't need pictures. Use touch and words: the handshake, the ring, the weight of the keys, and the sentence someone says to you. Feeling and hearing count as much as seeing.</p></div>
+    <div class="card"><h3>"I keep seeing myself, like a film."</h3><p>If you can see your own face, you're outside the scene. Step in. Ask what your hands are touching and what is in front of your eyes right now.</p></div>
+    <div class="card"><h3>"It feels like pretending."</h3><p>Choose a quieter moment. Skip the big reveal and pick an ordinary one a little <em>after</em> it happened, when the news is already old. Repeat it until it feels familiar rather than exciting.</p></div>
+    <div class="card"><h3>"I've done it for weeks and nothing has changed."</h3><p>Neville said there is an interval between the inner act and its outer fulfilment. Checking for signs every day keeps you in the state of wanting. Keep the practice in the night. In the day, ask what you would stop worrying about if it were already done, and stop worrying about that. That is "living in the end" in practice.</p></div>
+  </div>
+</div>
+
+<!-- REVISION -->
+<div class="panel wrap" id="tab-revise" role="tabpanel" hidden>
+  <h2>Revise the day</h2>
+  <p class="meta">Pick one moment from today, not the whole day. Keep the event and change the ending. Replay the new version as you go to sleep.</p>
+
+  <label for="rMoment">1. Today's one disappointing moment
+    <span class="hint">What happened, in a sentence.</span></label>
+  <textarea id="rMoment" maxlength="240"></textarea>
+
+  <label for="rWhere">2. Where were you?</label>
+  <input type="text" id="rWhere" maxlength="80" autocomplete="off">
+
+  <label for="rWho">3. Who was there? <span class="hint">Optional.</span></label>
+  <input type="text" id="rWho" maxlength="60" autocomplete="off">
+
+  <label for="rWish">4. The ending you wish had happened
+    <span class="hint">The same event, going the way you wanted.</span></label>
+  <textarea id="rWish" maxlength="240"></textarea>
+
+  <label for="rWords">5. What is said in the new version <span class="hint">Optional, but it helps. Words make it real.</span></label>
+  <input type="text" id="rWords" maxlength="100" autocomplete="off">
+
+  <div class="btnrow"><button type="button" class="btn" id="rGenerate">Build my revision</button></div>
+  <div class="err" id="rErr" hidden></div>
+
+  <div id="rOut" hidden>
+    <div class="card" style="margin-top:20px">
+      <div class="eyebrow">Replay before sleep</div>
+      <ol id="rSteps" style="padding-left:20px;margin:10px 0 0"></ol>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn" id="rListen" data-speech>▶ Listen</button>
+      <button type="button" class="btn ghost" id="rStop" data-speech>■ Stop</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px">Revision log</h2>
+  <p class="meta" id="rEmpty">Revisions you build are saved here, newest first. The last 14 are kept.</p>
+  <ul class="loglist" id="rLog"></ul>
+  <div class="btnrow"><button type="button" class="btn ghost small" id="rClear" hidden>Clear log</button></div>
+</div>
+
+<!-- 21-NIGHT TRACKER -->
+<div class="panel wrap" id="tab-nights" role="tabpanel" hidden>
+  <h2>21 nights</h2>
+  <p class="meta">Tick each night you slept in your scene. Add a short note if you like, such as what you looped or how it felt. Keep the notes about the practice, not about looking for signs.</p>
+  <div class="stats">
+    <div class="stat"><b id="tDone">0</b>nights done</div>
+    <div class="stat"><b id="tStreak">0</b>current streak</div>
+  </div>
+  <p id="tMsg" class="serif" style="margin-top:16px"></p>
+  <div class="card" id="tScene" hidden>
+    <div class="eyebrow">Tonight's scene</div>
+    <p class="loop" id="tLoop"></p>
+    <button type="button" class="btn ghost small" id="tOpenScene">Open scene</button>
+  </div>
+  <label for="tStart">Night 1 date</label>
+  <div style="display:flex;gap:8px">
+    <input type="date" id="tStart">
+    <button type="button" class="btn small" id="tSetStart">Set</button>
+  </div>
+  <div id="tList" style="margin-top:12px"></div>
+  <div class="btnrow"><button type="button" class="btn ghost small" id="tReset">Start a new 21 nights</button></div>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var K = { scene: 'iaa.scene', rev: 'iaa.revisions', track: 'iaa.tracker', tab: 'iaa.tab' };
+
+  function clean(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim()
+      .replace(/^["'“”‘’]+/, '').replace(/["'“”‘’]+$/, '').trim();
+  }
+  function noEnd(s) { return s.replace(/[\s.!?,;:]+$/, ''); }
+  function withEnd(s) { return /[.!?]$/.test(s) ? s : s + '.'; }
+  function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  // lower-case a leading common word ("My sister" -> "my sister") but leave names and "I" alone
+  function softLower(s) {
+    return s.replace(/^(My|Our|The|A|An|His|Her|Their|Everyone|Everybody|All|Some|Two|Three)\b/, function (w) { return w.toLowerCase(); });
+  }
+  function words(s) { var m = s.trim().match(/\S+/g); return m ? m.length : 0; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function dayDiff(a, b) { return Math.round((a - b) / 86400000); }
+  function niceDate(d) { return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function show(el, on) { el.hidden = !on; }
+
+  /* ---------- speech ---------- */
+  var synth = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+  var speakToken = 0, speakTimer = null;
+  function pickVoice() {
+    if (!synth) return null;
+    var vs = synth.getVoices() || [], i;
+    var prefs = [/en-GB/i, /en-US/i, /^en/i];
+    for (var p = 0; p < prefs.length; p++) {
+      for (i = 0; i < vs.length; i++) { if (prefs[p].test(vs[i].lang) && vs[i].localService) return vs[i]; }
+      for (i = 0; i < vs.length; i++) { if (prefs[p].test(vs[i].lang)) return vs[i]; }
+    }
+    return null;
+  }
+  function stopSpeech() {
+    speakToken++;
+    clearTimeout(speakTimer);
+    if (synth) synth.cancel();
+  }
+  // speak a list of lines with a pause between them
+  function speakLines(lines, gapMs) {
+    if (!synth) return;
+    stopSpeech();
+    var token = speakToken, i = 0, voice = pickVoice();
+    function next() {
+      if (token !== speakToken || i >= lines.length) return;
+      var u = new SpeechSynthesisUtterance(lines[i++]);
+      u.rate = 0.85; u.pitch = 0.95;
+      if (voice) { u.voice = voice; u.lang = voice.lang; }
+      u.onend = function () { if (token === speakToken) speakTimer = setTimeout(next, gapMs); };
+      u.onerror = function () { /* cancelled or unavailable: stop quietly */ };
+      synth.speak(u);
+    }
+    next();
+  }
+  if (synth) {
+    if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', function () {});
+  } else {
+    show($('noSpeech'), true);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-speech]'), function (b) { b.disabled = true; });
+  }
+
+  /* ---------- views + tabs ---------- */
+  var TABS = ['scene', 'sats', 'revise', 'nights'];
+  function route() {
+    var inApp = location.hash === '#app';
+    show($('landing'), !inApp);
+    show($('app'), inApp);
+    if (!inApp) stopSpeech();
+    window.scrollTo(0, 0);
+  }
+  function selectTab(name) {
+    if (TABS.indexOf(name) < 0) name = 'scene';
+    stopSpeech();
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    TABS.forEach(function (t) { show($('tab-' + t), t === name); });
+    if (name === 'nights') renderTracker();
+    store.set(K.tab, name);
+    window.scrollTo(0, 0);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+    t.addEventListener('click', function () { selectTab(t.getAttribute('data-tab')); });
+  });
+  $('toLanding').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (history.pushState) { history.pushState(null, '', location.pathname + location.search); route(); }
+    else location.hash = '';
+  });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+
+  /* ---------- SCENE BUILDER ---------- */
+  var EXAMPLES = {
+    money:  { end: "e.g. I've paid off the card and there's plenty left over", who: 'e.g. my partner', feel: 'e.g. the cool phone in my hand showing the balance', words: "e.g. We're actually fine now, aren't we?" },
+    love:   { end: "e.g. I'm with the person who chose me, and it's settled", who: 'e.g. Sam', feel: 'e.g. his hand warm around mine', words: "e.g. I'm so glad it's you." },
+    career: { end: 'e.g. I got the senior role and I start Monday', who: 'e.g. my manager', feel: 'e.g. a firm handshake across the desk', words: "e.g. Welcome to the team, we're lucky to have you." },
+    home:   { end: "e.g. I've moved into my own flat with the big window", who: 'e.g. my sister, helping me unpack', feel: 'e.g. the weight of the new keys in my palm', words: 'e.g. This place is so you.' },
+    self:   { end: 'e.g. I walk into rooms calm and sure of myself', who: 'e.g. my colleagues at the Monday meeting', feel: 'e.g. my feet steady on the floor, shoulders loose', words: 'e.g. You handled that so well.' }
+  };
+  var AREA_LINE = {
+    money:  'Money is not a question in my mind anymore. The bills are handled, there is more than enough, and it keeps arriving easily.',
+    love:   'I am loved, and I know it without needing to ask. There is an easy closeness here, an us that simply exists.',
+    career: 'The work is mine. I am recognised for it and paid well for it, and I am exactly where I belong.',
+    home:   'This place is mine. I know where everything is, and I move through these rooms as if I always have.',
+    self:   'I am at ease in myself. There is nothing to prove here, and I take up the space I am in without apology.'
+  };
+  var DECREE = 'You begin receiving as soon as you begin asking.';
+  var area = null;
+
+  function setArea(a) {
+    area = a;
+    Array.prototype.forEach.call(document.querySelectorAll('#areaChips .chip'), function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-area') === a ? 'true' : 'false');
+    });
+    var ex = EXAMPLES[a];
+    if (ex) { $('sEnd').placeholder = ex.end; $('sWho').placeholder = ex.who; $('sFeel').placeholder = ex.feel; $('sWords').placeholder = ex.words; }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#areaChips .chip'), function (c) {
+    c.addEventListener('click', function () { setArea(c.getAttribute('data-area')); });
+  });
+
+  var WATCHING = /\b(see|seeing|watch|watching|picture|picturing|imagine|imagining)\s+(myself|me)\b|\bmyself\s+(on|in)\s+(a|the)\s+(screen|film|movie)\b/i;
+
+  function buildScene(a, endIn, whoIn, feelIn, wordsIn) {
+    var end = noEnd(clean(endIn));
+    var who = softLower(noEnd(clean(whoIn)));
+    var feel = softLower(noEnd(clean(feelIn).replace(/^i\s+(can\s+)?(feel|notice|sense)\s+/i, '')));
+    var said = capFirst(withEnd(clean(wordsIn)));
+    // short form for the second mention ("my sister, helping me unpack" -> "my sister")
+    var whoShort = noEnd(who.split(/,|\s[-–—]\s|\s\(/)[0]) || who;
+    // ordered parts; optional ones are added by priority until the word budget is met
+    var parts = [
+      { t: 'It is done: ' + end + '.' },
+      { t: 'I am here with ' + who + ', and nothing about this feels new. It feels like ordinary life, the way things simply are now.' },
+      { t: 'I feel ' + feel + '. It is solid and real, right here, and I let my attention rest on it.' },
+      { opt: 1, t: 'I am not watching any of this from the outside. I am inside it, looking out through my own eyes.' },
+      { t: AREA_LINE[a] },
+      { opt: 4, t: 'I take one slow breath and feel my body settle, heavy and calm, into this moment.' },
+      { t: 'Then I hear ' + whoShort + ' say to me, “' + said + '”' },
+      { t: 'I hear it in that familiar voice, close and clear, and I answer, “Thank you. I know.”' },
+      { opt: 3, t: 'There is nothing to wait for and nothing to check. This is simply how my life is.' },
+      { opt: 2, t: 'I let the moment begin again: ' + feel + ', and the words, “' + said + '”' },
+      { opt: 5, t: 'Again, softer now. The same moment, the same words, the same quiet relief.' },
+      { opt: 6, t: 'Everything in me already knows this is real.' },
+      { t: 'It is done, and I rest in it.' },
+      { t: DECREE }
+    ];
+    var MAX = 180, MIN = 120;
+    var keep = parts.map(function (p) { return !p.opt; });
+    function total() { var n = 0; parts.forEach(function (p, i) { if (keep[i]) n += words(p.t); }); return n; }
+    var order = parts.map(function (p, i) { return i; }).filter(function (i) { return parts[i].opt; })
+      .sort(function (x, y) { return parts[x].opt - parts[y].opt; });
+    order.forEach(function (i) { if (total() + words(parts[i].t) <= MAX) keep[i] = true; });
+    // if still short (very brief answers), add any remaining optional line regardless of the cap
+    if (total() < MIN) order.forEach(function (i) { if (total() < MIN) keep[i] = true; });
+    var text = parts.filter(function (p, i) { return keep[i]; }).map(function (p) { return p.t; }).join(' ');
+    var loop = words(said) <= 8 ? said : 'Thank you. It’s done.';
+    return { text: text, loop: loop, count: words(text) };
+  }
+
+  function renderScene(s) {
+    $('sText').textContent = s.text;
+    $('sLoop').textContent = '“' + s.loop + '”';
+    var c = words(s.text);
+    $('sCount').textContent = c + ' words · one short scene · loop it until it feels natural' +
+      (c > 180 ? ' · tip: shorter answers make a tighter loop' : '');
+    show($('sOut'), true);
+  }
+
+  $('sGenerate').addEventListener('click', function () {
+    var v = { end: $('sEnd').value, who: $('sWho').value, feel: $('sFeel').value, words: $('sWords').value };
+    var missing = [];
+    if (!area) missing.push('what the scene is about');
+    if (!clean(v.end)) missing.push('the end result');
+    if (!clean(v.who)) missing.push('who is there');
+    if (!clean(v.feel)) missing.push('what you can feel');
+    if (!clean(v.words)) missing.push('the words said to you');
+    show($('sErr'), missing.length > 0);
+    if (missing.length) { $('sErr').textContent = 'Please add: ' + missing.join(', ') + '.'; return; }
+    show($('sWarn'), WATCHING.test(v.end + ' ' + v.feel + ' ' + v.who));
+    var s = buildScene(area, v.end, v.who, v.feel, v.words);
+    current = { area: area, end: v.end, who: v.who, feel: v.feel, words: v.words, text: s.text, loop: s.loop };
+    renderScene(current);
+    $('sStatus').textContent = '';
+    $('sOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  var current = null;
+  $('sListen').addEventListener('click', function () { if (current) speakLines([current.text], 0); });
+  $('sStop').addEventListener('click', stopSpeech);
+  $('sSave').addEventListener('click', function () {
+    if (!current) return;
+    current.saved = isoDate(today());
+    store.set(K.scene, current);
+    $('sStatus').textContent = 'Saved. It will appear in the 21 Nights tab and in the spoken wind-down.';
+  });
+  $('sCopy').addEventListener('click', function () {
+    if (!current) return;
+    var txt = current.text;
+    function done(ok) { $('sStatus').textContent = ok ? 'Copied to clipboard.' : 'Copy not available. Select the text above instead.'; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    } catch (e) { done(false); }
+  });
+
+  (function restoreScene() {
+    var s = store.get(K.scene, null);
+    if (!s || !s.text) return;
+    setArea(s.area);
+    $('sEnd').value = s.end || ''; $('sWho').value = s.who || ''; $('sFeel').value = s.feel || ''; $('sWords').value = s.words || '';
+    current = s;
+    renderScene(s);
+  })();
+
+  /* ---------- SATS spoken wind-down ---------- */
+  $('windListen').addEventListener('click', function () {
+    var saved = store.get(K.scene, null);
+    var lines = [
+      'Lie down, or sit back in a chair. Let your jaw soften. Let your shoulders drop. Let your hands go heavy.',
+      'Breathe in slowly. And breathe out, a little longer.',
+      'Again. In. And a long, easy breath out.',
+      'Once more. And let the breath go on by itself.',
+      'You are not trying to sleep, and you are not trying to stay awake. Just let your attention soften, and let thoughts drift.',
+      'Now step inside your scene. Not watching it. Inside it, looking out through your own eyes.'
+    ];
+    if (saved && saved.text) {
+      lines.push('Here is your scene.');
+      lines.push(saved.text);
+      lines.push('Now let it begin again, at your own pace. Feel the detail. Hear the words. ' + saved.loop);
+    } else {
+      lines.push('Feel one physical detail of the moment after your wish is fulfilled. A handshake. A ring. The weight of keys in your hand.');
+      lines.push('Hear someone say the words you would only hear if it were already done.');
+      lines.push('Thank you. It is done.');
+    }
+    lines.push('When the moment ends, start it again. Same detail, same words, same relief. If you are drifting off, keep only one phrase.');
+    lines.push('Let the last thing you feel be the wish already done. And sleep.');
+    speakLines(lines, 2500);
+  });
+  $('windStop').addEventListener('click', stopSpeech);
+
+  /* ---------- REVISION ---------- */
+  function revisionSteps(r) {
+    var steps = [];
+    steps.push('Close your eyes and go back to ' + noEnd(clean(r.where)) + '. Feel yourself there again, inside your own body.');
+    if (clean(r.who)) steps.push('Notice ' + softLower(noEnd(clean(r.who))) + ' there with you.');
+    steps.push('Let the day run up to the moment just before it went wrong: “' + noEnd(clean(r.moment)) + '.”');
+    steps.push('Now let it go differently: “' + noEnd(clean(r.wish)) + '.”');
+    if (clean(r.words)) steps.push('Hear it said, plainly: “' + capFirst(withEnd(clean(r.words))) + '”');
+    steps.push('Feel the relief of a day that went right. Replay the new version until it feels like the real memory.');
+    steps.push('If the old version pulls you back, don’t argue with it. Just start the new one again from the top.');
+    return steps;
+  }
+  var revCurrent = null;
+  function renderRevision(r) {
+    var ol = $('rSteps');
+    ol.innerHTML = '';
+    revisionSteps(r).forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
+    show($('rOut'), true);
+  }
+  function renderRevLog() {
+    var log = store.get(K.rev, []);
+    var ul = $('rLog');
+    ul.innerHTML = '';
+    log.forEach(function (r) {
+      var li = document.createElement('li');
+      var d = parseISO(r.date);
+      var b = document.createElement('b'); b.textContent = (d ? niceDate(d) : r.date) + ': ';
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(noEnd(clean(r.moment)) + ' → ' + noEnd(clean(r.wish))));
+      ul.appendChild(li);
+    });
+    show($('rEmpty'), log.length === 0);
+    show($('rClear'), log.length > 0);
+  }
+  $('rGenerate').addEventListener('click', function () {
+    var r = { moment: $('rMoment').value, where: $('rWhere').value, who: $('rWho').value, wish: $('rWish').value, words: $('rWords').value, date: isoDate(today()) };
+    var missing = [];
+    if (!clean(r.moment)) missing.push('the moment');
+    if (!clean(r.where)) missing.push('where you were');
+    if (!clean(r.wish)) missing.push('the ending you wish had happened');
+    show($('rErr'), missing.length > 0);
+    if (missing.length) { $('rErr').textContent = 'Please add: ' + missing.join(', ') + '.'; return; }
+    revCurrent = r;
+    renderRevision(r);
+    var log = store.get(K.rev, []);
+    log.unshift(r);
+    store.set(K.rev, log.slice(0, 14));
+    renderRevLog();
+    $('rOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('rListen').addEventListener('click', function () { if (revCurrent) speakLines(revisionSteps(revCurrent), 3000); });
+  $('rStop').addEventListener('click', stopSpeech);
+  $('rClear').addEventListener('click', function () {
+    if (window.confirm('Clear all saved revisions from this browser?')) { store.set(K.rev, []); renderRevLog(); }
+  });
+  renderRevLog();
+
+  /* ---------- 21-NIGHT TRACKER ---------- */
+  function getTracker() {
+    var t = store.get(K.track, null);
+    if (!t || !parseISO(t.start)) { t = { start: isoDate(today()), done: {}, notes: {} }; store.set(K.track, t); }
+    t.done = t.done || {}; t.notes = t.notes || {};
+    return t;
+  }
+  function streakOf(t) {
+    var idx = dayDiff(today(), parseISO(t.start)); // 0-based index of tonight
+    if (idx < 0) return 0;
+    if (idx > 20) idx = 20;
+    var i = t.done[idx + 1] ? idx : idx - 1; // tonight not ticked yet doesn't break the streak
+    var n = 0;
+    while (i >= 0 && t.done[i + 1]) { n++; i--; }
+    return n;
+  }
+  function renderTracker() {
+    var t = getTracker();
+    var start = parseISO(t.start);
+    var idx = dayDiff(today(), start);
+    var doneCount = 0, n;
+    for (n = 1; n <= 21; n++) if (t.done[n]) doneCount++;
+    $('tDone').textContent = doneCount + ' / 21';
+    $('tStreak').textContent = streakOf(t);
+    $('tStart').value = t.start;
+    var msg;
+    if (idx < 0) msg = 'Your 21 nights begin on ' + niceDate(start) + '.';
+    else if (idx > 20) msg = 'Your 21 nights are complete: ' + doneCount + ' of 21 practised. Start a new round whenever you’re ready.';
+    else msg = 'Tonight is night ' + (idx + 1) + ' of 21.';
+    $('tMsg').textContent = msg;
+
+    var saved = store.get(K.scene, null);
+    show($('tScene'), !!(saved && saved.loop));
+    if (saved && saved.loop) $('tLoop').textContent = '“' + saved.loop + '”';
+
+    var list = $('tList');
+    list.innerHTML = '';
+    for (n = 1; n <= 21; n++) {
+      (function (night) {
+        var row = document.createElement('div');
+        row.className = 'night' + (night - 1 === idx ? ' today' : '');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.id = 'n' + night; cb.checked = !!t.done[night];
+        var lab = document.createElement('label');
+        lab.className = 'nlabel'; lab.htmlFor = cb.id; lab.style.margin = '0';
+        lab.textContent = 'Night ' + night;
+        var sp = document.createElement('span');
+        sp.textContent = niceDate(addDays(start, night - 1)) + (night - 1 === idx ? ' · tonight' : '');
+        lab.appendChild(sp);
+        var noteWrap = document.createElement('div');
+        noteWrap.className = 'nnote';
+        var note = document.createElement('input');
+        note.type = 'text'; note.maxLength = 120; note.value = t.notes[night] || '';
+        note.setAttribute('aria-label', 'Note for night ' + night);
+        note.placeholder = 'Note (optional)';
+        noteWrap.appendChild(note);
+        cb.addEventListener('change', function () {
+          var s = getTracker();
+          if (cb.checked) s.done[night] = true; else delete s.done[night];
+          store.set(K.track, s);
+          renderTracker();
+        });
+        note.addEventListener('change', function () {
+          var s = getTracker();
+          var v = clean(note.value);
+          if (v) s.notes[night] = v; else delete s.notes[night];
+          store.set(K.track, s);
+        });
+        row.appendChild(cb); row.appendChild(lab); row.appendChild(noteWrap);
+        list.appendChild(row);
+      })(n);
+    }
+  }
+  $('tSetStart').addEventListener('click', function () {
+    var v = $('tStart').value;
+    if (!parseISO(v)) return;
+    var t = getTracker(); t.start = v; store.set(K.track, t); renderTracker();
+  });
+  $('tReset').addEventListener('click', function () {
+    if (!window.confirm('Start a new 21 nights from today? This clears the current ticks and notes.')) return;
+    store.set(K.track, { start: isoDate(today()), done: {}, notes: {} });
+    renderTracker();
+  });
+  $('tOpenScene').addEventListener('click', function () { selectTab('scene'); });
+
+  /* ---------- init ---------- */
+  selectTab(store.get(K.tab, 'scene'));
+  route();
+})();
+</script>
+</body>
+</html>
