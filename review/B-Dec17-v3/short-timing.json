@@ -1,0 +1,44 @@
+{
+ "format": "short",
+ "voice": "avocado_v2:MAI_01",
+ "speed": 95,
+ "total_duration": 40.149,
+ "turns": [
+  {
+   "turn": 1,
+   "start": 0.0,
+   "duration": 5.737,
+   "text": "You're not using AI to automate your business. You're using it to give yourself another job."
+  },
+  {
+   "turn": 2,
+   "start": 5.737,
+   "duration": 8.895,
+   "text": "Imagine a landscaping business. AI writes a follow-up, but you still have to find the quote, check for replies, and remember to send it."
+  },
+  {
+   "turn": 3,
+   "start": 14.632,
+   "duration": 8.895,
+   "text": "Instead, give the workflow a job. Two days after a quote goes out, check the inbox. If the customer replied, stop and notify the owner."
+  },
+  {
+   "turn": 4,
+   "start": 23.527,
+   "duration": 7.884,
+   "text": "Otherwise, have AI draft a reminder using the original quote. The owner checks the price and recipient before approving."
+  },
+  {
+   "turn": 5,
+   "start": 31.411,
+   "duration": 5.4,
+   "text": "Check again for replies. If nothing changed, send the approved email and log it."
+  },
+  {
+   "turn": 6,
+   "start": 36.812,
+   "duration": 3.337,
+   "text": "Take the free AI Automation Quiz and get the sample."
+  }
+ ]
+}
