@@ -1,0 +1,32 @@
+{
+ "format": "short1",
+ "voice": "avocado_v2:MAI_01",
+ "speed": 95,
+ "total_duration": 43.748,
+ "turns": [
+  {
+   "turn": 1,
+   "start": 0.0,
+   "duration": 12.684,
+   "text": "Write it like it already happened. Not, I want. Not, I hope. Not, someday. Open your journal and date it three months from now. Then write the most ordinary page you can."
+  },
+  {
+   "turn": 2,
+   "start": 12.684,
+   "duration": 10.326,
+   "text": "Today was my first full week in the new role. The commute already feels normal. Notice what you just did. You stopped asking, and started remembering."
+  },
+  {
+   "turn": 3,
+   "start": 23.011,
+   "duration": 12.811,
+   "text": "You wrote from the end, in the past tense, the way you would write about anything that was already yours. Neville Goddard called it assuming the feeling of the wish fulfilled. The page does not do the work."
+  },
+  {
+   "turn": 4,
+   "start": 35.822,
+   "duration": 7.926,
+   "text": "The page puts you in the state where the work is already done. Write the page. Then close the book, and live from it."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "format": "short3",
+ "voice": "avocado_v2:MAI_01",
+ "speed": 95,
+ "total_duration": 46.527,
+ "turns": [
+  {
+   "turn": 1,
+   "start": 0.0,
+   "duration": 13.316,
+   "text": "A man once imagined a conversation, and the world answered it. In Neville Goddard's book, The Law and the Promise, a student called F.B. wanted a recording that had been out of print since June."
+  },
+  {
+   "turn": 2,
+   "start": 13.316,
+   "duration": 14.958,
+   "text": "Every store said the same thing. Unavailable. So he lay down and imagined walking into his record shop and asking the salesman, do you have it? And in his imagination, the salesman answered, yes, I have."
+  },
+  {
+   "turn": 3,
+   "start": 28.274,
+   "duration": 12.179,
+   "text": "He repeated the scene until it felt real. That afternoon he went to the shop. The salesman said no. But as F.B. turned to leave, he spotted the album itself, sitting on a top shelf."
+  },
+  {
+   "turn": 4,
+   "start": 40.453,
+   "duration": 6.074,
+   "text": "The scene did not play out exactly as he built it. It rarely does. The result did."
+  }
+ ]
+}
