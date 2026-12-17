@@ -57,6 +57,11 @@ After building, use `npm run preview` to serve the production demo on port 5173.
 
 After Pages deploys, run `npm run journey -- live`. This always checks SHA-256 hashes for the HTML and every asset. A mismatch can mean that the public cache still serves an older build. Retry after deployment. If the browser cannot use the host's HTTPS proxy, `CURL_TRANSPORT=1` lets curl 7.83 or newer fetch each public response for Chromium. Both paths require the public site to serve the complete game.
 
+## Repeating the trading checks
+
+- `npm run balance -- 5` runs one simulated hour per seed for each edition. Choose another seed count or use `npm run --silent balance -- 5 --json` for a machine-readable table. Net gains include cargo at cost and equipment, less the starting balance and outstanding fuel cost.
+- `npm run watch -- live 600` starts a fresh pilot, returns to the title and chooses **Watch it play**. Leave the test running. It observes visible sales and compares each port, cargo receipt, credit balance and net worth with the seeded simulation. It checks for errors, gaps in trading and any change to the original pilot's save. It stops after a sale beyond ten minutes of both real and simulated time. Use `local` in place of `live` for preview.
+
 To rebuild the original art with Blender 4.5 LTS, run these commands from `space-trade/` and build again.
 
 ```sh

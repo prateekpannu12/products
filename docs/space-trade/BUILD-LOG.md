@@ -46,3 +46,10 @@ Times are UTC. Work began 17 December 2026 at 13:02:51. The target is a free, pl
 | Final equipment | Kestrel, 12 t | Atlas, all six fittings, 58 t |
 
 - All 13 tests passed. Both editions built, the grep check passed and the demo was 2,508,963 bytes. Viewed the 1280 × 800 title, flight and trade screens again. The initial 7 t Star silk suggestion and the estimate fit beside all 12 rows. Next is the real-time hands-free run. Larger ships still need their own art.
+
+## 17 December · 17:20 · M5 — Ten-minute hands-free watch run
+
+- Took over the build from the earlier agent. Added `npm run watch -- local|live <seconds>`. It starts a pilot, returns to the title and chooses **Watch it play**, then reads every visible sale receipt from the DOM. Each receipt is checked against a seeded reference run of the same trader.
+- Ran it locally against the committed demo in headless Chromium at 960 × 640, with software WebGL. Result: `Watch passed` after 676.7 s of real time and 615.9 s of simulated time. It recorded 26 sales, 26 loads and 26 departures, with no console errors. Every receipt matched the reference port, credits and net worth. All three ports were used and the longest gap between sales was 39.6 s. Net worth rose from 1,400 to 17,388 cr, and the player's own save was unchanged.
+- Playwright's bundled browser is missing on this host. Use `CHROME=~/.cache/driftline/chrome-headless-shell-linux64/chrome-headless-shell`.
+- Next is the expansion ordered on 17 December: ship interior, planet landing, points of interest, the story and the romance arc.
