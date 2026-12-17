@@ -1,0 +1,17 @@
+/workspace/products
+README.md
+claude-pack
+docs
+work
+5eee158 Remove GPT proof test file
+0677e6d Add harmless GPT proof test file
+be5e025 Grabby update Part 2 (core + funnel) 2026-12-09: docs/delivery/Realtor-Organised-FrontEnd.zip
+Python 3.12.14
+v24.22.3
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+git version 2.56.1
+Blender 4.3.2
+/bin/bash: line 23: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/pip: cannot execute: required file not found
+numpy                     2.3.5
+pillow                    13.0.0
+CODEX-ENV-TEST-OK
