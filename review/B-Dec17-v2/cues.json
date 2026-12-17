@@ -1,0 +1,749 @@
+{
+  "fps": 30,
+  "cues": [
+    {
+      "text": "You're not using AI",
+      "start": 0.12,
+      "end": 1.476,
+      "frame": 4,
+      "section_frame": 4,
+      "section": "hero"
+    },
+    {
+      "text": "to automate your business.",
+      "start": 1.476,
+      "end": 2.895,
+      "frame": 44,
+      "section_frame": 44,
+      "section": "hero"
+    },
+    {
+      "text": "You're using it",
+      "start": 3.235,
+      "end": 4.245,
+      "frame": 97,
+      "section_frame": 97,
+      "section": "hero"
+    },
+    {
+      "text": "to give yourself another job.",
+      "start": 4.245,
+      "end": 6.02,
+      "frame": 127,
+      "section_frame": 127,
+      "section": "hero"
+    },
+    {
+      "text": "Imagine Maya runs a landscaping business.",
+      "start": 6.32,
+      "end": 9.268,
+      "frame": 190,
+      "section_frame": 4,
+      "section": "content-1"
+    },
+    {
+      "text": "On Monday morning, she emails Alex a quote",
+      "start": 9.608,
+      "end": 12.372,
+      "frame": 288,
+      "section_frame": 102,
+      "section": "content-1"
+    },
+    {
+      "text": "for eight hundred dollars",
+      "start": 12.372,
+      "end": 14.156,
+      "frame": 371,
+      "section_frame": 185,
+      "section": "content-1"
+    },
+    {
+      "text": "to repair a patio.",
+      "start": 14.156,
+      "end": 15.429,
+      "frame": 425,
+      "section_frame": 239,
+      "section": "content-1"
+    },
+    {
+      "text": "She wants to follow up on Wednesday",
+      "start": 15.769,
+      "end": 17.876,
+      "frame": 473,
+      "section_frame": 287,
+      "section": "content-1"
+    },
+    {
+      "text": "if she hasn't heard back.",
+      "start": 17.876,
+      "end": 19.453,
+      "frame": 536,
+      "section_frame": 350,
+      "section": "content-1"
+    },
+    {
+      "text": "She could open a chat window and ask AI",
+      "start": 19.753,
+      "end": 22.422,
+      "frame": 593,
+      "section_frame": 4,
+      "section": "content-2"
+    },
+    {
+      "text": "to write a friendly reminder.",
+      "start": 22.422,
+      "end": 24.157,
+      "frame": 673,
+      "section_frame": 84,
+      "section": "content-2"
+    },
+    {
+      "text": "But first she has",
+      "start": 24.497,
+      "end": 25.843,
+      "frame": 735,
+      "section_frame": 146,
+      "section": "content-2"
+    },
+    {
+      "text": "to remember which quotes are due,",
+      "start": 25.843,
+      "end": 27.502,
+      "frame": 775,
+      "section_frame": 186,
+      "section": "content-2"
+    },
+    {
+      "text": "find the right email thread,",
+      "start": 27.502,
+      "end": 29.442,
+      "frame": 825,
+      "section_frame": 236,
+      "section": "content-2"
+    },
+    {
+      "text": "and check whether Alex already answered.",
+      "start": 29.442,
+      "end": 31.653,
+      "frame": 883,
+      "section_frame": 294,
+      "section": "content-2"
+    },
+    {
+      "text": "Try a different design.",
+      "start": 31.953,
+      "end": 33.369,
+      "frame": 959,
+      "section_frame": 4,
+      "section": "content-3"
+    },
+    {
+      "text": "Give the workflow responsibility",
+      "start": 33.709,
+      "end": 35.836,
+      "frame": 1011,
+      "section_frame": 56,
+      "section": "content-3"
+    },
+    {
+      "text": "for getting each quote to a clear outcome.",
+      "start": 35.836,
+      "end": 38.408,
+      "frame": 1075,
+      "section_frame": 120,
+      "section": "content-3"
+    },
+    {
+      "text": "Let software track the dates,",
+      "start": 38.748,
+      "end": 40.881,
+      "frame": 1162,
+      "section_frame": 207,
+      "section": "content-3"
+    },
+    {
+      "text": "let AI help with wording,",
+      "start": 40.881,
+      "end": 42.911,
+      "frame": 1226,
+      "section_frame": 271,
+      "section": "content-3"
+    },
+    {
+      "text": "and leave the decision to send with Maya.",
+      "start": 42.911,
+      "end": 45.487,
+      "frame": 1287,
+      "section_frame": 332,
+      "section": "content-3"
+    },
+    {
+      "text": "Here's how that would work.",
+      "start": 45.787,
+      "end": 47.357,
+      "frame": 1374,
+      "section_frame": 4,
+      "section": "content-4"
+    },
+    {
+      "text": "When Maya sends the quote,",
+      "start": 47.697,
+      "end": 49.409,
+      "frame": 1431,
+      "section_frame": 61,
+      "section": "content-4"
+    },
+    {
+      "text": "her system records the quote number,",
+      "start": 49.409,
+      "end": 52.018,
+      "frame": 1482,
+      "section_frame": 112,
+      "section": "content-4"
+    },
+    {
+      "text": "the customer, the email thread,",
+      "start": 52.018,
+      "end": 54.16,
+      "frame": 1561,
+      "section_frame": 191,
+      "section": "content-4"
+    },
+    {
+      "text": "and the time.",
+      "start": 54.16,
+      "end": 55.217,
+      "frame": 1625,
+      "section_frame": 255,
+      "section": "content-4"
+    },
+    {
+      "text": "It schedules a check for two days later.",
+      "start": 55.557,
+      "end": 57.953,
+      "frame": 1667,
+      "section_frame": 297,
+      "section": "content-4"
+    },
+    {
+      "text": "On Wednesday, the first step is",
+      "start": 58.253,
+      "end": 60.125,
+      "frame": 1748,
+      "section_frame": 4,
+      "section": "content-5"
+    },
+    {
+      "text": "to read the thread.",
+      "start": 60.125,
+      "end": 61.363,
+      "frame": 1804,
+      "section_frame": 60,
+      "section": "content-5"
+    },
+    {
+      "text": "Suppose Alex already asked whether the",
+      "start": 61.703,
+      "end": 64.253,
+      "frame": 1851,
+      "section_frame": 107,
+      "section": "content-5"
+    },
+    {
+      "text": "price includes hauling away the old stone.",
+      "start": 64.253,
+      "end": 66.95,
+      "frame": 1928,
+      "section_frame": 184,
+      "section": "content-5"
+    },
+    {
+      "text": "A generic reminder would",
+      "start": 67.29,
+      "end": 68.908,
+      "frame": 2019,
+      "section_frame": 275,
+      "section": "content-5"
+    },
+    {
+      "text": "ignore that question.",
+      "start": 68.908,
+      "end": 70.269,
+      "frame": 2067,
+      "section_frame": 323,
+      "section": "content-5"
+    },
+    {
+      "text": "Stop the sequence",
+      "start": 70.609,
+      "end": 71.869,
+      "frame": 2118,
+      "section_frame": 374,
+      "section": "content-5"
+    },
+    {
+      "text": "and put the question in front of Maya.",
+      "start": 71.869,
+      "end": 74.02,
+      "frame": 2156,
+      "section_frame": 412,
+      "section": "content-5"
+    },
+    {
+      "text": "Now rewind.",
+      "start": 74.32,
+      "end": 75.277,
+      "frame": 2230,
+      "section_frame": 4,
+      "section": "content-6"
+    },
+    {
+      "text": "This time there's no reply.",
+      "start": 75.617,
+      "end": 77.373,
+      "frame": 2269,
+      "section_frame": 43,
+      "section": "content-6"
+    },
+    {
+      "text": "Check the quote record too.",
+      "start": 77.713,
+      "end": 79.245,
+      "frame": 2331,
+      "section_frame": 105,
+      "section": "content-6"
+    },
+    {
+      "text": "If Maya marked it accepted after",
+      "start": 79.585,
+      "end": 81.77,
+      "frame": 2388,
+      "section_frame": 162,
+      "section": "content-6"
+    },
+    {
+      "text": "a phone call, close the reminder.",
+      "start": 81.77,
+      "end": 83.947,
+      "frame": 2453,
+      "section_frame": 227,
+      "section": "content-6"
+    },
+    {
+      "text": "If the record is missing or the inbox",
+      "start": 84.287,
+      "end": 86.879,
+      "frame": 2529,
+      "section_frame": 303,
+      "section": "content-6"
+    },
+    {
+      "text": "is unavailable, flag it for review.",
+      "start": 86.879,
+      "end": 89.553,
+      "frame": 2606,
+      "section_frame": 380,
+      "section": "content-6"
+    },
+    {
+      "text": "Let's say the quote is still open.",
+      "start": 89.853,
+      "end": 91.624,
+      "frame": 2696,
+      "section_frame": 4,
+      "section": "content-7"
+    },
+    {
+      "text": "Give AI the customer name,",
+      "start": 91.964,
+      "end": 93.791,
+      "frame": 2759,
+      "section_frame": 67,
+      "section": "content-7"
+    },
+    {
+      "text": "the scope, and the quoted amount.",
+      "start": 93.791,
+      "end": 95.919,
+      "frame": 2814,
+      "section_frame": 122,
+      "section": "content-7"
+    },
+    {
+      "text": "Ask for two short sentences.",
+      "start": 96.259,
+      "end": 97.97,
+      "frame": 2888,
+      "section_frame": 196,
+      "section": "content-7"
+    },
+    {
+      "text": "Tell it to use only those details and",
+      "start": 98.31,
+      "end": 100.882,
+      "frame": 2949,
+      "section_frame": 257,
+      "section": "content-7"
+    },
+    {
+      "text": "to leave out discounts",
+      "start": 100.882,
+      "end": 102.403,
+      "frame": 3026,
+      "section_frame": 334,
+      "section": "content-7"
+    },
+    {
+      "text": "and scheduling promises.",
+      "start": 102.403,
+      "end": 104.12,
+      "frame": 3072,
+      "section_frame": 380,
+      "section": "content-7"
+    },
+    {
+      "text": "Here's one possible draft.",
+      "start": 104.42,
+      "end": 106.236,
+      "frame": 3133,
+      "section_frame": 4,
+      "section": "content-8"
+    },
+    {
+      "text": "Hi Alex, did you get my eight",
+      "start": 106.576,
+      "end": 108.515,
+      "frame": 3197,
+      "section_frame": 68,
+      "section": "content-8"
+    },
+    {
+      "text": "hundred dollar patio repair quote?",
+      "start": 108.515,
+      "end": 110.761,
+      "frame": 3255,
+      "section_frame": 126,
+      "section": "content-8"
+    },
+    {
+      "text": "Happy to answer any questions.",
+      "start": 111.101,
+      "end": 112.968,
+      "frame": 3333,
+      "section_frame": 204,
+      "section": "content-8"
+    },
+    {
+      "text": "That's all Maya needs",
+      "start": 113.308,
+      "end": 114.733,
+      "frame": 3399,
+      "section_frame": 270,
+      "section": "content-8"
+    },
+    {
+      "text": "for a first reminder.",
+      "start": 114.733,
+      "end": 116.153,
+      "frame": 3442,
+      "section_frame": 313,
+      "section": "content-8"
+    },
+    {
+      "text": "Put the draft next to the original quote.",
+      "start": 116.453,
+      "end": 118.84,
+      "frame": 3494,
+      "section_frame": 4,
+      "section": "content-9"
+    },
+    {
+      "text": "Maya checks the address, scope, and amount.",
+      "start": 119.18,
+      "end": 121.722,
+      "frame": 3575,
+      "section_frame": 85,
+      "section": "content-9"
+    },
+    {
+      "text": "If the draft says eight hundred dollars",
+      "start": 122.062,
+      "end": 124.45,
+      "frame": 3662,
+      "section_frame": 172,
+      "section": "content-9"
+    },
+    {
+      "text": "including materials, but the quote doesn't",
+      "start": 124.45,
+      "end": 127.281,
+      "frame": 3733,
+      "section_frame": 243,
+      "section": "content-9"
+    },
+    {
+      "text": "mention materials, she removes that phrase",
+      "start": 127.281,
+      "end": 130.62,
+      "frame": 3818,
+      "section_frame": 328,
+      "section": "content-9"
+    },
+    {
+      "text": "before approving the exact text.",
+      "start": 130.62,
+      "end": 132.753,
+      "frame": 3919,
+      "section_frame": 429,
+      "section": "content-9"
+    },
+    {
+      "text": "What if Alex replies while Maya is reading?",
+      "start": 133.053,
+      "end": 135.569,
+      "frame": 3992,
+      "section_frame": 4,
+      "section": "content-10"
+    },
+    {
+      "text": "Check the thread",
+      "start": 135.909,
+      "end": 137.001,
+      "frame": 4077,
+      "section_frame": 89,
+      "section": "content-10"
+    },
+    {
+      "text": "and quote again just before sending.",
+      "start": 137.001,
+      "end": 139.083,
+      "frame": 4110,
+      "section_frame": 122,
+      "section": "content-10"
+    },
+    {
+      "text": "If either changed, cancel the pending send",
+      "start": 139.423,
+      "end": 142.255,
+      "frame": 4183,
+      "section_frame": 195,
+      "section": "content-10"
+    },
+    {
+      "text": "and show Maya what's new.",
+      "start": 142.255,
+      "end": 143.853,
+      "frame": 4268,
+      "section_frame": 280,
+      "section": "content-10"
+    },
+    {
+      "text": "Her approval applied",
+      "start": 144.193,
+      "end": 145.585,
+      "frame": 4326,
+      "section_frame": 338,
+      "section": "content-10"
+    },
+    {
+      "text": "to the earlier version.",
+      "start": 145.585,
+      "end": 146.887,
+      "frame": 4368,
+      "section_frame": 380,
+      "section": "content-10"
+    },
+    {
+      "text": "Otherwise, send the approved message.",
+      "start": 147.187,
+      "end": 149.302,
+      "frame": 4416,
+      "section_frame": 4,
+      "section": "content-11"
+    },
+    {
+      "text": "Save the message identifier",
+      "start": 149.642,
+      "end": 151.647,
+      "frame": 4489,
+      "section_frame": 77,
+      "section": "content-11"
+    },
+    {
+      "text": "and time with the quote.",
+      "start": 151.647,
+      "end": 153.104,
+      "frame": 4549,
+      "section_frame": 137,
+      "section": "content-11"
+    },
+    {
+      "text": "Mark this reminder complete",
+      "start": 153.444,
+      "end": 155.325,
+      "frame": 4603,
+      "section_frame": 191,
+      "section": "content-11"
+    },
+    {
+      "text": "so the next scheduled check skips it.",
+      "start": 155.325,
+      "end": 157.537,
+      "frame": 4660,
+      "section_frame": 248,
+      "section": "content-11"
+    },
+    {
+      "text": "If the send result is unclear,",
+      "start": 157.877,
+      "end": 160.015,
+      "frame": 4736,
+      "section_frame": 324,
+      "section": "content-11"
+    },
+    {
+      "text": "check the sent folder before trying again.",
+      "start": 160.015,
+      "end": 162.853,
+      "frame": 4800,
+      "section_frame": 388,
+      "section": "content-11"
+    },
+    {
+      "text": "Before connecting a real mailbox,",
+      "start": 163.153,
+      "end": 165.44,
+      "frame": 4895,
+      "section_frame": 4,
+      "section": "content-12"
+    },
+    {
+      "text": "test three fictional quotes",
+      "start": 165.44,
+      "end": 167.248,
+      "frame": 4963,
+      "section_frame": 72,
+      "section": "content-12"
+    },
+    {
+      "text": "with sending disabled.",
+      "start": 167.248,
+      "end": 168.788,
+      "frame": 5017,
+      "section_frame": 126,
+      "section": "content-12"
+    },
+    {
+      "text": "One already has a reply.",
+      "start": 169.128,
+      "end": 170.737,
+      "frame": 5074,
+      "section_frame": 183,
+      "section": "content-12"
+    },
+    {
+      "text": "One has a missing price.",
+      "start": 171.077,
+      "end": 172.638,
+      "frame": 5132,
+      "section_frame": 241,
+      "section": "content-12"
+    },
+    {
+      "text": "One is ready.",
+      "start": 172.978,
+      "end": 173.928,
+      "frame": 5189,
+      "section_frame": 298,
+      "section": "content-12"
+    },
+    {
+      "text": "Only the third should reach the",
+      "start": 174.268,
+      "end": 175.964,
+      "frame": 5228,
+      "section_frame": 337,
+      "section": "content-12"
+    },
+    {
+      "text": "approval screen with a draft.",
+      "start": 175.964,
+      "end": 177.62,
+      "frame": 5279,
+      "section_frame": 388,
+      "section": "content-12"
+    },
+    {
+      "text": "That's the difference between asking",
+      "start": 177.92,
+      "end": 179.846,
+      "frame": 5338,
+      "section_frame": 4,
+      "section": "content-13"
+    },
+    {
+      "text": "for an email and designing a follow-up job.",
+      "start": 179.846,
+      "end": 182.793,
+      "frame": 5395,
+      "section_frame": 61,
+      "section": "content-13"
+    },
+    {
+      "text": "The free sample from the AI",
+      "start": 183.133,
+      "end": 185.269,
+      "frame": 5494,
+      "section_frame": 160,
+      "section": "content-13"
+    },
+    {
+      "text": "Automation Pack covers email triage,",
+      "start": 185.269,
+      "end": 187.982,
+      "frame": 5558,
+      "section_frame": 224,
+      "section": "content-13"
+    },
+    {
+      "text": "lead follow-up drafts, and review replies.",
+      "start": 187.982,
+      "end": 190.975,
+      "frame": 5639,
+      "section_frame": 305,
+      "section": "content-13"
+    },
+    {
+      "text": "After the quiz,",
+      "start": 191.315,
+      "end": 192.463,
+      "frame": 5739,
+      "section_frame": 405,
+      "section": "content-13"
+    },
+    {
+      "text": "enter your email to request it.",
+      "start": 192.463,
+      "end": 194.287,
+      "frame": 5774,
+      "section_frame": 440,
+      "section": "content-13"
+    },
+    {
+      "text": "Take the free AI Automation Quiz",
+      "start": 194.587,
+      "end": 196.949,
+      "frame": 5838,
+      "section_frame": 4,
+      "section": "outro"
+    },
+    {
+      "text": "and get the sample.",
+      "start": 196.949,
+      "end": 198.22,
+      "frame": 5908,
+      "section_frame": 74,
+      "section": "outro"
+    }
+  ]
+}

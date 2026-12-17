@@ -1,0 +1,372 @@
+1
+00:00:00,120 --> 00:00:01,476
+You're not using AI
+
+2
+00:00:01,476 --> 00:00:02,895
+to automate your business.
+
+3
+00:00:03,235 --> 00:00:04,245
+You're using it
+
+4
+00:00:04,245 --> 00:00:06,020
+to give yourself another job.
+
+5
+00:00:06,320 --> 00:00:09,268
+Imagine Maya runs a landscaping business.
+
+6
+00:00:09,608 --> 00:00:12,372
+On Monday morning, she emails Alex a quote
+
+7
+00:00:12,372 --> 00:00:14,156
+for eight hundred dollars
+
+8
+00:00:14,156 --> 00:00:15,429
+to repair a patio.
+
+9
+00:00:15,769 --> 00:00:17,876
+She wants to follow up on Wednesday
+
+10
+00:00:17,876 --> 00:00:19,453
+if she hasn't heard back.
+
+11
+00:00:19,753 --> 00:00:22,422
+She could open a chat window and ask AI
+
+12
+00:00:22,422 --> 00:00:24,157
+to write a friendly reminder.
+
+13
+00:00:24,497 --> 00:00:25,843
+But first she has
+
+14
+00:00:25,843 --> 00:00:27,502
+to remember which quotes are due,
+
+15
+00:00:27,502 --> 00:00:29,442
+find the right email thread,
+
+16
+00:00:29,442 --> 00:00:31,653
+and check whether Alex already answered.
+
+17
+00:00:31,953 --> 00:00:33,369
+Try a different design.
+
+18
+00:00:33,709 --> 00:00:35,836
+Give the workflow responsibility
+
+19
+00:00:35,836 --> 00:00:38,408
+for getting each quote to a clear outcome.
+
+20
+00:00:38,748 --> 00:00:40,881
+Let software track the dates,
+
+21
+00:00:40,881 --> 00:00:42,911
+let AI help with wording,
+
+22
+00:00:42,911 --> 00:00:45,487
+and leave the decision to send with Maya.
+
+23
+00:00:45,787 --> 00:00:47,357
+Here's how that would work.
+
+24
+00:00:47,697 --> 00:00:49,409
+When Maya sends the quote,
+
+25
+00:00:49,409 --> 00:00:52,018
+her system records the quote number,
+
+26
+00:00:52,018 --> 00:00:54,160
+the customer, the email thread,
+
+27
+00:00:54,160 --> 00:00:55,217
+and the time.
+
+28
+00:00:55,557 --> 00:00:57,953
+It schedules a check for two days later.
+
+29
+00:00:58,253 --> 00:01:00,125
+On Wednesday, the first step is
+
+30
+00:01:00,125 --> 00:01:01,363
+to read the thread.
+
+31
+00:01:01,703 --> 00:01:04,253
+Suppose Alex already asked whether the
+
+32
+00:01:04,253 --> 00:01:06,950
+price includes hauling away the old stone.
+
+33
+00:01:07,290 --> 00:01:08,908
+A generic reminder would
+
+34
+00:01:08,908 --> 00:01:10,269
+ignore that question.
+
+35
+00:01:10,609 --> 00:01:11,869
+Stop the sequence
+
+36
+00:01:11,869 --> 00:01:14,020
+and put the question in front of Maya.
+
+37
+00:01:14,320 --> 00:01:15,277
+Now rewind.
+
+38
+00:01:15,617 --> 00:01:17,373
+This time there's no reply.
+
+39
+00:01:17,713 --> 00:01:19,245
+Check the quote record too.
+
+40
+00:01:19,585 --> 00:01:21,770
+If Maya marked it accepted after
+
+41
+00:01:21,770 --> 00:01:23,947
+a phone call, close the reminder.
+
+42
+00:01:24,287 --> 00:01:26,879
+If the record is missing or the inbox
+
+43
+00:01:26,879 --> 00:01:29,553
+is unavailable, flag it for review.
+
+44
+00:01:29,853 --> 00:01:31,624
+Let's say the quote is still open.
+
+45
+00:01:31,964 --> 00:01:33,791
+Give AI the customer name,
+
+46
+00:01:33,791 --> 00:01:35,919
+the scope, and the quoted amount.
+
+47
+00:01:36,259 --> 00:01:37,970
+Ask for two short sentences.
+
+48
+00:01:38,310 --> 00:01:40,882
+Tell it to use only those details and
+
+49
+00:01:40,882 --> 00:01:42,403
+to leave out discounts
+
+50
+00:01:42,403 --> 00:01:44,120
+and scheduling promises.
+
+51
+00:01:44,420 --> 00:01:46,236
+Here's one possible draft.
+
+52
+00:01:46,576 --> 00:01:48,515
+Hi Alex, did you get my eight
+
+53
+00:01:48,515 --> 00:01:50,761
+hundred dollar patio repair quote?
+
+54
+00:01:51,101 --> 00:01:52,968
+Happy to answer any questions.
+
+55
+00:01:53,308 --> 00:01:54,733
+That's all Maya needs
+
+56
+00:01:54,733 --> 00:01:56,153
+for a first reminder.
+
+57
+00:01:56,453 --> 00:01:58,840
+Put the draft next to the original quote.
+
+58
+00:01:59,180 --> 00:02:01,722
+Maya checks the address, scope, and amount.
+
+59
+00:02:02,062 --> 00:02:04,450
+If the draft says eight hundred dollars
+
+60
+00:02:04,450 --> 00:02:07,281
+including materials, but the quote doesn't
+
+61
+00:02:07,281 --> 00:02:10,620
+mention materials, she removes that phrase
+
+62
+00:02:10,620 --> 00:02:12,753
+before approving the exact text.
+
+63
+00:02:13,053 --> 00:02:15,569
+What if Alex replies while Maya is reading?
+
+64
+00:02:15,909 --> 00:02:17,001
+Check the thread
+
+65
+00:02:17,001 --> 00:02:19,083
+and quote again just before sending.
+
+66
+00:02:19,423 --> 00:02:22,255
+If either changed, cancel the pending send
+
+67
+00:02:22,255 --> 00:02:23,853
+and show Maya what's new.
+
+68
+00:02:24,193 --> 00:02:25,585
+Her approval applied
+
+69
+00:02:25,585 --> 00:02:26,887
+to the earlier version.
+
+70
+00:02:27,187 --> 00:02:29,302
+Otherwise, send the approved message.
+
+71
+00:02:29,642 --> 00:02:31,647
+Save the message identifier
+
+72
+00:02:31,647 --> 00:02:33,104
+and time with the quote.
+
+73
+00:02:33,444 --> 00:02:35,325
+Mark this reminder complete
+
+74
+00:02:35,325 --> 00:02:37,537
+so the next scheduled check skips it.
+
+75
+00:02:37,877 --> 00:02:40,015
+If the send result is unclear,
+
+76
+00:02:40,015 --> 00:02:42,853
+check the sent folder before trying again.
+
+77
+00:02:43,153 --> 00:02:45,440
+Before connecting a real mailbox,
+
+78
+00:02:45,440 --> 00:02:47,248
+test three fictional quotes
+
+79
+00:02:47,248 --> 00:02:48,788
+with sending disabled.
+
+80
+00:02:49,128 --> 00:02:50,737
+One already has a reply.
+
+81
+00:02:51,077 --> 00:02:52,638
+One has a missing price.
+
+82
+00:02:52,978 --> 00:02:53,928
+One is ready.
+
+83
+00:02:54,268 --> 00:02:55,964
+Only the third should reach the
+
+84
+00:02:55,964 --> 00:02:57,620
+approval screen with a draft.
+
+85
+00:02:57,920 --> 00:02:59,846
+That's the difference between asking
+
+86
+00:02:59,846 --> 00:03:02,793
+for an email and designing a follow-up job.
+
+87
+00:03:03,133 --> 00:03:05,269
+The free sample from the AI
+
+88
+00:03:05,269 --> 00:03:07,982
+Automation Pack covers email triage,
+
+89
+00:03:07,982 --> 00:03:10,975
+lead follow-up drafts, and review replies.
+
+90
+00:03:11,315 --> 00:03:12,463
+After the quiz,
+
+91
+00:03:12,463 --> 00:03:14,287
+enter your email to request it.
+
+92
+00:03:14,587 --> 00:03:16,949
+Take the free AI Automation Quiz
+
+93
+00:03:16,949 --> 00:03:18,220
+and get the sample.
+

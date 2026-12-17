@@ -1,0 +1,127 @@
+{
+  "fps": 30,
+  "total_frames": 5952,
+  "total_duration": 198.4,
+  "sections": [
+    {
+      "name": "hero",
+      "label": "Hook",
+      "start_time": 0.0,
+      "duration": 6.2,
+      "start_frame": 0,
+      "duration_frames": 186
+    },
+    {
+      "name": "content-1",
+      "label": "Quote",
+      "start_time": 6.2,
+      "duration": 13.433333333333334,
+      "start_frame": 186,
+      "duration_frames": 403
+    },
+    {
+      "name": "content-2",
+      "label": "Task",
+      "start_time": 19.633333333333333,
+      "duration": 12.2,
+      "start_frame": 589,
+      "duration_frames": 366
+    },
+    {
+      "name": "content-3",
+      "label": "Workflow",
+      "start_time": 31.833333333333332,
+      "duration": 13.833333333333334,
+      "start_frame": 955,
+      "duration_frames": 415
+    },
+    {
+      "name": "content-4",
+      "label": "Timer",
+      "start_time": 45.666666666666664,
+      "duration": 12.466666666666667,
+      "start_frame": 1370,
+      "duration_frames": 374
+    },
+    {
+      "name": "content-5",
+      "label": "Inbox",
+      "start_time": 58.13333333333333,
+      "duration": 16.066666666666666,
+      "start_frame": 1744,
+      "duration_frames": 482
+    },
+    {
+      "name": "content-6",
+      "label": "Status",
+      "start_time": 74.2,
+      "duration": 15.533333333333333,
+      "start_frame": 2226,
+      "duration_frames": 466
+    },
+    {
+      "name": "content-7",
+      "label": "Draft",
+      "start_time": 89.73333333333333,
+      "duration": 14.566666666666666,
+      "start_frame": 2692,
+      "duration_frames": 437
+    },
+    {
+      "name": "content-8",
+      "label": "Email",
+      "start_time": 104.3,
+      "duration": 12.033333333333333,
+      "start_frame": 3129,
+      "duration_frames": 361
+    },
+    {
+      "name": "content-9",
+      "label": "Review",
+      "start_time": 116.33333333333333,
+      "duration": 16.6,
+      "start_frame": 3490,
+      "duration_frames": 498
+    },
+    {
+      "name": "content-10",
+      "label": "Recheck",
+      "start_time": 132.93333333333334,
+      "duration": 14.133333333333333,
+      "start_frame": 3988,
+      "duration_frames": 424
+    },
+    {
+      "name": "content-11",
+      "label": "Log",
+      "start_time": 147.06666666666666,
+      "duration": 15.966666666666667,
+      "start_frame": 4412,
+      "duration_frames": 479
+    },
+    {
+      "name": "content-12",
+      "label": "Tests",
+      "start_time": 163.03333333333333,
+      "duration": 14.766666666666667,
+      "start_frame": 4891,
+      "duration_frames": 443
+    },
+    {
+      "name": "content-13",
+      "label": "Pack",
+      "start_time": 177.8,
+      "duration": 16.666666666666668,
+      "start_frame": 5334,
+      "duration_frames": 500
+    },
+    {
+      "name": "outro",
+      "label": "Quiz",
+      "start_time": 194.46666666666667,
+      "duration": 3.933333333333333,
+      "start_frame": 5834,
+      "duration_frames": 118
+    }
+  ]
+}
