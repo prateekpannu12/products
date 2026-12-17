@@ -19,7 +19,8 @@ export function selectLot(ui: Interface, id?: string) {
   const pick = id ? w.goods.find((g) => g.id === id) : aboard
   const offer = best(w, s, pick ? [pick] : w.goods)
   ui.selected = offer.good.id
-  ui.count = 0
+  ui.count =
+    !s.hold[offer.good.id].qty && offer.net > 0 && offer.qty < maxLoad(w, s, offer.good) ? offer.qty : 0
   ui.to = offer.to
 }
 export function amounts(ui: Interface) {
@@ -44,6 +45,7 @@ function order(ui: Interface) {
   const maxQty = Math.max(max, sell)
   const num = Math.min(maxQty, ui.count || maxQty)
   const empty = !max && held.qty === 0
+  const suggested = !held.qty && qty < max && route(w, s, g, ui.to)?.qty === qty && qty > 0
   return `<section class="order" style="--good:${g.color}">
   <div class="product"><div class="glyph">${icon(g.symbol, 26)}</div><div>${tag(cat)}<h3>${g.name}</h3></div>${spark(listing)}</div>
   <div class="order-quotes">
@@ -61,7 +63,7 @@ function order(ui: Interface) {
    ${button('load', `<span>Load ${qty || ''}${qty ? ' t' : ''}</span><b>${qty ? cr(cost) : '—'}</b>`, 'primary', !qty)}
    ${button('sell', `<span>Sell ${sale || ''}${sale ? ' t' : ''}</span><b>${sale ? cr(income) : '—'}</b>`, 'positive', !sale)}
   </div>
-  <div class="order-note">${sale ? `${held.qty} t aboard · Selling now <b class="${net >= 0 ? 'rise' : 'fall'}">${signed(net)}</b>` : empty ? (!Math.floor(listing.stock) ? 'Out of stock' : maxQty === 0 && Object.values(s.hold).some((h) => h.qty) ? 'Check hold space and credits' : 'Insufficient credits') : 'Unit rates change with each tonne traded.'}</div>
+  <div class="order-note">${sale ? `${held.qty} t aboard · Selling now <b class="${net >= 0 ? 'rise' : 'fall'}">${signed(net)}</b>` : empty ? (!Math.floor(listing.stock) ? 'Out of stock' : maxQty === 0 && Object.values(s.hold).some((h) => h.qty) ? 'Check hold space and credits' : 'Insufficient credits') : suggested ? 'Suggested lot for this route · Max fills the hold.' : 'Unit rates change with each tonne traded.'}</div>
  </section>`
 }
 

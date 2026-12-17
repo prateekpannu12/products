@@ -26,6 +26,8 @@ function simulate(w: World, seed: number) {
   const visited = new Set<string>(),
     shipped = new Set<string>(),
     systems = new Set<string>()
+  const unavailable = new Map<object, number>()
+  let longestShortage = 0
   const seconds = 3600
   for (let i = 0; i < seconds * HZ; i++) {
     const tradeCount = b.trades,
@@ -67,12 +69,19 @@ function simulate(w: World, seed: number) {
           assert.ok(listing.stock >= 0 && listing.stock <= LIMIT)
           if (listing.stock < 1) empty++
           if (listing.stock > LIMIT - 1) full++
+          if (listing.stock < 1 || listing.stock > LIMIT - 1) {
+            if (!unavailable.has(listing)) unavailable.set(listing, s.tick)
+          } else if (unavailable.has(listing)) {
+            longestShortage = Math.max(longestShortage, s.tick - unavailable.get(listing)!)
+            unavailable.delete(listing)
+          }
         }
     }
   }
   // Charge the unrefilled part of the tank, value unsold freight at cost and
   // include ship/equipment investment, just as the on-screen meter does.
   const net = worth(w, s) - w.start - (w.tank - s.fuel) * w.fuelRate
+  for (const at of unavailable.values()) longestShortage = Math.max(longestShortage, s.tick - at)
   const result = {
     edition: w.demo ? 'demo' : 'full',
     seed,
@@ -87,6 +96,7 @@ function simulate(w: World, seed: number) {
     high,
     empty,
     full,
+    longestShortage: Math.ceil(longestShortage / HZ),
     net,
     events,
     fuel,
@@ -106,6 +116,10 @@ function simulate(w: World, seed: number) {
     'route variety · ' + context,
   )
   assert.ok(events > 0, 'no news · ' + context)
+  assert.ok(longestShortage < 60 * HZ, 'warehouse stuck at a limit · ' + context)
+  assert.equal(s.ship, w.ships.length - 1, context)
+  assert.equal(s.rack, w.racks.length, context)
+  assert.equal(s.drive, w.drives.length, context)
   return result
 }
 

@@ -27,3 +27,22 @@ Times are UTC. Work began 17 December 2026 at 13:02:51. The target is a free, pl
 - Pages returned HTTP 200 for all ten game files. The HTML SHA-256 was `286f480961950a76666c98665985b350577fd1c13a20e39ffd30b4d0479e8eea`. Every response matched M1. Direct Chromium requests repeatedly hit the host proxy's `ERR_TUNNEL_CONNECTION_FAILED`. Using curl for HTTPS inside Chromium succeeded, including a fresh fetch on reload. There were no game console, page or resource errors.
 - Inspected the live 1280 × 800 title, flight and trade screenshots, plus cruise and receipt views at 1024 × 720. The live journey docked, checked all three locked upgrades and the Solis-only map, loaded 8 t of Star silk, flew to Cinder Forge, sold and refuelled. Credits rose from 1,400 to 2,588. Pause stopped time, reload restored the account and reset worked in the disposable profile.
 - Added `npm run journey -- live` and local preview instructions. After a complete sale the old good stays selected with a poor return estimate. Improve the next-route suggestion during the balance pass. Next up are the seeded trials and a real-time watch run.
+
+## 17 December · 13:49 · M4 — Freight balance and route selection
+
+- The initial 16 seeds per edition averaged 189 s to the demo goal. The full trader never fitted upgrades. With upgrades enabled and the old market, six seeds averaged 463,113 cr of net gains in an hour. Compared eight combinations of supply recovery, sensitivity and news strength.
+- Reduced the rate response from 0.81% to about 0.44% per tonne, eased ordinary restocking, added extra deliveries for imbalances beyond 40 t and changed news to 85 s shocks of −29% to +47%. An early tuning trial missed the original five-minute warehouse recovery test by one tonne. The extra freight restored that test without weakening it. Charts respond as soon as a bulletin arrives.
+- Both the route planner and the pilot consider the marginal return on each additional tonne. Pilots may still select their own quantity. A completed sale selects the next cargo or a new opportunity. The full trader fits equipment and exchanges hulls while reserving working capital.
+- Ran `npm run --silent balance -- 64 --json` on the tuned build. Each seed covered one hour at 30 Hz. All 128 runs reached their goals, traded across every available port and reconciled credits, inventory, equipment and all fuel. No warehouse hit its upper limit. The longest temporary shortage was 29 s. A separate six-tonne circuit with 22 s at every dock also profited on all five test seeds.
+
+| Metric over 64 seeded hours each | DEMO | FULL |
+| --- | --- | --- |
+| Completed sales per hour | 148–152 | 164–171 |
+| Net gain after fuel, cr | 75,451–90,443 | 170,287–200,142 |
+| Median first goal | 7 min 24 s | 40 min 28 s |
+| Lowest bid to highest ask, cr/t | 17–606 | 17–603 |
+| Longest gap between sales | 30 s | 33 s |
+| News items per hour | 70–75 | 69–74 |
+| Final equipment | Kestrel, 12 t | Atlas, all six fittings, 58 t |
+
+- All 13 tests passed. Both editions built, the grep check passed and the demo was 2,508,963 bytes. Viewed the 1280 × 800 title, flight and trade screens again. The initial 7 t Star silk suggestion and the estimate fit beside all 12 rows. Next is the real-time hands-free run. Larger ships still need their own art.

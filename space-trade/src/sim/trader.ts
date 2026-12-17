@@ -1,6 +1,6 @@
 import { dock, leg, launch } from './flight.ts'
-import { lot, maxLoad, maxSell, refill, relief, trade } from './market.ts'
-import { cargo, HZ, LIMIT, ports, type Game } from './state.ts'
+import { lot, maxLoad, maxSell, nextUpgrade, rate, refill, relief, trade, upgrade } from './market.ts'
+import { capacity, cargo, HZ, LIMIT, ports, type Game } from './state.ts'
 import type { World, Good } from './schema.ts'
 
 export type Offer = {
@@ -19,13 +19,20 @@ export function route(w: World, s: Game, g: Good, to: string, qty?: number): Off
   if (!s.dock) return null
   const trip = leg(w, s.dock, to)
   if (!trip) return null
+  const origin = s.markets[s.dock][g.id]
   const dest = s.markets[to][g.id]
   const held = s.hold[g.id]
-  const count = qty ?? (held.qty || maxLoad(w, s, g, Math.max(0, trip.fuel - s.fuel) * w.fuelRate))
-  const amount = Math.min(count, Math.floor(LIMIT - dest.stock))
-  const cost = held.qty
-    ? Math.round((held.cost * amount) / held.qty)
-    : lot(g, s.markets[s.dock][g.id], 'load', amount)
+  const reserve = Math.max(0, trip.fuel - s.fuel) * w.fuelRate
+  const count = qty ?? (held.qty || maxLoad(w, s, g, reserve))
+  let amount = Math.min(count, Math.floor(LIMIT - dest.stock))
+  // The marginal bid falls while the marginal ask rises. On a large ship a
+  // smaller lot can earn more. Always honour a pilot's explicit quantity.
+  if (qty === undefined && !held.qty) {
+    let n = 0
+    while (n < amount && rate(g, dest, 'sell', n) > rate(g, origin, 'load', n)) n++
+    if (n) amount = n
+  }
+  const cost = held.qty ? Math.round((held.cost * amount) / held.qty) : lot(g, origin, 'load', amount)
   const income = lot(g, dest, 'sell', amount)
   return {
     good: g,
@@ -52,12 +59,11 @@ export function best(w: World, s: Game, goods = w.goods) {
 }
 export type Bot = {
   due: number
-  stage: 'start' | 'sell' | 'choose' | 'load' | 'leave' | 'cruise'
+  stage: 'start' | 'sell' | 'choose' | 'fit' | 'load' | 'leave' | 'cruise'
   cargo: string
   to: string
   message: string
   trades: number
-  lastPort: string
 }
 export function trader(): Bot {
   return {
@@ -67,7 +73,6 @@ export function trader(): Bot {
     to: '',
     message: 'Approaching port',
     trades: 0,
-    lastPort: '',
   }
 }
 
@@ -98,11 +103,30 @@ export function pilot(w: World, s: Game, b: Bot) {
       return
     }
   }
-  if (b.stage === 'choose' || b.stage === 'sell') {
+  if (b.stage === 'choose' || b.stage === 'sell' || b.stage === 'fit') {
     relief(w, s)
     if (s.fuel < 42) refill(w, s)
+    if (!w.demo && b.stage === 'choose' && !cargo(s)) {
+      const fittings = (['rack', 'drive', 'ship'] as const).flatMap((kind) => {
+        const data = nextUpgrade(w, s, kind)
+        return data ? [{ kind, ...data }] : []
+      })
+      const item = fittings.sort((a, b) => a.cost - b.cost)[0]
+      if (item) {
+        // Leave enough working capital for the next trip, even after a hull exchange.
+        const room = capacity(w, s) + (item.kind === 'drive' ? 0 : item.extra)
+        if (s.credits >= item.cost + room * 150 && upgrade(w, s, item.kind)) {
+          const name =
+            item.kind === 'ship' ? w.ships[s.ship].name : item.kind === 'rack' ? 'cargo rack' : 'engine'
+          wait('fit', 2.2, `Fitted ${name} · −${item.cost} cr`)
+          return
+        }
+      }
+    }
     const available = cargo(s) ? w.goods.filter((g) => s.hold[g.id].qty) : w.goods
-    const choices = offers(w, s, available).filter((o) => o.qty && o.fuel <= s.fuel)
+    const choices = offers(w, s, available).filter(
+      (o) => o.qty && o.fuel <= s.fuel && (o.net > 0 || cargo(s)),
+    )
     const plan = choices[0]
     if (!plan) {
       wait('choose', 2, 'Waiting for fresh stock')
@@ -116,8 +140,8 @@ export function pilot(w: World, s: Game, b: Bot) {
   if (b.stage === 'load') {
     const g = w.goods.find((x) => x.id === b.cargo)!
     if (!cargo(s)) {
-      const qty = maxLoad(w, s, g)
-      if (!trade(w, s, g.id, 'load', qty)) {
+      const plan = route(w, s, g, b.to)
+      if (!plan || plan.net <= 0 || !trade(w, s, g.id, 'load', plan.qty)) {
         wait('choose', 1, 'Rechecking supply')
         return
       }
@@ -125,7 +149,6 @@ export function pilot(w: World, s: Game, b: Bot) {
     wait('leave', 2, `Loaded ${cargo(s)} t of ${g.name.toLowerCase()}`)
     return
   }
-  b.lastPort = s.dock
   if (launch(w, s, b.to)) wait('cruise', 0, 'Autopilot engaged')
   else wait('choose', 1, 'Recalculating route')
 }

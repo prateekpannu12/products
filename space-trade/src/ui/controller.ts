@@ -69,6 +69,7 @@ export function session(w: World, root: HTMLElement) {
     const scroll = root.querySelector<HTMLElement>('[data-scroll]')?.scrollTop ?? 0
     const aside = root.querySelector<HTMLElement>('aside')?.scrollTop ?? 0
     const wasDocked = !!root.querySelector('.market')
+    const selection = root.querySelector<HTMLElement>('.row.selected')?.dataset.action
     root.innerHTML = (ui.title ? titleScreen(ui) : ui.s.dock ? market(ui) : flight(ui)) + dialog(ui)
     root.dataset.modal = ui.modal || ''
     const screen = root.querySelector<HTMLElement>('.screen')!
@@ -82,7 +83,8 @@ export function session(w: World, root: HTMLElement) {
     if (rows) {
       rows.scrollTop = scroll
       root.querySelector<HTMLElement>('aside')!.scrollTop = aside
-      if (!wasDocked || ui.bot) rows.querySelector('.selected')?.scrollIntoView({ block: 'nearest' })
+      if (!wasDocked || selection !== 'item-' + ui.selected || ui.bot)
+        rows.querySelector('.selected')?.scrollIntoView({ block: 'nearest' })
     }
   }
   function start(reset: boolean, watch = false) {
@@ -210,6 +212,7 @@ export function session(w: World, root: HTMLElement) {
             : `Loaded ${n} t · −${number(result.total)} cr`,
         )
         ui.count = 0
+        if (id === 'sell' && !s.hold[g.id].qty) selectLot(ui)
         sound(id === 'sell' ? 'sell' : 'trade')
         victory()
         break

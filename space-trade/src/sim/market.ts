@@ -64,7 +64,7 @@ export function newGame(w: World, seed = 93218): Game {
 export function rate(g: Good, l: Listing, side: 'load' | 'sell', offset = 0) {
   const load = side === 'load'
   const evaluated = l.stock + (load ? -1 : 1) * (offset + 0.5)
-  const mid = g.base * Math.exp((68 - evaluated) * 0.0081) * l.factor
+  const mid = g.base * Math.exp((68 - evaluated) * 0.0044) * l.factor
   return Math.max(1, load ? Math.ceil(mid * 1.026) : Math.floor(mid * 0.974))
 }
 export function lot(g: Good, l: Listing, side: 'load' | 'sell', amount: number) {
@@ -129,7 +129,15 @@ export function breakNews(w: World, s: Game) {
   s.news.unshift({ port, good, kind, at: s.tick })
   s.news.length = Math.min(s.news.length, 12)
   s.due = s.tick + HZ * (39 + Math.floor(random(s) * 22))
-  s.markets[port][good].factor = event.multiplier
+  const listing = s.markets[port][good]
+  listing.factor = event.multiplier
+  // A bulletin can land between the regular five-second samples. Include the
+  // changed ask in the sparkline immediately, once per tick.
+  if (s.tick % (5 * HZ))
+    record(
+      w.goods.find((g) => g.id === good)!,
+      listing,
+    )
 }
 
 function settle(w: World, s: Game) {
@@ -139,9 +147,11 @@ function settle(w: World, s: Game) {
       const e = s.news.find((n) => n.port === p.id && n.good === g.id && s.tick - n.at < NEWS_TICKS)
       const shock = e ? (w.events[e.kind].multiplier - 1) * (1 - (s.tick - e.at) / NEWS_TICKS) : 0
       l.factor = 1 + shock
-      // Warehouses converge to the local production/consumption level, with
-      // small seeded NPC deliveries. Bounds also apply immediately after a sale.
-      l.stock = clamp(l.stock + (l.normal - l.stock) * 0.052 + (random(s) - 0.5) * 4.6, 0, LIMIT)
+      // Normal imbalances decay slowly so repeat trips move the market.
+      // Large surpluses and shortages attract extra NPC freight.
+      const gap = l.normal - l.stock
+      const freight = 0.038 * gap + 0.06 * (gap - clamp(gap, -40, 40))
+      l.stock = clamp(l.stock + freight + (random(s) - 0.5) * 4.2, 0, LIMIT)
       record(g, l)
     }
   }
