@@ -1,0 +1,101 @@
+import type { System, Hull } from '../sim/schema.ts'
+
+export const outer: System[] = [
+  {
+    id: 'vela',
+    name: 'Vela',
+    map: [52, 22],
+    palette: ['#8be9dc', '#397f92', '#263b69'],
+    stations: [
+      {
+        id: 'delta',
+        name: 'Delta Reach',
+        model: 'spire',
+        type: 'Fabrication',
+        color: '#79cdff',
+        position: [-810, 60, 110],
+        supplies: ['cores', 'chips', 'tools', 'poly'],
+        needs: ['iron', 'water', 'crystal', 'silk'],
+      },
+      {
+        id: 'reef',
+        name: 'Viridian Reef',
+        model: 'wheel',
+        type: 'Aquaculture',
+        color: '#8df8c0',
+        position: [2960, -540, -1700],
+        supplies: ['meds', 'water', 'grain'],
+        needs: ['cells', 'spice', 'tools', 'chips'],
+      },
+      {
+        id: 'shoal',
+        name: 'Glass Shoal',
+        model: 'forge',
+        type: 'Extraction',
+        color: '#ffc590',
+        position: [-930, 610, -4560],
+        supplies: ['iron', 'crystal', 'cells'],
+        needs: ['meds', 'cores', 'grain', 'poly'],
+      },
+    ],
+  },
+  {
+    id: 'nyx',
+    name: 'Nyx',
+    map: [81, 61],
+    palette: ['#efafe4', '#8855c5', '#39326b'],
+    stations: [
+      {
+        id: 'aurora',
+        name: 'Aurora Gate',
+        model: 'wheel',
+        type: 'Textiles',
+        color: '#deabfc',
+        position: [1000, 0, 760],
+        supplies: ['silk', 'spice', 'poly'],
+        needs: ['cores', 'water', 'chips', 'cells'],
+      },
+      {
+        id: 'echo',
+        name: 'Echo Vault',
+        model: 'spire',
+        type: 'Medicine',
+        color: '#66dfc4',
+        position: [-2000, 440, -3060],
+        supplies: ['meds', 'grain', 'chips', 'water'],
+        needs: ['silk', 'spice', 'tools', 'iron'],
+      },
+      {
+        id: 'flare',
+        name: 'Flare Works',
+        model: 'forge',
+        type: 'Energy',
+        color: '#ff9375',
+        position: [2680, -670, -2820],
+        supplies: ['cells', 'tools', 'iron', 'cores'],
+        needs: ['grain', 'crystal', 'meds', 'poly'],
+      },
+    ],
+  },
+]
+
+export const fleet: Hull[] = [
+  {
+    id: 'twin',
+    name: 'Meridian',
+    model: 'meridian',
+    role: 'Twin-haul clipper',
+    hold: 24,
+    speed: 246,
+    value: 12200,
+  },
+  {
+    id: 'atlas',
+    name: 'Atlas',
+    model: 'atlas',
+    role: 'Heavy hauler',
+    hold: 40,
+    speed: 225,
+    value: 36800,
+  },
+]

@@ -1,0 +1,340 @@
+.overlay {
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  background: #020712ab;
+  backdrop-filter: blur(7px);
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  touch-action: auto;
+}
+.dialog {
+  width: min(100%, 535px);
+  max-height: min(100%, 880px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ink);
+  position: relative;
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 17px 24px;
+}
+.dialog-header h2 {
+  font-size: 24px;
+  margin: 0;
+}
+.dialog .square {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+}
+.dialog-body {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 23px 25px 26px;
+}
+.dialog h3 {
+  font-size: 17px;
+}
+.dialog p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--sub);
+  margin: 6px 0 0;
+}
+.dialog-body > .primary,
+.dialog-body > .subtle {
+  width: 100%;
+  margin-top: 16px;
+}
+.dialog-body > .menu {
+  margin-top: 25px;
+}
+.dialog-body .menu button {
+  font-size: 15px !important;
+  min-height: 45px !important;
+}
+.dialog-body .menu .subtle {
+  align-self: center;
+  color: var(--sub);
+}
+.dialog.pause,
+.dialog.win,
+.dialog.reset {
+  width: min(100%, 395px);
+}
+.dialog.help {
+  width: min(100%, 590px);
+}
+.guide {
+  display: grid;
+  gap: 18px;
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+}
+.guide li {
+  counter-increment: step;
+  padding-left: 39px;
+  position: relative;
+}
+.guide li:before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font: 700 16px var(--mono);
+  color: var(--orange);
+}
+.guide p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.guide b {
+  color: var(--ink);
+}
+.controls-info {
+  border: 1px solid var(--line);
+  background: #03101a61;
+  margin-top: 19px;
+  padding: 13px;
+  border-radius: 5px;
+}
+.controls-info p {
+  font-size: 13px;
+}
+.choices {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+.dialog.map {
+  width: min(100%, 825px);
+}
+.sys-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.dialog.map p {
+  font-size: 14px;
+  margin-top: 16px;
+}
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  gap: 14px;
+}
+.map-layout .map {
+  background:
+    radial-gradient(ellipse, #1f416270, transparent 79%),
+    repeating-radial-gradient(circle, #8fc4e31f 0 1px, transparent 1px 42px),
+    linear-gradient(#809fc209 1px, transparent 1px) center/35px 35px,
+    linear-gradient(90deg, #809fc209 1px, transparent 1px) center/35px 35px,
+    #061020;
+  position: relative;
+  min-height: 218px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.map-layout .map > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  fill: none;
+  stroke: #92c6ff6e;
+  stroke-width: 0.5;
+  stroke-dasharray: 1.5;
+}
+.node {
+  position: absolute;
+  top: var(--posy);
+  left: var(--posx);
+}
+.node-label {
+  position: absolute;
+  transform: translate(-50%, -15px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: none !important;
+  border: none;
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 6px;
+  min-height: 44px;
+}
+.node-label:enabled:active {
+  transform: translate(-50%, -15px);
+}
+.node-label:disabled {
+  opacity: 0.91;
+}
+.node-label i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--dot);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--dot);
+}
+.node.aimed i {
+  outline: 1px solid var(--dot);
+  outline-offset: 4px;
+}
+.you {
+  position: absolute;
+  pointer-events: none;
+  color: #fff;
+}
+.port-list {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+.port-list .port {
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 6px;
+  font-size: 15px;
+  padding: 14px;
+  border-radius: 5px;
+  flex: 1;
+}
+.port-list button:disabled {
+  opacity: 0.64;
+}
+.port-list .port > div,
+article > div,
+.ship-summary,
+.upgrade {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.port-list .port em,
+article span:not(.tag) {
+  font-size: 12px;
+  color: var(--sub);
+}
+.port > span,
+.upgrade span {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sub);
+}
+.port > span.rise {
+  color: var(--mint);
+}
+.ship-summary {
+  padding-bottom: 22px;
+}
+.ship-summary > div > *:last-child {
+  margin-top: 4px;
+  display: block;
+  font-size: 19px;
+}
+.upgrade {
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+  gap: 14px;
+}
+.upgrade > .icon {
+  color: var(--orange);
+}
+.upgrade div {
+  margin-right: auto;
+}
+.upgrade span {
+  margin-top: 4px;
+}
+.upgrade button {
+  white-space: nowrap;
+}
+article:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  margin-bottom: 21px;
+}
+article .tag {
+  color: var(--orange);
+}
+article h3 {
+  margin-top: 6px;
+}
+article p {
+  font-size: 14px !important;
+}
+article b {
+  display: block;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.trophy {
+  text-align: center;
+}
+.trophy > .icon {
+  color: var(--orange);
+}
+.trophy h3 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+@media (max-width: 720px) {
+  .dialog .dialog-header {
+    padding: 12px 15px;
+  }
+  .dialog-header h2 {
+    font-size: 21px;
+  }
+  .dialog-body {
+    padding: 14px 16px 18px;
+  }
+  .map-layout {
+    display: block;
+  }
+  .map-layout .map {
+    min-height: 185px;
+    margin-bottom: 12px;
+  }
+  .node-label {
+    font-size: 11px;
+  }
+  .node-label i {
+    width: 12px;
+    height: 12px;
+  }
+  .port-list .port {
+    padding: 10px;
+    gap: 3px;
+  }
+  .ship-summary > div > *:last-child {
+    font-size: 16px;
+  }
+  .upgrade {
+    gap: 9px;
+  }
+  .upgrade .compact {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .upgrade .icon {
+    max-width: 18px;
+  }
+  .dialog .guide p {
+    font-size: 14px;
+  }
+}

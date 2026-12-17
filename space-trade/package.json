@@ -1,0 +1,32 @@
+{
+  "name": "driftline-space-trade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --mode demo",
+    "dev:full": "vite --mode full",
+    "check": "tsc -p tsconfig.json --noEmit && npm test",
+    "test": "tsx --test tests/*.test.ts",
+    "balance": "tsx scripts/balance.ts",
+    "build:demo": "npm run check && vite build --mode demo && node scripts/publish.mjs",
+    "build:full": "npm run check && vite build --mode full && node scripts/package.mjs",
+    "build": "npm run check && vite build --mode demo && node scripts/publish.mjs && vite build --mode full && node scripts/package.mjs",
+    "screens": "node scripts/screens.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "0.187.0",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

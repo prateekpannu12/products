@@ -1,0 +1,550 @@
+.market {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--top) var(--edge) var(--bottom);
+  background: linear-gradient(120deg, #050d1af5, #0a1628be 58%, #030c19bf);
+  gap: clamp(16px, 3.6vh, 50px);
+}
+.market > header,
+.terminal {
+  width: min(100%, 1310px);
+}
+.station {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.station > .icon {
+  color: var(--port);
+}
+.station .tag {
+  color: var(--port);
+  font-size: 10px;
+}
+.station h2,
+.market-top h2,
+.dialog h2 {
+  margin-top: 3px;
+  font-size: clamp(22px, 2vw, 32px);
+  letter-spacing: -0.025em;
+}
+.terminal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(327px, 29vw, 405px);
+  gap: clamp(14px, 1.5vw, 25px);
+  flex: 1;
+  min-height: 0;
+  max-height: 901px;
+}
+.listing,
+.terminal section,
+.dialog {
+  background: linear-gradient(141deg, #0e1d31f5, #081425f7);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 12px 35px #02091245;
+}
+.listing {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.market-top {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: clamp(12px, 2vh, 26px) clamp(16px, 1.75vw, 36px);
+}
+.market-top h2 {
+  margin: 0 auto 0 0;
+  font-size: 22px;
+}
+.market .compact {
+  background: #101f32;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(130px, 1.9fr) 0.91fr 0.69fr minmax(84px, 1.2fr) 0.69fr 0.69fr 0.67fr;
+  align-items: center;
+  text-align: right;
+  padding: 0 clamp(14px, 1.75vw, 36px);
+  gap: 10px;
+  width: 100%;
+}
+.col-label {
+  background: #15253980;
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+.col-label > span:first-child,
+.row .tag-cell {
+  text-align: left;
+}
+.row .chart {
+  text-align: center;
+}
+button.row {
+  color: #e6edf7;
+  font: 500 14px var(--mono);
+  letter-spacing: 0;
+  min-height: 36px;
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #caddf112;
+  background: none;
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+.rows,
+.terminal aside,
+.dialog-body {
+  scrollbar-width: thin;
+  scrollbar-color: #506680 transparent;
+  overscroll-behavior: contain;
+}
+button.row:enabled:active {
+  transform: none;
+}
+button.row.selected {
+  background: linear-gradient(90deg, #ff944829, #ff994212);
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+.row .item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font:
+    600 15px 'Segoe UI',
+    Arial,
+    sans-serif;
+  text-align: left;
+}
+.item .icon {
+  color: var(--good);
+}
+.tag-cell em {
+  font-size: 11px;
+}
+.spark {
+  width: 84px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.market-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(12px, 2.2vh, 25px) clamp(14px, 1.75vw, 36px);
+  background: #071321b5;
+}
+.market-foot .goal {
+  max-width: 330px;
+}
+.market-foot > span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.terminal aside {
+  display: flex;
+  min-height: 0;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: clamp(12px, 2.2vh, 20px);
+}
+.terminal section {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(9px, 1.55vh, 18px);
+  padding: clamp(14px, 2.4vh, 28px) clamp(16px, 1.6vw, 28px);
+}
+.product,
+.route-title,
+.estimate,
+.fuel-row,
+.route-choice,
+.order-quotes,
+.qty,
+.trade-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.product {
+  gap: 13px;
+  justify-content: flex-start;
+}
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 7px;
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 13%, transparent);
+}
+.product .tag {
+  color: var(--good);
+  font-size: 10px;
+}
+.product h3 {
+  margin-top: 3px;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+.product .spark {
+  margin-left: auto;
+  width: 26%;
+}
+.order-quotes {
+  border-block: 1px solid var(--line);
+  padding: clamp(9px, 1.7vh, 20px) 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.order-quotes b {
+  display: block;
+  font: 600 15px var(--mono);
+  margin-top: 6px;
+  color: var(--ink);
+}
+.qty {
+  gap: 6px;
+}
+.qty b {
+  flex: 1;
+  text-align: center;
+  font: 600 17px var(--mono);
+}
+.qty .compact {
+  min-width: 38px;
+  padding: 0 11px;
+}
+.qty button:last-child {
+  margin-left: 5px;
+}
+.trade-buttons button {
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 15px;
+  min-height: 59px;
+  padding: 6px 4px;
+}
+.trade-buttons .positive:enabled {
+  background: var(--mint);
+  color: #082820;
+  border: 0;
+}
+.trade-buttons .loaded .primary:enabled {
+  background: transparent;
+  color: var(--orange);
+}
+.trade-buttons button b {
+  font: 500 13px var(--mono);
+}
+.order-note {
+  font-size: 12px;
+  color: var(--sub);
+  text-align: center;
+  line-height: 1.5;
+}
+.route-title .text-btn {
+  color: var(--orange);
+}
+.route-choice .text-btn {
+  font-size: 18px;
+  color: var(--ink);
+}
+.route-choice .compact {
+  padding: 0 11px;
+}
+.route .estimate {
+  font-size: 12px;
+  color: var(--sub);
+  justify-content: space-between;
+}
+.estimate b {
+  font: 600 14px var(--mono);
+}
+.fuel-row {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.route .primary {
+  font-size: 17px;
+  gap: 14px;
+  width: 100%;
+}
+.route .primary .icon:last-child {
+  margin-left: 7px;
+}
+.market.watch {
+  padding-bottom: 74px;
+}
+@media (max-width: 1170px) {
+  .row .tag-cell {
+    display: none;
+  }
+  .row {
+    grid-template-columns: minmax(125px, 1.55fr) 0.8fr minmax(69px, 1fr) 0.68fr 0.68fr 0.68fr;
+    gap: 7px;
+  }
+  .market-foot > span {
+    display: none;
+  }
+  .market-foot .goal {
+    max-width: none;
+  }
+}
+@media (max-width: 990px) {
+  .row .chart {
+    display: none;
+  }
+  .row {
+    grid-template-columns: minmax(115px, 1.7fr) 0.74fr 0.66fr 0.66fr 0.6fr;
+  }
+  .row .item {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .terminal {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .market-top [data-action='map'] {
+    display: none;
+  }
+  .market .compact {
+    padding: 0 9px;
+  }
+  .product .spark {
+    width: 22%;
+  }
+  .glyph {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-height: 770px) {
+  .market {
+    gap: 14px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .terminal section {
+    padding-block: 14px;
+    gap: 9px;
+  }
+  .market-top {
+    padding-block: 12px;
+  }
+  .market-foot {
+    padding-block: 13px;
+  }
+  .terminal aside {
+    gap: 12px;
+  }
+  .order-quotes {
+    padding-block: 10px;
+  }
+  .trade-buttons button {
+    min-height: 54px;
+  }
+  .route .primary {
+    min-height: 43px;
+  }
+}
+@media (max-width: 760px) {
+  .market {
+    padding: 12px;
+    gap: 9px;
+  }
+  .market header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .market .station h2 {
+    font-size: 19px;
+  }
+  .market header .stats {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    padding: 0 5px;
+  }
+  .market .stats > div > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .market .stats b {
+    font-size: 15px;
+  }
+  .market .stats .tag {
+    font-size: 9px;
+  }
+  .station {
+    gap: 8px;
+  }
+  .terminal {
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(135px, 1fr) auto;
+    gap: 8px;
+    overflow-y: auto;
+  }
+  .market-top {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+  .market-top h2 {
+    font-size: 17px;
+  }
+  .market-top .compact {
+    min-height: 31px;
+    font-size: 12px;
+  }
+  .market-top [data-action='map'] {
+    display: flex;
+  }
+  .market-top .compact > .icon {
+    width: 14px;
+  }
+  .row {
+    padding-inline: 10px;
+    gap: 4px;
+    grid-template-columns: minmax(107px, 1.85fr) repeat(4, 0.69fr);
+  }
+  button.row {
+    font-size: 13px;
+    min-height: 37px;
+  }
+  .row .item {
+    font-size: 13px;
+  }
+  .row .item .icon {
+    width: 16px;
+  }
+  .col-label {
+    padding-block: 7px;
+    font-size: 9px;
+  }
+  .market-foot {
+    padding: 6px 10px;
+  }
+  .market-foot .goal,
+  .market-foot .goal .tag {
+    font-size: 10px;
+  }
+  .market-foot .meter {
+    margin-top: 5px;
+    height: 2px;
+  }
+  .terminal aside {
+    gap: 7px;
+    display: block;
+    overflow: visible;
+  }
+  .terminal section {
+    padding: 9px 12px;
+    gap: 6px;
+  }
+  .terminal section.order {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr;
+    align-items: center;
+  }
+  .order .glyph {
+    display: none;
+  }
+  .order .product {
+    gap: 3px;
+  }
+  .order .product h3 {
+    font-size: 15px;
+  }
+  .product .tag {
+    font-size: 9px;
+  }
+  .order .spark {
+    width: 28%;
+  }
+  .market .qty {
+    gap: 3px;
+  }
+  .qty b {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .qty .compact {
+    padding: 0 6px;
+    min-width: 30px;
+  }
+  .order .order-quotes {
+    display: none;
+  }
+  .order .order-note,
+  .trade-buttons {
+    grid-column: 1/-1;
+  }
+  .order .order-note {
+    font-size: 11px;
+  }
+  .trade-buttons button {
+    min-height: 41px;
+    flex-direction: row;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .trade-buttons button b {
+    font-size: 11px;
+  }
+  .terminal section.route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 109px;
+    gap: 5px 12px;
+    margin-top: 7px;
+  }
+  .route .route-title {
+    display: none;
+  }
+  .route-choice {
+    gap: 6px;
+  }
+  .route-choice .text-btn {
+    font-size: 15px;
+  }
+  .route .estimate {
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .route .fuel-row {
+    padding: 0;
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  .route .primary {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .route .primary .icon:last-child {
+    display: none;
+  }
+}

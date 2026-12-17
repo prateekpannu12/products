@@ -1,0 +1,427 @@
+.flight {
+  padding: var(--top) var(--edge);
+  touch-action: none;
+  background: linear-gradient(0deg, #030c1bf0, transparent 28%, transparent 76%, #051126bd);
+  text-shadow: 0 2px 6px #07111e;
+}
+.flight header .stats,
+.flight-panel,
+.map-label {
+  background: #071220bf;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.flight header .stats {
+  padding: 12px 24px;
+}
+.flight .map-label {
+  padding: 9px 14px;
+  gap: 13px;
+  text-align: left;
+}
+.map-label > .icon {
+  color: var(--orange);
+}
+.map-label b,
+.dest b {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+}
+.map-label kbd {
+  margin-left: 8px;
+}
+.flight-bottom {
+  position: absolute;
+  bottom: max(8.8vh, 65px);
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.flight-bottom button {
+  pointer-events: auto;
+}
+.instruments {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+.radar {
+  padding: 0;
+  border: none !important;
+  background: transparent !important;
+}
+#radar {
+  display: block;
+  width: clamp(106px, 15vh, 168px);
+  aspect-ratio: 1;
+  background: radial-gradient(#17355488, #061324de);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.speedo {
+  min-width: 100px;
+}
+.speedo b {
+  font: 700 clamp(24px, 2.2vw, 40px)/1 var(--mono);
+}
+.speedo em {
+  font: 14px var(--mono);
+  color: white;
+}
+.speedo .meter {
+  height: 5px;
+  margin: 10px 0;
+  background: #aec4df4d;
+}
+.speedo .meter i {
+  background: var(--mint);
+}
+.speedo .tag {
+  letter-spacing: 0.18em;
+}
+.flight-action {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.flight-action button {
+  min-width: 208px;
+  gap: 17px;
+  font-size: 17px;
+}
+.flight-action .primary kbd {
+  border-color: #34251277;
+  color: #1e1d1b;
+}
+.flight-action .ready {
+  color: var(--mint);
+  display: block;
+  margin-bottom: 11px;
+  text-shadow: 0 1px 4px #050e1b;
+}
+.flight-action .assist {
+  background: #071527db;
+  min-height: 49px;
+}
+.flight-action .active {
+  border-color: #6cdbbd9c;
+  color: var(--mint);
+}
+.flight-panel {
+  padding: 6px 16px 15px;
+  width: clamp(258px, 21vw, 360px);
+}
+.flight-panel .dest {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  border: 0;
+  background: none;
+  gap: 10px;
+  padding: 5px 0 11px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+}
+.dest [data-distance] {
+  margin-left: auto;
+  font: 600 13px var(--mono);
+  color: var(--sun);
+}
+.flight-panel .goal {
+  margin-top: 12px;
+}
+.waypoint {
+  position: absolute;
+  pointer-events: none;
+}
+.reticle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: var(--scope);
+  height: var(--scope);
+  color: var(--port);
+  filter: drop-shadow(0 1px 3px #070f1c);
+}
+.reticle i {
+  position: absolute;
+  width: clamp(9px, 15%, 23px);
+  height: clamp(9px, 15%, 23px);
+  border: 2px solid;
+}
+.reticle i:first-child {
+  left: 0;
+  top: 0;
+  border-width: 2px 0 0 2px;
+}
+.reticle i:nth-child(2) {
+  right: 0;
+  top: 0;
+  border-width: 2px 2px 0 0;
+}
+.reticle i:nth-child(3) {
+  left: 0;
+  bottom: 0;
+  border-width: 0 0 2px 2px;
+}
+.reticle i:last-child {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+.waypoint:not(.close) .reticle {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.way-label {
+  display: flex;
+  position: absolute;
+  white-space: nowrap;
+  top: 0;
+  left: calc(var(--scope) * 0.55 + 16px);
+  transform: translateY(-50%);
+  padding: 8px 12px;
+  gap: 8px;
+  align-items: center;
+  border-left: 2px solid var(--port);
+  background: linear-gradient(90deg, #071423e6, #07142380);
+}
+.way-label strong {
+  font-size: 14px;
+}
+.way-label span {
+  color: var(--port);
+  font: 600 12px var(--mono);
+}
+.pointer,
+.offscreen .reticle,
+.offscreen .way-label {
+  display: none;
+}
+.offscreen .pointer {
+  display: block;
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+  color: var(--port);
+  filter: drop-shadow(0 0 6px #000);
+}
+.bulletin,
+.warp {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-color: #ffad6377;
+  background: #121b27ee;
+  white-space: nowrap;
+  font-size: 14px;
+  pointer-events: auto;
+}
+.warp {
+  top: 29%;
+  font-size: 23px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: #020c1b99;
+  padding: 12px;
+}
+.shortcuts {
+  position: absolute;
+  bottom: var(--bottom);
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: clamp(12px, 2.15vw, 42px);
+  justify-content: center;
+  font-size: 12px;
+  color: #bed1e6;
+}
+.shortcuts span {
+  display: flex;
+  align-items: center;
+}
+.shortcuts kbd {
+  margin-right: 4px;
+}
+.shortcuts kbd:last-child {
+  margin-right: 8px;
+}
+.touch {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .shortcuts,
+  .flight kbd,
+  .flight-bottom .radar,
+  .speedo .tag {
+    display: none;
+  }
+  .touch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: var(--bottom);
+    left: var(--edge);
+    right: var(--edge);
+    pointer-events: none;
+  }
+  .touch > * {
+    pointer-events: auto;
+  }
+  #stick {
+    display: grid;
+    place-items: center;
+    width: 98px;
+    height: 98px;
+    border: 1px solid #a2d7fc69;
+    background: #0e203681;
+    border-radius: 50%;
+    touch-action: none;
+  }
+  #stick i {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #6598bf72;
+    border: 1px solid #cee5ff7d;
+  }
+  .touch .power {
+    display: grid;
+    gap: 6px;
+  }
+  .power button {
+    width: 65px;
+    padding: 0;
+    font-size: 12px;
+    touch-action: none;
+  }
+  .power button:first-child {
+    border: 1px solid var(--orange);
+    color: var(--orange);
+  }
+  .flight-bottom {
+    bottom: calc(var(--bottom) + 109px);
+  }
+  .flight-bottom .speedo {
+    min-width: 76px;
+  }
+  .flight-bottom .flight-panel {
+    width: auto;
+    padding: 2px 10px;
+  }
+  .flight-panel .goal {
+    display: none;
+  }
+  .flight-panel .dest {
+    border: 0;
+    padding: 2px;
+    min-height: 42px;
+  }
+  .flight-panel .dest .tag {
+    display: none;
+  }
+  .flight-panel .dest b {
+    font-size: 14px;
+    margin: 0;
+  }
+  .flight-action {
+    bottom: -82px;
+    z-index: 2;
+  }
+  .flight-action button {
+    min-width: 0;
+    font-size: 14px;
+    gap: 8px;
+    padding: 0 13px;
+  }
+  .flight-action .ready {
+    font-size: 10px;
+  }
+  .way-label {
+    top: calc(-0.5 * var(--scope) - 28px);
+    left: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+@media (max-width: 650px) {
+  .flight header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .flight header .stats {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 9px 14px;
+  }
+  .flight .map-label {
+    gap: 7px;
+    padding: 6px 9px;
+  }
+  .flight .map-label b {
+    font-size: 14px;
+    margin-top: 2px;
+  }
+  .map-label > .icon {
+    width: 19px;
+  }
+  .bulletin {
+    top: 21%;
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) {
+  .flight .way-label {
+    display: none;
+  }
+  .flight-bottom {
+    bottom: 44px;
+  }
+  .flight #radar {
+    width: 74px;
+  }
+  .flight-panel .goal {
+    display: none;
+  }
+  .flight .stats {
+    padding: 6px 12px;
+  }
+  .flight .flight-panel {
+    padding: 4px 14px;
+    width: auto;
+  }
+  .flight-panel .dest {
+    padding: 0;
+    border: 0;
+  }
+  .flight .shortcuts {
+    display: none;
+  }
+  .flight-action .ready {
+    margin-bottom: 4px;
+    font-size: 9px;
+  }
+}
+@media (max-height: 540px) and (pointer: coarse), (max-height: 540px) and (max-width: 760px) {
+  .flight-bottom {
+    bottom: var(--bottom);
+    left: 138px;
+    right: 114px;
+  }
+  .flight-action {
+    bottom: 0;
+  }
+  .flight-bottom .speedo {
+    min-width: 60px;
+  }
+  .flight-action button,
+  .flight-action .assist {
+    min-height: 42px;
+  }
+}

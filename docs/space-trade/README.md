@@ -1,0 +1,72 @@
+---
+published: false
+---
+
+# Driftline · Space Trader
+
+Pilot a small freighter through a changing market. Start near Haven Port, dock, select Star silk, load a few tonnes, and launch for Cinder Forge. Autopilot handles the approach and docking. Sell your cargo, refuel and compare the next route. Trade quotes move with every tonne. News can change the return before you arrive.
+
+## Editions and files
+
+| Build | Play area | Shipyard | Goal | Delivery |
+| --- | --- | --- | --- | --- |
+| DEMO | Solis, three stations | Fixed Kestrel, 12 t | 12,000 cr | Static GitHub Pages directory here |
+| FULL | Solis, Vela and Nyx, nine stations | Three ships, racks and engines | 120,000 cr | Offline ZIP for a paid downloadable project on `itch.io` |
+
+This repository is public. The prebuilt FULL archive stays out of Git and Pages. Anyone with the public source and tools can compile it. There is no license server.
+
+- `docs/space-trade/index.html` and `assets/` are generated demo files. These notes and the build log are repository documentation.
+- `space-trade/src/data/` contains the validated economy, ship and sector definitions.
+- `space-trade/src/sim/` owns the seeded, fixed-step markets, accounting, news, trader and flight. It has no browser or Three.js dependencies.
+- `space-trade/src/render/` and `space-trade/src/ui/` draw the scene and instruments. Three.js is the sole runtime dependency.
+- `space-trade/blender/` holds the procedural model and material generators. The corresponding exports are in `space-trade/src/assets/`.
+
+## Controls
+
+| Action | Input |
+| --- | --- |
+| Turn and pitch | Drag, or A / D and Up / Down |
+| Throttle | W / S |
+| Boost and brake | Shift and Space |
+| Dock within 340 m | E |
+| Autopilot | F |
+| Cycle local destinations | R |
+| Sector map or market news | M or N |
+| Pause and resume | Esc or the pause button |
+
+On touch devices use the flight stick and thrust or brake buttons. The sector map selects a local waypoint during flight. Change systems at a dock. Each departure consumes fuel. If cash runs low, sell your cargo or take a port job with an empty hold. Net worth includes credits, cargo at cost and ship investment. Reaching the goal allows continued play.
+
+Progress saves automatically in browser storage. Use **Continue** on the title screen. **New game** and **Reset progress** ask before replacing the current pilot. **Watch it play** runs a fresh simulation and leaves the save alone.
+
+## Build from the repository root
+
+Use Node 24, npm, grep, zip and unzip. The committed assets make Blender optional for a normal build.
+
+```sh
+cd space-trade
+npm ci
+npm run dev
+npm run dev:full
+```
+
+Run one dev server at a time and open the URL Vite prints. The demo uses `/products/space-trade/`. Run `npm run build` to type-check, test the sim, build both variants, check the Pages output and package the offline game. `npm run build:demo` and `npm run build:full` build each edition independently. Each runs tests first. Vite sets the compile-time `DEMO` flag. Only `--mode full` enables the extra systems and equipment.
+
+To repeat the screen checks, install a local browser with `npx playwright-core install chromium --only-shell` or set `CHROME` to a Chromium executable. With the demo dev server running, run `npm run screens` in another terminal. Look in `build/screens/`. Set `EVIDENCE` to change the destination.
+
+To rebuild the original art with Blender 4.5 LTS, run these commands from `space-trade/` and build again.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python blender/fleet.py
+blender -b --factory-startup --python-exit-code 1 --python blender/sky.py
+npm run build
+```
+
+## Release procedure for the owner
+
+1. Commit the source and generated DEMO under `docs/space-trade/`. Keep Pages on the repository's `main` branch and `docs` directory. Only this free demo belongs on Pages. Never add a store link or a FULL archive there.
+2. Locate `space-trade/releases/Driftline-Full.zip`. Extract a test copy, disconnect from the network and open `index.html` directly. Keep the extracted path and browser profile stable for local saves. Some browsers restrict storage for local files.
+3. In the creator dashboard on `itch.io`, create a game project. Choose **Downloadable** as the project kind, and upload the ZIP intact. Leave the browser embed and free-demo options off. The archive contains a single self-contained HTML game, start instructions and the Three.js license.
+4. Choose the minimum amount yourself in the project's pricing settings. Complete the seller setup, preview the private page, test the download and make the project public when ready. The distributor handles transactions and delivery.
+5. **PayPal setup** belongs in the distributor's seller settings. Connect the account there for direct payments or select the distributor's payout option. There is no field for a standalone PayPal link in this workflow. Do not paste one into either game, these docs, or the listing. A direct link would bypass the distributor's delivery process.
+
+The root-level `SELLING-LINKS.md` records off-site URLs for the owner’s other products. If keeping an existing standalone PayPal URL for those channels, paste it only in that off-Pages inventory. For Driftline use the distributor listing for all referrals.

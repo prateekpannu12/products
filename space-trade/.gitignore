@@ -1,0 +1,9 @@
+node_modules/
+build/
+releases/
+coverage/
+*.local
+*.blend
+*.blend1
+*.zip
+__pycache__/
