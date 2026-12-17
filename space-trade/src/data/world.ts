@@ -1,8 +1,9 @@
 import { validate, type World } from '../sim/schema.ts'
 import { goods, home, starter, events } from './local.ts'
 import { fleet, outer } from './outer.ts'
+import { chapterOne, crew, solisPlanets, solisSites } from './tale.ts'
 
-const common = { goods, events, start: 1400, tank: 100, fuelRate: 4 }
+const common = { goods, events, start: 1400, tank: 100, fuelRate: 4, people: crew }
 
 export function demoWorld(): World {
   return validate({
@@ -14,6 +15,9 @@ export function demoWorld(): World {
     drives: [],
     cap: 12,
     goal: 12000,
+    planets: solisPlanets,
+    sites: solisSites,
+    scenes: chapterOne,
   })
 }
 export function fullWorld(): World {
@@ -34,5 +38,8 @@ export function fullWorld(): World {
     ],
     cap: 58,
     goal: 120000,
+    planets: solisPlanets,
+    sites: solisSites,
+    scenes: chapterOne,
   })
 }

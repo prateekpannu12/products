@@ -1,6 +1,7 @@
 @import './flight.css';
 @import './market.css';
 @import './dialogs.css';
+@import './aboard.css';
 
 :root {
   --ink: #f6f7fa;

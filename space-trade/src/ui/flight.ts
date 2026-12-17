@@ -1,4 +1,5 @@
 import { inRange } from '../sim/flight.ts'
+import { nearby } from '../sim/places.ts'
 import { local, target, distance, HZ, speed, station } from '../sim/state.ts'
 import { button, dist, hud, key, number, progress, tag, watchBar, type Interface } from './common.ts'
 import { icon } from './icons.ts'
@@ -8,6 +9,12 @@ export function flight(ui: Interface) {
   const sys = local(w, s),
     port = target(w, s)
   const near = inRange(w, s)
+  const mark = near ? null : nearby(w, s)
+  const verb = !mark
+    ? ''
+    : 'kind' in mark
+      ? { derelict: 'Salvage', anomaly: 'Scan', distress: 'Answer call' }[mark.kind]
+      : 'Land'
   const bulletin = s.news[0]
   const location = button(
     'map',
@@ -31,6 +38,8 @@ export function flight(ui: Interface) {
       ${
         near
           ? `<span class="ready">${near.name} · In range</span>${button('dock', icon('dock') + 'Dock' + key('E'), 'primary')}`
+          : mark
+            ? `<span class="ready">${mark.name} · In range</span>${button('dock', icon(verb === 'Land' ? 'globe' : 'scan') + verb + key('E'), 'primary')}`
           : button(
               'auto',
               icon('target') + (s.auto ? 'Autopilot on' : 'Autopilot') + key('F'),
@@ -44,6 +53,7 @@ export function flight(ui: Interface) {
      ${progress(w, s)}
     </div>
    </div>
+   ${button('cabin', icon('walk', 18) + 'Cabin' + key('C'), 'compact cabin-btn', !!s.warp, 'Walk the cabin (C)')}
    <div class="shortcuts">
      <span>${key('W') + key('S')}Throttle</span><span>${key('A') + key('D')}Turn</span>
      <span>${key('↑') + key('↓')}Pitch</span><span>${key('Shift')}Boost</span>

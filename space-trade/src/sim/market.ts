@@ -7,6 +7,7 @@ import {
   HZ,
   LIMIT,
   NEWS_TICKS,
+  newTale,
   normalStock,
   ports,
   random,
@@ -45,6 +46,9 @@ export function newGame(w: World, seed = 93218): Game {
     sold: 0,
     earnings: 0,
     completed: false,
+    landed: null,
+    cool: {},
+    tale: newTale(),
   }
   for (const g of w.goods) s.hold[g.id] = { qty: 0, cost: 0 }
   for (const p of ports(w)) {

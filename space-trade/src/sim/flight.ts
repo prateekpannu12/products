@@ -9,7 +9,11 @@ import {
   clamp,
   distance,
   HZ,
+  isPort,
   local,
+  marks,
+  newTale,
+  planet,
   ports,
   RANGE,
   speed,
@@ -77,7 +81,7 @@ export function dock(w: World, s: Game) {
   return true
 }
 export function aimAt(w: World, s: Game, id: string) {
-  if (s.dock || s.warp || !local(w, s).stations.some((p) => p.id === id)) return false
+  if (s.dock || s.warp || s.landed || !marks(w, s.system).some((p) => p.id === id)) return false
   s.target = id
   return true
 }
@@ -93,7 +97,7 @@ const angle = (v: number) => Math.atan2(Math.sin(v), Math.cos(v))
 export function tick(w: World, s: Game, input: Controls = IDLE) {
   s.tick++
   marketTick(w, s)
-  if (s.dock) return
+  if (s.dock || s.landed) return
   if (s.warp > 0) {
     s.warp--
     return
@@ -112,10 +116,19 @@ export function tick(w: World, s: Game, input: Controls = IDLE) {
     yaw = clamp((dy * HZ) / 1.65, -1, 1)
     pitch = clamp((dp * HZ) / 1.25, -1, 1)
     const alignment = clamp(1 - Math.hypot(dy, dp), 0, 1)
-    s.throttle = alignment * clamp((range - 155) / top, 0.16, 1)
-    if (range < 224) {
-      dock(w, s)
-      return
+    if (isPort(w, s)) {
+      s.throttle = alignment * clamp((range - 155) / top, 0.16, 1)
+      if (range < 224) {
+        dock(w, s)
+        return
+      }
+    } else {
+      // Planets and points of interest: hold station inside interaction range.
+      s.throttle = range < 230 ? 0 : alignment * clamp((range - 200) / top, 0.12, 1)
+      if (range < 230) {
+        yaw = pitch = 0
+        if (s.speed < 1) s.auto = false
+      }
     }
   } else s.throttle = input.brake ? 0 : clamp(s.throttle + (input.power * 1.1) / HZ, 0, 1)
   s.yaw = angle(s.yaw + (yaw * 1.65) / HZ)
@@ -149,7 +162,32 @@ export function restore(w: World, json: string | null): Game | null {
     const s: Game = JSON.parse(json)
     const nat = (val: number, max = Number.MAX_SAFE_INTEGER) =>
       Number.isSafeInteger(val) && val >= 0 && val <= max
+    if (s && s.landed === undefined && s.cool === undefined && s.tale === undefined) {
+      s.landed = null
+      s.cool = {}
+      s.tale = newTale()
+    }
     if (!s || s.version !== 1 || s.demo !== w.demo || !local(w, s) || !target(w, s)) return null
+    const t = s.tale
+    const strings = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === 'string')
+    if (
+      !t ||
+      !strings(t.flags) ||
+      !strings(t.seen) ||
+      !strings(t.carried) ||
+      !nat(t.heart, 100) ||
+      typeof t.romance !== 'boolean' ||
+      !(t.errand === null || w.planets.some((p) => p.errand.id === t.errand)) ||
+      !s.cool ||
+      typeof s.cool !== 'object' ||
+      !Object.values(s.cool).every((n) => nat(n))
+    )
+      return null
+    if (s.landed !== null) {
+      const p = planet(w, s.landed)
+      if (!p || p.system !== s.system || s.dock || s.warp || distance(s.pos, p.position) > RANGE)
+        return null
+    }
     if (
       s.dock !== null &&
       (s.dock !== s.target || s.warp || distance(s.pos, target(w, s).position) > RANGE)

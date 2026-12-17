@@ -7,6 +7,7 @@ const notes = {
   depart: [220, 440],
   win: [330, 440, 554, 660, 880],
   report: [660, 580],
+  heart: [523, 659, 784],
 }
 export function chime(id: keyof typeof notes, muted: boolean) {
   if (muted || !window.AudioContext) return

@@ -124,6 +124,7 @@ export function market(ui: Interface) {
     <div class="market-top"><h2>Market</h2>
      ${button('yard', icon('tool', 18) + 'Shipyard' + (w.demo ? icon('lock', 13) : ''), 'compact')}
      ${button('map', icon('route', 18) + 'Sector map', 'compact')}
+     ${button('cabin', icon('walk', 18) + 'Cabin', 'compact')}
     </div>
     <div class="row col-label"><span>Commodity</span><span class="tag-cell">Market</span><span class="stock">Stock</span><span class="chart">History</span><span>Load</span><span>Sell</span><span>Hold</span></div>
     <div class="rows" data-scroll>${rows}</div>

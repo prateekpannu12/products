@@ -1,0 +1,330 @@
+// Chapter one: Solis. Shared by both editions. Keep demo copy free of any sales language.
+import type { Person, Planet, Scene, Site } from '../sim/schema.ts'
+
+export const crew: Person[] = [
+  {
+    id: 'juno',
+    name: 'Juno Reyes',
+    role: 'Engineer · Kestrel',
+    color: '#4fd1c1',
+    idle: [
+      'Reactor is purring. Mostly.',
+      'If you need me, I will be elbow-deep in a coolant line.',
+      'Ines used to say a quiet ship is a ship about to surprise you.',
+      'Hold straps are checked. Twice. Okay, three times.',
+    ],
+  },
+  {
+    id: 'odile',
+    name: 'Odile Brask',
+    role: 'Harbormaster · Haven Port',
+    color: '#ffb35c',
+    idle: ['Haven Port traffic control. Fly safe, captain.'],
+  },
+  {
+    id: 'mara',
+    name: 'Mara Linden',
+    role: 'Grower · Verdance',
+    color: '#9ee06b',
+    idle: [
+      'The valley wakes up early. So do I.',
+      'Pods regrow in a couple of minutes if you leave the roots alone.',
+    ],
+  },
+  {
+    id: 'teo',
+    name: 'Dr Teo Marsh',
+    role: 'Researcher · Luma Spire',
+    color: '#aaabff',
+    idle: ['Luma Spire lab. Send me anything strange you find out there.'],
+  },
+  {
+    id: 'ines',
+    name: 'Ines Calder',
+    role: 'Courier captain',
+    color: '#ff8a65',
+    idle: ['Keep the lanterns lit, kid.'],
+  },
+]
+
+const verdance: Planet = {
+  id: 'verdance',
+  name: 'Verdance',
+  system: 'solis',
+  position: [-1885, -1442, 2884],
+  globe: [-3400, -2600, 5200],
+  radius: 2600,
+  palette: ['#2f6f9a', '#5f9e4f', '#c9c08a', '#9fd3f0'],
+  color: '#8ee07a',
+  blurb: 'Temperate farm world. Growers trade grain, spring water and solar spice.',
+  spots: [
+    { id: 'pad', kind: 'feature', name: 'Landing pad', at: [0, 0], model: 'pad' },
+    { id: 'ramp', kind: 'ship', name: 'Kestrel', at: [5.5, 4.5], verb: 'Board' },
+    { id: 'dome', kind: 'feature', name: 'Habitat dome', at: [-24, -16], model: 'dome' },
+    { id: 'greenhouse', kind: 'feature', name: 'Greenhouse', at: [-12, -30], model: 'greenhouse' },
+    { id: 'mast', kind: 'feature', name: 'Comms mast', at: [-32, -2], model: 'mast' },
+    { id: 'crates', kind: 'feature', name: 'Supply crates', at: [-17, -6], model: 'crates' },
+    { id: 'lamp-a', kind: 'feature', name: 'Lantern', at: [-8, -9], model: 'lantern' },
+    { id: 'lamp-b', kind: 'feature', name: 'Lantern', at: [-15, -19], model: 'lantern' },
+    { id: 'mara', kind: 'npc', name: 'Mara Linden', at: [-9, -24], person: 'mara', verb: 'Talk to' },
+    { id: 'grain-a', kind: 'gather', name: 'Wild grain', at: [18, -14], model: 'pods', good: 'grain', qty: 3, verb: 'Harvest' },
+    { id: 'grain-b', kind: 'gather', name: 'Wild grain', at: [24, -4], model: 'pods', good: 'grain', qty: 3, verb: 'Harvest' },
+    { id: 'spice', kind: 'gather', name: 'Spice blossom', at: [10, -34], model: 'pods', good: 'spice', qty: 2, verb: 'Pick' },
+    { id: 'spring', kind: 'gather', name: 'Spring well', at: [-30, 16], model: 'spring', good: 'water', qty: 3, verb: 'Draw' },
+    { id: 'shards', kind: 'gather', name: 'Prism outcrop', at: [32, 22], model: 'shards', good: 'crystal', qty: 1, verb: 'Chip' },
+    { id: 'case-a', kind: 'parcel', name: 'Seed case', at: [-40, 30], model: 'parcel', verb: 'Pick up' },
+    { id: 'case-b', kind: 'parcel', name: 'Seed case', at: [40, -30], model: 'parcel', verb: 'Pick up' },
+    { id: 'case-c', kind: 'parcel', name: 'Seed case', at: [-6, 44], model: 'parcel', verb: 'Pick up' },
+  ],
+  errand: {
+    id: 'verdance-seeds',
+    giver: 'mara',
+    title: 'Seed cases',
+    brief: 'Find the three seed cases scattered by the storm and bring them to Mara.',
+    parcels: ['case-a', 'case-b', 'case-c'],
+    reward: 600,
+    done: 'seeds-returned',
+  },
+}
+export const solisPlanets = [verdance]
+
+export const solisSites: Site[] = [
+  {
+    id: 'solis-wreck',
+    system: 'solis',
+    kind: 'derelict',
+    name: 'Drifting hulk',
+    color: '#c9a77c',
+    position: [3600, 900, -600],
+    blurb: 'An old ore barge, stripped and left tumbling. Some crates are still strapped in.',
+    goods: ['tools', 'iron', 'chips'],
+    reward: 0,
+    flag: 'salvaged-hulk',
+  },
+  {
+    id: 'solis-bloom',
+    system: 'solis',
+    kind: 'anomaly',
+    name: 'Prism bloom',
+    color: '#91e6f1',
+    position: [1200, -900, -4300],
+    blurb: 'A slow cloud of prism shards, ringing faintly on every sensor band.',
+    goods: ['crystal'],
+    reward: 120,
+    flag: 'scanned-bloom',
+  },
+  {
+    id: 'solis-call',
+    system: 'solis',
+    kind: 'distress',
+    name: 'Distress call',
+    color: '#ff7e5f',
+    position: [-2900, 700, -900],
+    blurb: 'A weak automated call on the old courier band.',
+    goods: [],
+    reward: 250,
+    flag: 'answered-call',
+  },
+]
+
+export const chapterOne: Scene[] = [
+  {
+    id: 'c1-juno',
+    chapter: 1,
+    where: 'talk:juno',
+    hint: 'Step into the cabin and talk to Juno',
+    needs: [],
+    sets: ['met-juno'],
+    lines: [
+      { who: 'juno', text: 'Morning, captain. Coffee is on the galley table and the reactor is purring. Mostly.' },
+      {
+        who: 'juno',
+        text: 'Harbormaster Brask left a message on the comms desk. Something about the lantern run.',
+        choices: [
+          {
+            text: 'Thanks, Juno. This ship would fall apart without you.',
+            reply: 'It would. Loudly. I am glad you noticed.',
+            heart: 6,
+          },
+          { text: 'Let us hear what Brask wants.', reply: 'Straight to business. Comms desk is on the port wall.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-brask',
+    chapter: 1,
+    where: 'comms',
+    hint: 'Answer Harbormaster Brask at the comms desk',
+    needs: ['met-juno'],
+    sets: ['lantern-missing'],
+    lines: [
+      { who: 'odile', text: 'Captain, Odile Brask at Haven Port. I will be brief, because I am worried.' },
+      {
+        who: 'odile',
+        text: 'Ines Calder was due six days ago with the solstice seed vaults. No ship, no message. Her last ping came from inside Solis.',
+      },
+      {
+        who: 'odile',
+        text: 'Meanwhile the growers on Verdance are short of seed stock. Land there, help Mara Linden, and keep your ears open on the courier band.',
+      },
+      {
+        who: 'juno',
+        text: 'Ines taught me everything I know about engines. If she is out there, we find her.',
+        choices: [
+          { text: 'We will. I promise.', reply: '…Thank you. I mean it.', heart: 8 },
+          { text: 'One step at a time. Verdance first.', reply: 'Right. Verdance first. Plotting the descent.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-verdance',
+    chapter: 1,
+    where: 'land:verdance',
+    hint: 'Fly to the Verdance landing beacon and land',
+    needs: ['lantern-missing'],
+    sets: ['verdance'],
+    lines: [
+      { who: 'juno', text: 'Real soil. Real sky. I forget what wind sounds like until we land somewhere.' },
+      { who: 'juno', text: 'Mara keeps the greenhouse past the dome. I will tag along, if the captain allows.' },
+    ],
+  },
+  {
+    id: 'c1-mara',
+    chapter: 1,
+    where: 'talk:mara',
+    hint: 'Find Mara Linden by the greenhouse',
+    needs: ['verdance'],
+    sets: ['met-mara'],
+    errand: true,
+    lines: [
+      { who: 'mara', text: 'Captain! Odile said you might come. We are in a bit of a state down here.' },
+      {
+        who: 'mara',
+        text: 'The storm tipped my cart and scattered three seed cases across the valley. Without them the spring planting stalls.',
+      },
+      { who: 'mara', text: 'Bring them back and I will make it worth your while. Harvest what you like on the way.' },
+    ],
+  },
+  {
+    id: 'c1-seeds',
+    chapter: 1,
+    where: 'talk:mara',
+    hint: 'Collect Mara’s three seed cases and return them',
+    needs: ['seeds-returned'],
+    sets: ['heard-ping'],
+    lines: [
+      { who: 'mara', text: 'All three, and not a seal broken. You have saved our season.' },
+      {
+        who: 'mara',
+        text: 'One more thing. Our mast keeps catching a faint call on the old courier band, out past Luma Spire. Nobody uses that band any more except Ines.',
+      },
+      { who: 'juno', text: 'That is her band. Captain, we have to check it.' },
+    ],
+  },
+  {
+    id: 'c1-stars',
+    chapter: 1,
+    where: 'talk:juno@verdance',
+    hint: '',
+    needs: ['seeds-returned'],
+    romance: true,
+    sets: ['r-stars'],
+    lines: [
+      { who: 'juno', text: 'See that bright line low over the hills? The Lantern. Seven stars, one crooked.' },
+      { who: 'juno', text: 'Ines taught me to navigate by it when I was fourteen and terrified of everything.' },
+      {
+        who: 'juno',
+        text: 'Sorry. I do not usually get sentimental on a farm.',
+        choices: [
+          { text: 'Tell me more about her. I like hearing you talk.', reply: 'Careful, captain. I might never stop.', heart: 10 },
+          { text: 'We will find her. Together.', reply: 'Together. Okay. I like the sound of that.', heart: 12 },
+          { text: 'We should get moving.', reply: 'Aye. Back to work.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-call',
+    chapter: 1,
+    where: 'site:solis-call',
+    hint: 'Answer the distress call beyond Luma Spire',
+    needs: ['heard-ping'],
+    sets: ['found-log'],
+    lines: [
+      { who: 'juno', text: 'It is a recorder buoy. Courier pattern. Playing it now.' },
+      {
+        who: 'ines',
+        text: 'This is Ines Calder, courier Wren. Someone is paying crews to make seed cargo vanish. I will not let them have the vaults.',
+      },
+      {
+        who: 'ines',
+        text: 'I am running for Vela, then the keepers at Nyx. If Juno hears this, tell her I am fine, and to stop worrying.',
+      },
+      { who: 'juno', text: 'She is alive. She is alive and she is still bossing me around.' },
+    ],
+  },
+  {
+    id: 'c1-relief',
+    chapter: 1,
+    where: 'talk:juno',
+    hint: '',
+    needs: ['found-log'],
+    romance: true,
+    sets: ['r-log'],
+    lines: [
+      { who: 'juno', text: 'I keep replaying it. “Stop worrying.” As if I ever have.' },
+      {
+        who: 'juno',
+        text: 'Thank you for not laughing when I cried at the buoy. Most captains would have.',
+        choices: [
+          { text: 'Nothing to laugh at. You care. That is a good thing.', reply: 'You are kind, captain. I will not forget it.', heart: 12 },
+          { text: 'Come here. Hug?', reply: '…Yes. Okay. Just a quick one. Thank you.', heart: 14 },
+          { text: 'Let us get her home first.', reply: 'Right. Home first, feelings later.', heart: 2 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-report',
+    chapter: 1,
+    where: 'comms',
+    hint: 'Report the recording to Brask from the comms desk',
+    needs: ['found-log'],
+    sets: ['chapter-1'],
+    lines: [
+      { who: 'odile', text: 'Alive and running for Vela. That sounds like Ines. Stubborn as a cargo clamp.' },
+      {
+        who: 'odile',
+        text: 'Keep trading and build your stake, captain. Whoever is chasing those vaults has deep pockets. We will need a ship that can keep up.',
+      },
+      { who: 'juno', text: 'Chapter one of the great lantern hunt, complete. I am writing that in the log.' },
+    ],
+  },
+  {
+    id: 'c1-bloom',
+    chapter: 1,
+    where: 'site:solis-bloom',
+    hint: '',
+    needs: [],
+    romance: false,
+    sets: ['bloom-sent'],
+    lines: [
+      { who: 'teo', text: 'Kestrel, Luma Spire lab here. Your scan of the bloom just landed. It is ringing at the same note as a seed vault seal.' },
+      { who: 'teo', text: 'Probably coincidence. Probably. I have sent you a small research fee.' },
+    ],
+  },
+  {
+    id: 'c1-hulk',
+    chapter: 1,
+    where: 'site:solis-wreck',
+    hint: '',
+    needs: [],
+    sets: ['hulk-seen'],
+    lines: [
+      { who: 'juno', text: 'Old ore barge. Someone stripped the drives but left the crates. Their loss.' },
+      { who: 'juno', text: 'Look at the hatch, though. Cut from outside, recently. Somebody out here is not playing nice.' },
+    ],
+  },
+]

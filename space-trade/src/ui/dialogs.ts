@@ -3,6 +3,7 @@ import { nextUpgrade, rate } from '../sim/market.ts'
 import { capacity, distance, HZ, local, NEWS_TICKS, speed, station, worth } from '../sim/state.ts'
 import { button, cr, dist, key, number, progress, square, tag, type Interface } from './common.ts'
 import { icon } from './icons.ts'
+import { ascentBody, holdBody } from './aboard.ts'
 
 function sector(ui: Interface) {
   const { s, w } = ui
@@ -116,6 +117,7 @@ function help(ui: Interface) {
  <li><h3>Fly and sell</h3><p>Select a destination, then <b>Launch</b>. Autopilot docks for you. At the next port, select your cargo and press <b>Sell</b>. Refuel while docked for ${w.fuelRate} cr per unit.</p></li>
  <li><h3>Reach ${number(w.goal)} cr</h3><p>Net worth counts credits, cargo at cost and ship investments. Follow market news for opportunities. ${w.demo ? 'This demo covers three ports in Solis.' : 'Visit the shipyard for upgrades and select other systems at a dock.'}</p></li>
  </ol>
+ <div class="controls-info"><b>Off the bridge</b><p>Press <b>Cabin</b> or ${key('C')} to walk the Kestrel. Talk to Juno, use the comms desk for story calls and the nav table to plot a course. Fly to a planet beacon to <b>Land</b> and explore on foot: harvest goods for your hold, run errands and meet the locals. Wrecks, anomalies and distress calls appear on the radar too.</p></div>
  <div class="controls-info"><b>Manual flight</b><p>Drag to steer, or use A / D to turn and ↑ / ↓ to pitch. W / S adjust throttle, Shift boosts and Space brakes. Press F for autopilot, M for the map and Esc to pause. On touchscreens use the stick and thrust buttons.</p></div>
  ${button('close', 'Got it', 'primary')}`
 }
@@ -131,6 +133,8 @@ export function dialog(ui: Interface) {
     pause: 'Paused',
     reset: 'New game?',
     win: 'Goal reached',
+    hold: 'Cargo hold',
+    ascent: 'Lift off',
   }
   let body = ''
   switch (modal) {
@@ -146,10 +150,17 @@ export function dialog(ui: Interface) {
     case 'yard':
       body = yard(ui)
       break
+    case 'hold':
+      body = holdBody(ui)
+      break
+    case 'ascent':
+      body = ascentBody(ui)
+      break
     case 'pause':
       body = `${progress(w, s)}<div class="menu">${button('close', icon('play') + 'Resume' + icon('right', 16), 'primary')}
     ${button('help', icon('book') + 'How to play' + icon('right', 16))}
     ${button('home', icon('left') + 'Title screen' + icon('right', 16))}
+    ${!ui.bot ? button('romance', icon('heart') + "Juno's story · " + (s.tale.romance ? 'On' : 'Off') + icon('right', 16)) : ''}
     ${!ui.bot ? button('reset', icon('reset', 17) + 'Reset progress', 'subtle') : ''}</div>`
       break
     case 'reset':

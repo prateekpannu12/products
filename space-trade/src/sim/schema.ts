@@ -28,6 +28,78 @@ export type Hull = {
   role: string
 }
 export type Shock = { name: string; goods: string[]; multiplier: number; text: string }
+
+// On-foot places. Coordinates are metres on the ground plane: x right, z towards the viewer.
+export type Spot = {
+  id: string
+  kind: 'gather' | 'npc' | 'parcel' | 'ship' | 'feature'
+  name: string
+  at: [number, number]
+  model?: string
+  good?: string
+  qty?: number
+  person?: string
+  verb?: string
+}
+export type Errand = {
+  id: string
+  giver: string
+  title: string
+  brief: string
+  parcels: string[]
+  reward: number
+  done: string
+}
+export type Planet = {
+  id: string
+  name: string
+  system: string
+  // Orbital beacon in flight space, and the globe it hangs above.
+  position: Vec
+  globe: Vec
+  radius: number
+  // ocean, lowland, highland, sky
+  palette: [string, string, string, string]
+  color: string
+  blurb: string
+  spots: Spot[]
+  errand: Errand
+}
+export type Site = {
+  id: string
+  system: string
+  kind: 'derelict' | 'anomaly' | 'distress'
+  name: string
+  color: string
+  position: Vec
+  blurb: string
+  goods: string[]
+  reward: number
+  flag: string
+}
+// Anything the flight computer can aim at: a port, a planet beacon or a point of interest.
+export type Mark = { id: string; name: string; color: string; position: Vec }
+export type Person = { id: string; name: string; role: string; color: string; idle: string[] }
+export type Choice = { text: string; reply: string; heart?: number; sets?: string[] }
+export type Line = { who: string; text: string; choices?: Choice[] }
+export type Scene = {
+  id: string
+  chapter: number
+  // Where the scene plays: talk to a person, use the comms desk, or arrive somewhere.
+  where: string
+  hint: string
+  needs: string[]
+  trips?: number
+  worth?: number
+  romance?: boolean
+  // Affection gates for the romance payoff: at least `heart`, or below `below`.
+  heart?: number
+  below?: number
+  // Starting this scene hands the player the landed planet's errand.
+  errand?: boolean
+  sets: string[]
+  lines: Line[]
+}
 export type World = {
   demo: boolean
   systems: System[]
@@ -41,6 +113,10 @@ export type World = {
   tank: number
   fuelRate: number
   cap: number
+  planets: Planet[]
+  sites: Site[]
+  people: Person[]
+  scenes: Scene[]
 }
 
 export function validate(w: World): World {
@@ -126,6 +202,51 @@ export function validate(w: World): World {
         'overlapping ports',
       )
     }
+  }
+  const goodsOk = (list: string[]) => list.every(known)
+  for (const p of w.planets) {
+    item(p)
+    check(
+      w.systems.some((sys) => sys.id === p.system) &&
+        p.palette.every(color) &&
+        color(p.color) &&
+        p.radius > 0 &&
+        [...p.position, ...p.globe].every(Number.isFinite),
+      'planet ' + p.id,
+    )
+    for (const spot of p.spots) {
+      check(
+        /^[a-z][a-z0-9-]*$/.test(spot.id) &&
+          spot.at.every(Number.isFinite) &&
+          (spot.kind !== 'gather' || (!!spot.good && known(spot.good) && positive(spot.qty ?? 0))) &&
+          (spot.kind !== 'npc' || w.people.some((x) => x.id === spot.person)),
+        'spot ' + p.id + '/' + spot.id,
+      )
+    }
+    check(
+      p.errand.parcels.every((id) => p.spots.some((x) => x.id === id && x.kind === 'parcel')) &&
+        p.spots.some((x) => x.kind === 'npc' && x.person === p.errand.giver) &&
+        positive(p.errand.reward),
+      'errand ' + p.id,
+    )
+  }
+  for (const site of w.sites) {
+    item(site)
+    check(
+      w.systems.some((sys) => sys.id === site.system) &&
+        goodsOk(site.goods) &&
+        site.reward >= 0 &&
+        color(site.color) &&
+        site.position.every(Number.isFinite),
+      'site ' + site.id,
+    )
+  }
+  const scenes = new Set<string>()
+  for (const sc of w.scenes) {
+    check(!scenes.has(sc.id) && sc.lines.length > 0, 'scene ' + sc.id)
+    scenes.add(sc.id)
+    for (const line of sc.lines)
+      check(line.who === 'you' || w.people.some((x) => x.id === line.who), 'speaker ' + line.who)
   }
   for (const e of w.events) {
     check(

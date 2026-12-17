@@ -1,4 +1,4 @@
-import type { Station, Vec, World } from './schema.ts'
+import type { Mark, Station, Vec, World } from './schema.ts'
 
 export const HZ = 30
 export const RANGE = 340
@@ -37,7 +37,27 @@ export type Game = {
   sold: number
   earnings: number
   completed: boolean
+  // Expansion state. Older saves gain defaults on restore.
+  landed: string | null
+  cool: Record<string, number>
+  tale: Tale
 }
+export type Tale = {
+  flags: string[]
+  seen: string[]
+  heart: number
+  romance: boolean
+  errand: string | null
+  carried: string[]
+}
+export const newTale = (): Tale => ({
+  flags: [],
+  seen: [],
+  heart: 0,
+  romance: true,
+  errand: null,
+  carried: [],
+})
 export type Controls = { yaw: number; pitch: number; power: number; boost: boolean; brake: boolean }
 
 export function clamp(x: number, lo: number, hi: number) {
@@ -53,7 +73,14 @@ export const ports = (w: World) => w.systems.flatMap((s) => s.stations)
 export const systemOf = (w: World, id: string) =>
   w.systems.find((sys) => sys.stations.some((s) => s.id === id))!
 export const local = (w: World, s: Game) => w.systems.find((sys) => sys.id === s.system)!
-export const target = (w: World, s: Game) => local(w, s).stations.find((p) => p.id === s.target)!
+export const marks = (w: World, system: string): Mark[] => [
+  ...w.systems.find((sys) => sys.id === system)!.stations,
+  ...w.planets.filter((p) => p.system === system),
+  ...w.sites.filter((p) => p.system === system),
+]
+export const target = (w: World, s: Game) => marks(w, s.system).find((p) => p.id === s.target)!
+export const isPort = (w: World, s: Game, id = s.target) => local(w, s).stations.some((p) => p.id === id)
+export const planet = (w: World, id: string | null) => w.planets.find((p) => p.id === id)
 export const station = (w: World, id: string) => systemOf(w, id).stations.find((p) => p.id === id)!
 export const cargo = (s: Game) => Object.values(s.hold).reduce((n, item) => n + item.qty, 0)
 const extra = (list: { extra: number }[], level: number) =>

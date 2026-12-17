@@ -1,7 +1,8 @@
 import { demoWorld, fullWorld } from './data/world.ts'
-import { HZ } from './sim/state.ts'
+import { HZ, planet } from './sim/state.ts'
 import { inRange } from './sim/flight.ts'
-import { createRenderer } from './render/scene.ts'
+import { nearby } from './sim/places.ts'
+import { createRenderer, type View } from './render/scene.ts'
 import { session } from './ui/controller.ts'
 import { controls } from './ui/controls.ts'
 import { instruments } from './ui/flight.ts'
@@ -11,8 +12,17 @@ async function boot() {
   const w = DEMO ? demoWorld() : fullWorld()
   const canvas = document.querySelector<HTMLCanvasElement>('#sky')!
   const renderer = await createRenderer(canvas, w)
-  const { ui, action, advance, paint } = session(w, document.getElementById('ui')!)
-  const { input, cursor } = controls(ui, action)
+  const { ui, action, advance, paint, surfaceState } = session(w, document.getElementById('ui')!)
+  const { input, stride, cursor } = controls(ui, action)
+  const space: View = { place: 'space' }
+  function view(): View {
+    if (ui.title) return space
+    const p = planet(w, ui.s.landed) ?? null
+    const cabin = { me: ui.me, juno: ui.juno, spot: ui.spot }
+    if (ui.inside) return { place: 'cabin', cabin, planet: p }
+    if (p) return { place: 'surface', surface: { planet: p, ...cabin, ...surfaceState(p) } }
+    return space
+  }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   let last = performance.now(),
     time = 0,
@@ -28,21 +38,22 @@ async function boot() {
       if (!ui.title) {
         ticks += dt * HZ
         let dirty = false
-        const prev = inRange(w, ui.s)?.id
-        const keys = input()
+        const prev = (inRange(w, ui.s) ?? nearby(w, ui.s))?.id
+        const keys = input(),
+          feet = stride()
         while (ticks >= 1) {
-          dirty = advance(keys) || dirty
+          dirty = advance(keys, feet) || dirty
           ticks--
         }
-        if (dirty || prev !== inRange(w, ui.s)?.id) paint()
+        if (dirty || prev !== (inRange(w, ui.s) ?? nearby(w, ui.s))?.id) paint()
       }
     }
     if (!reduced.matches) {
       mouseX += (cursor.x - mouseX) * 0.065
       mouseY += (cursor.y - mouseY) * 0.065
     }
-    const data = renderer.draw(ui.s, ui.title, time, mouseX, mouseY)
-    if (!ui.title && !ui.s.dock) instruments(ui, data)
+    const data = renderer.draw(ui.s, ui.title, time, mouseX, mouseY, view())
+    if (!ui.title && !ui.s.dock && !ui.inside && !ui.s.landed) instruments(ui, data)
     requestAnimationFrame(frame)
   }
   frame(last)

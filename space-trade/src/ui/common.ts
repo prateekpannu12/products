@@ -1,9 +1,20 @@
 import { capacity, cargo, worth, local, type Game } from '../sim/state.ts'
 import type { World } from '../sim/schema.ts'
 import type { Bot } from '../sim/trader.ts'
+import type { Walker } from '../sim/walk.ts'
 import { icon, wordmark } from './icons.ts'
 
-export type Modal = 'help' | 'pause' | 'reset' | 'news' | 'map' | 'yard' | 'win'
+export type Modal = 'help' | 'pause' | 'reset' | 'news' | 'map' | 'yard' | 'win' | 'hold' | 'ascent'
+// An open conversation: a story scene (by id) or a single idle line.
+export type Talk = {
+  scene: string | null
+  line: number
+  who: string
+  text: string
+  choosing: boolean
+  reply: string | null
+  at: number
+}
 export type Interface = {
   w: World
   s: Game
@@ -19,6 +30,12 @@ export type Interface = {
   read: number
   mapSystem: string
   helpFrom: Modal | null
+  inside: boolean
+  me: Walker
+  juno: Walker
+  spot: string | null
+  talk: Talk | null
+  leg: number
 }
 const nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 export const number = (n: number) => nf.format(n)

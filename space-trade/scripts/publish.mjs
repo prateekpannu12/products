@@ -9,7 +9,8 @@ const dst = '../docs/space-trade'
 const markup = await readFile(join(src, 'index.html'), 'utf8')
 assert.match(markup, /src="\/products\/space-trade\//)
 const assets = await readdir(join(src, 'assets'))
-const owned = /^(?:index|kestrel|wheel|forge|spire|rock|bands|dust)-[\w-]{8}\.(?:js|css|glb|webp)$/
+const owned =
+  /^(?:index|kestrel|wheel|forge|spire|rock|bands|dust|cabin|pilot|juno|settler|outpost|relics)-[\w-]{8}\.(?:js|css|glb|webp)$/
 assert.ok(
   assets.every((name) => owned.test(name)),
   'Unexpected files in the demo',

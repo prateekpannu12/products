@@ -41,6 +41,11 @@ const art: Record<string, string> = {
   trophy: 'M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 6 12M18 5H22Q22 12 18 12M12 15V21M7 21H17',
   plus: 'M4 12H20M12 4V20',
   minus: 'M4 12H20',
+  heart: 'M12 20Q3 14 3 8.5A4.5 4.5 0 0 1 12 6.5A4.5 4.5 0 0 1 21 8.5Q21 14 12 20Z',
+  ship: 'M12 2 16 9V16L20 19V21H4V19L8 16V9ZM12 9V13M8 21 9 23H15L16 21',
+  globe: 'M21 12A9 9 0 1 0 3 12A9 9 0 1 0 21 12M3 12H21M12 3Q17 8 12 21Q7 8 12 3',
+  walk: 'M13 4A1.5 1.5 0 1 0 13 1A1.5 1.5 0 1 0 13 4M9 22 12 14 15 17V22M12 14 13 8 17 11 20 11M13 8 9 9 7 13',
+  scan: 'M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16M7 12H17M12 7V17',
 }
 export function icon(id: string, size = 20) {
   return `<svg aria-hidden="true" class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${id === 'play' || id === 'pause' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${art[id]}"/></svg>`

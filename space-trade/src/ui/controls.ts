@@ -15,7 +15,10 @@ export function controls(ui: Interface, action: (id: string) => void) {
     x = y = 0
   }
   function active() {
-    return !ui.title && !ui.modal && !ui.bot && !ui.s.dock
+    return !ui.title && !ui.modal && !ui.bot && !ui.s.dock && !ui.inside && !ui.s.landed
+  }
+  function walking() {
+    return !ui.title && !ui.modal && !ui.bot && !ui.talk && (ui.inside || !!ui.s.landed)
   }
   window.addEventListener('blur', reset)
   document.addEventListener('visibilitychange', reset)
@@ -43,7 +46,17 @@ export function controls(ui: Interface, action: (id: string) => void) {
       return
     }
     if (ui.bot) return
+    if (ui.talk) {
+      const pick = /^Digit([1-3])$/.exec(e.code)
+      if (pick && ui.talk.choosing) action('choice-' + (Number(pick[1]) - 1))
+      else if (['Space', 'Enter', 'KeyE'].includes(e.code) && !e.repeat && !ui.talk.choosing) action('say')
+      e.preventDefault()
+      return
+    }
     const shortcuts: Record<string, string> = { KeyM: 'map', KeyN: 'news' }
+    if (walking()) Object.assign(shortcuts, { KeyE: 'use', Enter: 'use', KeyC: ui.inside ? 'leave' : 'cabin' })
+    else if (!ui.s.dock && !ui.s.landed && !ui.inside) Object.assign(shortcuts, { KeyC: 'cabin' })
+    else if (ui.s.dock && !ui.inside) Object.assign(shortcuts, { KeyC: 'cabin' })
     if (active()) Object.assign(shortcuts, { KeyE: 'dock', KeyF: 'auto', KeyR: 'cycle' })
     if (e.code in shortcuts) {
       e.preventDefault()
@@ -54,7 +67,7 @@ export function controls(ui: Interface, action: (id: string) => void) {
       return
     }
     if (
-      active() &&
+      (active() || walking()) &&
       [
         'KeyW',
         'KeyS',
@@ -75,7 +88,7 @@ export function controls(ui: Interface, action: (id: string) => void) {
   })
   window.addEventListener('keyup', (e) => pressed.delete(e.code))
   window.addEventListener('pointerdown', (e) => {
-    if (!active()) return
+    if (!active() && !walking()) return
     const target = e.target as Element
     const btn = target.closest('button')
     if (btn) {
@@ -85,6 +98,8 @@ export function controls(ui: Interface, action: (id: string) => void) {
       return
     }
     if (e.button !== 0 || steer) return
+    // On foot, only the on-screen stick steers. Clicks elsewhere stay clicks.
+    if (walking() && !target.closest('#stick')) return
     const rect = target.closest('#stick')?.getBoundingClientRect()
     steer = {
       id: e.pointerId,
@@ -117,7 +132,7 @@ export function controls(ui: Interface, action: (id: string) => void) {
   window.addEventListener('pointercancel', stop)
   const down = (...codes: string[]) => (codes.some((c) => pressed.has(c)) ? 1 : 0)
   function input(): Controls {
-    if (!active()) reset()
+    if (!active()) return { yaw: 0, pitch: 0, power: 0, boost: false, brake: false }
     return {
       yaw: x || down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft'),
       pitch: y || down('ArrowUp') - down('ArrowDown'),
@@ -126,5 +141,15 @@ export function controls(ui: Interface, action: (id: string) => void) {
       brake: !!down('Space') || power?.value === -1,
     }
   }
-  return { input, cursor }
+  // On-foot direction in screen space: +x right, +z towards the viewer.
+  function stride() {
+    if (!walking()) {
+      if (!active()) reset()
+      return { x: 0, z: 0, run: false }
+    }
+    const kx = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft'),
+      kz = down('KeyS', 'ArrowDown') - down('KeyW', 'ArrowUp')
+    return { x: x || kx, z: -y || kz, run: !!down('ShiftLeft', 'ShiftRight') }
+  }
+  return { input, stride, cursor }
 }

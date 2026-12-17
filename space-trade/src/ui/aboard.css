@@ -1,0 +1,323 @@
+/* On-foot screens (cabin, planet surface) and the dialogue panel. */
+.aboard,
+.surface {
+  padding: var(--top) var(--edge);
+  touch-action: none;
+  pointer-events: none;
+  background: linear-gradient(0deg, #030c1bd0, transparent 24%, transparent 82%, #051126a8);
+  text-shadow: 0 2px 6px #07111e;
+}
+.aboard > *,
+.surface > * {
+  pointer-events: auto;
+}
+.aboard header .stats,
+.surface header .stats,
+.foot-place {
+  background: #071220c9;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.aboard header .stats,
+.surface header .stats {
+  padding: 12px 24px;
+}
+.foot-place {
+  padding: 9px 16px 9px 13px;
+}
+.foot-place h2 {
+  font-size: clamp(17px, 1.5vw, 22px) !important;
+}
+.foot-bottom {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: var(--bottom);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 18px;
+  pointer-events: none;
+}
+.foot-bottom > * {
+  pointer-events: auto;
+}
+.foot-left {
+  display: grid;
+  gap: 10px;
+  max-width: 380px;
+}
+.foot-right {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+.objective,
+.errand,
+.heart {
+  background: #071220d9;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.objective .tag,
+.errand .tag {
+  color: var(--orange);
+  font-size: 10px;
+}
+.objective p,
+.errand p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.errand {
+  border-left-color: var(--sun);
+}
+.errand .tag {
+  color: var(--sun);
+}
+.errand b {
+  display: block;
+  margin-top: 5px;
+  font: 600 13px var(--mono);
+  color: var(--sun);
+}
+.heart {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-left-color: #ff8fb1;
+  font-size: 13px;
+  font-weight: 650;
+  min-width: 190px;
+}
+.heart .icon {
+  color: #ff8fb1;
+}
+.heart .meter {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #ffffff1c;
+  overflow: hidden;
+}
+.heart .meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff8fb1, #ffc56e);
+}
+.foot-action {
+  text-align: center;
+}
+.foot-action .use {
+  min-width: 250px;
+  gap: 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.foot-action .use b {
+  font-weight: 800;
+}
+.foot-action .use kbd {
+  border-color: #34251277;
+  color: #1e1d1b;
+}
+.walk-hint {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--sub);
+  background: #071220b5;
+  padding: 9px 14px;
+  border-radius: 6px;
+}
+.walk-hint kbd {
+  margin-right: 2px;
+}
+.cabin-btn {
+  position: absolute;
+  top: calc(var(--top) + 74px);
+  left: var(--edge);
+  background: #071220c9 !important;
+}
+.watch .cabin-btn {
+  display: none;
+}
+
+/* Dialogue */
+.talk {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--bottom) + 92px);
+  width: min(94vw, 720px);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 18px 14px;
+  background: linear-gradient(180deg, #0c1c2ef7, #08131ff7);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--who);
+  border-radius: 8px;
+  box-shadow: 0 14px 50px #020812c4;
+  text-shadow: none;
+}
+.talk.tender {
+  background: linear-gradient(180deg, #1d1428f7, #110d1cf7);
+  border-color: #ff8fb155;
+  border-top-color: #ff8fb1;
+}
+.portrait {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--who) 70%, white), var(--who) 60%, #0006);
+  border: 2px solid #ffffff38;
+  font-size: 24px;
+  color: #0b1320;
+}
+.talk-body {
+  flex: 1;
+  min-width: 0;
+}
+.talk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.talk-head strong {
+  font-size: 16px;
+  color: var(--who);
+}
+.talk-head span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.talk-head em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 11px;
+  color: #ff8fb1;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.talk p {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.choices-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+.choice {
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 550;
+  font-size: 15px;
+  min-height: 42px;
+  padding: 7px 14px;
+  background: #13263de6;
+}
+.choice span {
+  flex: 1;
+}
+.choice .icon {
+  color: #ff8fb1;
+}
+.talk-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.talk-buttons .subtle {
+  color: var(--muted);
+}
+
+/* Cargo manifest */
+.manifest {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+.manifest-row {
+  display: grid;
+  grid-template-columns: 22px 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.manifest-row .icon {
+  color: var(--good);
+}
+.manifest-row span {
+  font: 600 14px var(--mono);
+}
+.manifest-row em {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: normal;
+}
+.dialog.ascent .port-list,
+.dialog.hold .manifest {
+  margin-top: 14px;
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .walk-hint,
+  .aboard kbd,
+  .surface kbd {
+    display: none;
+  }
+  .foot-bottom {
+    bottom: calc(var(--bottom) + 112px);
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .foot-left {
+    order: 2;
+    max-width: none;
+    width: 100%;
+  }
+  .foot-right {
+    position: fixed;
+    top: calc(var(--top) + 70px);
+    right: var(--edge);
+  }
+  .foot-action .use {
+    min-width: 210px;
+  }
+  .walk-touch .touch-use {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+  }
+  .talk {
+    bottom: var(--bottom);
+  }
+}
+@media (max-width: 650px) {
+  .aboard header .stats,
+  .surface header .stats {
+    padding: 8px 12px;
+  }
+  .errand p {
+    display: none;
+  }
+  .heart {
+    min-width: 140px;
+  }
+}

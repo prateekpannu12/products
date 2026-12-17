@@ -5,11 +5,84 @@ import wheel from '../assets/wheel.glb'
 import forge from '../assets/forge.glb'
 import spire from '../assets/spire.glb'
 import rock from '../assets/rock.glb'
-import type { World } from '../sim/schema.ts'
+import cabin from '../assets/cabin.glb'
+import pilot from '../assets/pilot.glb'
+import juno from '../assets/juno.glb'
+import settler from '../assets/settler.glb'
+import outpost from '../assets/outpost.glb'
+import relics from '../assets/relics.glb'
+import type { Planet, World } from '../sim/schema.ts'
 import { local, target, type Game } from '../sim/state.ts'
 import { cosmos, flareTexture, glow, noise } from './cosmos.ts'
+import { cabinScene, type CabinView } from './cabin.ts'
+import { surfaceScene, type SurfaceView } from './surface.ts'
 
-const assets: Record<string, string> = { kestrel, wheel, forge, spire, rock }
+const assets: Record<string, string> = { kestrel, wheel, forge, spire, rock, cabin, pilot, juno, settler, outpost, relics }
+export type View =
+  | { place: 'space' }
+  | { place: 'cabin'; cabin: CabinView; planet: Planet | null }
+  | { place: 'surface'; surface: SurfaceView }
+
+// Earth-like globe for planets with a landing beacon. Procedural continents and clouds.
+function globe(p: Planet) {
+  const [ocean, low, high, sky] = p.palette.map((c) => new T.Color(c))
+  const uniforms = {
+    ocean: { value: ocean },
+    low: { value: low },
+    high: { value: high },
+    sky: { value: sky },
+    lightDir: { value: new T.Vector3(0.1, 0.35, -0.93).normalize() },
+    clock: { value: 0 },
+  }
+  const vertex = `varying vec3 vN; varying vec3 vP; varying vec3 vV;
+    void main(){ vP=position; vec4 w=modelMatrix*vec4(position,1.); vN=normalize(mat3(modelMatrix)*normal); vV=cameraPosition-w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`
+  const body = new T.Mesh(
+    new T.SphereGeometry(1, 96, 64),
+    new T.ShaderMaterial({
+      uniforms,
+      vertexShader: vertex,
+      fragmentShader: `uniform vec3 ocean,low,high,sky,lightDir; uniform float clock;
+      varying vec3 vN; varying vec3 vP; varying vec3 vV;
+      float h(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
+      float n3(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+        return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+                   mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+      float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*n3(p); p*=2.07; a*=.5; } return s; }
+      void main(){
+        vec3 n=normalize(vN), d=normalize(vP);
+        float e=fbm(d*2.4+3.1);
+        float land=smoothstep(.5,.53,e), hills=smoothstep(.6,.72,e);
+        vec3 c=mix(ocean*(.75+.5*e),mix(low,high,hills),land);
+        float ice=smoothstep(.82,.9,abs(d.y)); c=mix(c,vec3(.93,.96,1.),ice);
+        float cl=smoothstep(.52,.7,fbm(d*4.3+vec3(clock*.004,0.,0.)));
+        c=mix(c,vec3(1.),cl*.85);
+        float lit=dot(n,lightDir);
+        float rim=1.-clamp(dot(n,normalize(vV)),0.,1.);
+        vec3 col=c*(smoothstep(-.15,.7,lit)*1.15+.05)+sky*pow(rim,2.5)*smoothstep(-.3,.4,lit)*.9;
+        gl_FragColor=vec4(col,1.);
+      }`,
+    }),
+  )
+  const halo = new T.Mesh(
+    new T.SphereGeometry(1.045, 64, 32),
+    new T.ShaderMaterial({
+      uniforms,
+      vertexShader: vertex,
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+      side: T.BackSide,
+      fragmentShader: `uniform vec3 sky,lightDir; varying vec3 vN; varying vec3 vV;
+      void main(){ vec3 n=normalize(vN); float f=pow(1.-abs(dot(n,normalize(vV))),3.);
+        gl_FragColor=vec4(sky*1.3,f*smoothstep(-.4,.5,dot(-n,-lightDir))*.85); }`,
+    }),
+  )
+  const root = new T.Group()
+  root.add(body, halo)
+  root.position.fromArray(p.globe)
+  root.scale.setScalar(p.radius)
+  return { root, uniforms }
+}
 
 function trails() {
   const root = new T.Group()
@@ -145,8 +218,38 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
   })
   const rocks = asteroids(models.rock)
   scene.add(sky.root, ship, rocks)
+  // Planets with landing beacons, and points of interest.
+  const worlds = w.planets.map((p) => {
+    const g = globe(p)
+    const mark = glow(flare, new T.Color(p.color).getHex(), 90, 1)
+    mark.position.fromArray(p.position)
+    const ring = new T.Mesh(
+      new T.TorusGeometry(60, 1.6, 6, 64),
+      new T.MeshBasicMaterial({ color: p.color, transparent: true, opacity: 0.7 }),
+    )
+    ring.position.fromArray(p.position)
+    ring.lookAt(new T.Vector3().fromArray(p.globe))
+    scene.add(g.root, mark, ring)
+    return { p, g, mark, ring }
+  })
+  const kinds = { derelict: 'derelict', anomaly: 'anomaly', distress: 'buoy' }
+  const points = w.sites.map((site) => {
+    const node = new T.Group()
+    const body = models.relics.getObjectByName(kinds[site.kind])!.clone(true)
+    body.position.set(0, 0, 0)
+    node.add(body)
+    const halo = glow(flare, new T.Color(site.color).getHex(), 70, 0.8)
+    node.add(halo)
+    node.scale.setScalar(site.kind === 'derelict' ? 7 : 9)
+    halo.scale.divideScalar(node.scale.x)
+    node.position.fromArray(site.position)
+    scene.add(node)
+    return { site, node, body }
+  })
+  const aboard = cabinScene(models)
+  const ground = surfaceScene(models)
   const attitude = new T.Quaternion()
-  const view = new T.Vector3()
+  const offset = new T.Vector3()
   const projection = new T.Vector3()
   const angles = new T.Euler(0, 0, 0, 'YXZ')
   let ratio = 0,
@@ -165,8 +268,14 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
     camera.aspect = ratio
   }
   resize()
-  function draw(s: Game, title: boolean, time: number, mouseX = 0, mouseY = 0) {
+  function draw(s: Game, title: boolean, time: number, mouseX = 0, mouseY = 0, view: View = { place: 'space' }) {
     if (width !== window.innerWidth || height !== window.innerHeight) resize()
+    if (!title && view.place === 'surface') {
+
+      const b = ground.frame(view.surface, time, ratio)
+      renderer.render(b.scene, ground.camera)
+      return { x: 0, y: 0, front: false, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }
+    }
     const system = local(w, s)
     const fov = title ? 46 : s.warp > 0 ? 73 : 55
     camera.fov = fov
@@ -195,8 +304,8 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
       camera.rotateX(-0.105)
       camera.rotateZ(s.bank * 0.18)
       const follow = portrait ? Math.max(35, 22 / ratio) : 34
-      view.set(0, follow * 0.313, follow + s.speed * 0.013).applyQuaternion(attitude)
-      camera.position.fromArray(s.pos).add(view)
+      offset.set(0, follow * 0.313, follow + s.speed * 0.013).applyQuaternion(attitude)
+      camera.position.fromArray(s.pos).add(offset)
       ship.position.fromArray(s.pos)
       ship.position.y += Math.sin(time * 1.52) * 0.058
       ship.scale.setScalar(1)
@@ -210,6 +319,43 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
       entry.node.visible = !title
       entry.node.rotation.set(0.94, 0.29, 0.32)
       entry.body.rotation.y = time * 0.062
+    }
+    for (const { p, g, mark, ring } of worlds) {
+      const here = !title && p.system === system.id
+      g.root.visible = mark.visible = ring.visible = here
+      g.uniforms.clock.value = time
+      ring.rotation.z = time * 0.2
+    }
+    for (const { site, node, body } of points) {
+      node.visible = !title && site.system === system.id
+      body.rotation.y = time * (site.kind === 'anomaly' ? 0.12 : 0.03)
+      body.rotation.x = site.kind === 'derelict' ? 0.3 + time * 0.01 : 0
+    }
+    if (!title && view.place === 'cabin') {
+      // Inside the ship: draw the outside world from the cabin camera's angle,
+      // then the cutaway cabin on top.
+      aboard.frame(view.cabin, time, ratio)
+      ship.visible = false
+      renderer.autoClear = false
+      renderer.clear()
+      if (view.planet) {
+        const out = ground.backdrop(view.planet, aboard.camera, time)
+        renderer.render(out.scene, out.camera)
+        out.restore()
+      } else {
+        camera.position.fromArray(s.pos)
+        camera.quaternion.copy(attitude).multiply(aboard.camera.quaternion)
+        camera.fov = aboard.camera.fov
+        camera.updateProjectionMatrix()
+        sky.root.position.copy(camera.position)
+        rocks.position.copy(camera.position)
+        renderer.render(scene, camera)
+      }
+      renderer.clearDepth()
+      renderer.render(aboard.scene, aboard.camera)
+      renderer.autoClear = true
+      ship.visible = true
+      return { x: 0, y: 0, front: false, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }
     }
     sky.root.position.copy(camera.position)
     rocks.position.copy(camera.position)
