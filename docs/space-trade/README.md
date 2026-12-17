@@ -53,6 +53,10 @@ Run one dev server at a time and open the URL Vite prints. The demo uses `/produ
 
 To repeat the screen checks, install a local browser with `npx playwright-core install chromium --only-shell` or set `CHROME` to a Chromium executable. With the demo dev server running, run `npm run screens` in another terminal. Look in `build/screens/`. Set `EVIDENCE` to change the destination.
 
+After building, use `npm run preview` to serve the production demo on port 5173. In a second terminal, run `npm run journey -- local` for a real-time trade, refuel, pause, reload and reset in a temporary Chromium profile. Add `touch` to run it in a phone viewport. Set `SNAPSHOTS=trial` for screenshots. Set `CHECK_BUILD=1` when testing the local production build to compare the files loaded in the browser to the files in Git.
+
+After Pages deploys, run `npm run journey -- live`. This always checks SHA-256 hashes for the HTML and every asset. A mismatch can mean that the public cache still serves an older build. Retry after deployment. If the browser cannot use the host's HTTPS proxy, `CURL_TRANSPORT=1` lets curl 7.83 or newer fetch each public response for Chromium. Both paths require the public site to serve the complete game.
+
 To rebuild the original art with Blender 4.5 LTS, run these commands from `space-trade/` and build again.
 
 ```sh

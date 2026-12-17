@@ -9,13 +9,15 @@
   "scripts": {
     "dev": "vite --mode demo",
     "dev:full": "vite --mode full",
+    "preview": "vite preview --mode demo --port 5173 --strictPort",
     "check": "tsc -p tsconfig.json --noEmit && npm test",
     "test": "tsx --test tests/*.test.ts",
     "balance": "tsx scripts/balance.ts",
     "build:demo": "npm run check && vite build --mode demo && node scripts/publish.mjs",
     "build:full": "npm run check && vite build --mode full && node scripts/package.mjs",
     "build": "npm run check && vite build --mode demo && node scripts/publish.mjs && vite build --mode full && node scripts/package.mjs",
-    "screens": "node scripts/screens.mjs"
+    "screens": "node scripts/screens.mjs",
+    "journey": "node scripts/journey.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
