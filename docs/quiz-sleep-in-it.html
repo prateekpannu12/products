@@ -4,7 +4,7 @@
 <p class="sub">Neville Goddard taught that the state you fall asleep in decides what you experience — you do not attract what you want, you experience what you are, and what you are is settled in the drowsy minutes before sleep. <i>Sleep In It</i> is 21 nights of living from the end, one small practice a night, all aimed at those last ten minutes. Answer 5 questions, find what is blocking your nights, and get Night One free — complete: the Barbados story, the teaching, and tonight's practice.</p>
 <div id="quiz"></div>
 <button id="go" style="display:none">Show me what is blocking my nights</button>
-<div id="result"></div>
+<div id="result"><div id="result-text"></div><script async data-uid="9749f1fc36" src="https://prateek-pannu.kit.com/9749f1fc36/index.js"></script></div>
 <script>
 var Q=[
  {q:"When you think about what you want most, how does it usually feel?",o:[["Like a photograph I am looking at from outside — I can see it, but I am not in it","end"],["Exciting for a moment, then the wanting comes straight back","end"],["Mostly like a list of everything that would have to happen first","scene"],["I try not to think about it at night — it keeps me awake","settle"]]},
@@ -37,10 +37,9 @@ document.getElementById('go').onclick=function(){
  var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
  var r=R[top], box=document.getElementById('result');
  box.style.display='block';
- box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get Night One free</b> — the complete first night of <i>Sleep In It: 21 Nights of Living From the End</i> (the Barbados story, the teaching, tonight\'s practice and the Night 1 practice sheet). Enter your email and it is yours:</p>' + FORMHTML;
+ document.getElementById('result-text').innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get Night One free</b> — the complete first night of <i>Sleep In It: 21 Nights of Living From the End</i> (the Barbados story, the teaching, tonight\'s practice and the Night 1 practice sheet). Enter your email and it is yours:</p>';
  box.scrollIntoView({behavior:'smooth'});
 };
-var FORMHTML = '<scr'+'ipt async data-uid="9749f1fc36" src="https://prateek-pannu.kit.com/9749f1fc36/index.js"></scr'+'ipt>';
 </script>
 <p><small>Sleep In It is a reflective practice program based on the teachings of Neville Goddard. It is educational and inspirational material; it does not guarantee any outcome — financial, romantic, health-related, or otherwise — and it is not medical, financial, or professional advice. If you have a sleep disorder or a health concern, please consult a qualified professional.</small></p>
 </main><script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

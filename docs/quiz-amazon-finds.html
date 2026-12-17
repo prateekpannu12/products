@@ -4,7 +4,7 @@
 <p class="sub">Most homes don't need a renovation — they need two or three small things that change how a room feels. Answer 5 questions and get matched to your home-finds type, plus a free copy of <i>The Home Finds Guide</i>: our four favourite finds with what they actually do, who they're for, and the honest limitation nobody puts in the ads.</p>
 <div id="quiz"></div>
 <button id="go" style="display:none">Show me what my home is missing</button>
-<div id="result"></div>
+<div id="result"><div id="result-text"></div><script async data-uid="baef43a99c" src="https://prateek-pannu.kit.com/baef43a99c/index.js"></script></div>
 <script>
 var Q=[
  {q:"Which room bugs you the most right now?",o:[["The bedroom — it feels flat and I don't unwind in it","calm"],["The living room — it's fine, just boring","glow"],["Every room after dark — the lighting is harsh","glow"],["The bathroom and kitchen — cleaning them is a battle","tidy"]]},
@@ -37,10 +37,9 @@ document.getElementById('go').onclick=function(){
  var r=R[top], box=document.getElementById('result');
  box.style.display='block';
  var linksHtml=r.links.map(function(l){ return '<p>→ <a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a></p>'; }).join('');
- box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p>'+linksHtml+'<p><b>Get the free guide</b> — <i>The Home Finds Guide</i> covers all four hero finds (star projector, flame diffuser, sunset lamp, levitating pot) with what each one actually does, who it suits, and the honest limitation. Enter your email and it is yours:</p>' + FORMHTML;
+ document.getElementById('result-text').innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p>'+linksHtml+'<p><b>Get the free guide</b> — <i>The Home Finds Guide</i> covers all four hero finds (star projector, flame diffuser, sunset lamp, levitating pot) with what each one actually does, who it suits, and the honest limitation. Enter your email and it is yours:</p>';
  box.scrollIntoView({behavior:'smooth'});
 };
-var FORMHTML = '<scr'+'ipt async data-uid="baef43a99c" src="https://prateek-pannu.kit.com/baef43a99c/index.js"></scr'+'ipt>';
 </script>
 <p><small>Product links go to Amazon.ca; check the listing for the current price, availability and details, which change often. Forever AI showcases products with AI-generated videos and does not claim to have tested every item — read recent buyer reviews on the listing before you buy. Nothing on this page is sponsored by Amazon or the manufacturers.</small></p>
 </main><script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

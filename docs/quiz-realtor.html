@@ -4,7 +4,7 @@
 <p class="sub">The listing you lose this year is already in your phone. Most realtors don't lose business at the first conversation; they lose it in the silence after it: the second touch that never went out, the open-house visitor nobody logged, the past client nobody checked in on. Answer 5 questions, find your biggest leak, and get a free sample with 5 complete follow-up scripts from <i>Realtor Organised: The Template Pack</i> — the exact scripts buyers get, not teasers — plus a first look at the CRM Tracker.</p>
 <div id="quiz"></div>
 <button id="go" style="display:none">Show me where my leads slip away</button>
-<div id="result"></div>
+<div id="result"><div id="result-text"></div><script async data-uid="3c2261a3b3" src="https://prateek-pannu.kit.com/3c2261a3b3/index.js"></script></div>
 <script>
 var Q=[
  {q:"A new lead enquired yesterday and didn't reply to your first message. What happens next?",o:[["Nothing, honestly — I meant to follow up and the week ate it","followup"],["I send one more message, then feel awkward and stop","followup"],["I follow up fine — it's keeping track of everyone that falls apart","tracker"],["New leads are covered. It's my past clients who never hear from me","pastclient"]]},
@@ -38,10 +38,9 @@ document.getElementById('go').onclick=function(){
  var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
  var r=R[top], box=document.getElementById('result');
  box.style.display='block';
- box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Realtor Organised</i> gives you 5 complete scripts from the full 30-script pack (a listing-enquiry DM reply, the day-1 and day-3 follow-ups, the expired-listing letter, and the post-closing review request) plus a first look at the CRM Tracker. Enter your email and it is yours:</p>' + FORMHTML;
+ document.getElementById('result-text').innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Realtor Organised</i> gives you 5 complete scripts from the full 30-script pack (a listing-enquiry DM reply, the day-1 and day-3 follow-ups, the expired-listing letter, and the post-closing review request) plus a first look at the CRM Tracker. Enter your email and it is yours:</p>';
  box.scrollIntoView({behavior:'smooth'});
 };
-var FORMHTML = '<scr'+'ipt async data-uid="3c2261a3b3" src="https://prateek-pannu.kit.com/3c2261a3b3/index.js"></scr'+'ipt>';
 </script>
 <p><small>Realtor Organised is an organisation and productivity product. It does not guarantee leads, sales, commissions, or income of any kind; your results depend on your market, effort, and experience. The templates and scripts are educational tools, not legal, financial, or brokerage-compliance advice — always follow your brokerage's policies and your local real estate board's rules, including anti-spam and telemarketing laws in your jurisdiction. "Realtor" is used descriptively for real estate professionals; this product is not affiliated with or endorsed by the National Association of REALTORS&reg;, CREA, or any real estate board.</small></p>
 </main><script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

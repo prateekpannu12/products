@@ -4,7 +4,7 @@
 <p class="sub">AI can now draft a real digital product — a guide, a template pack, a planner, a workbook — in days instead of months. The real question is which product, and whether you want to build it yourself or have it built for you. Answer 5 questions and get matched to your first build, plus a free copy of <i>The AI Product Build Starter Pack</i>: our 7-step build checklist and the exact prompt pack we use.</p>
 <div id="quiz"></div>
 <button id="go" style="display:none">Show me my first build</button>
-<div id="result"></div>
+<div id="result"><div id="result-text"></div><script async data-uid="131878a3e4" src="https://prateek-pannu.kit.com/131878a3e4/index.js"></script></div>
 <script>
 var Q=[
  {q:"Where are you starting from?",o:[["I have an idea but nothing written down yet","dfy"],["I know my topic cold — I just never packaged it","diy"],["I have notes, posts or material scattered everywhere","guided"],["Honestly, I am not sure anyone would buy what I make","valid"]]},
@@ -36,10 +36,9 @@ document.getElementById('go').onclick=function(){
  var best=Object.keys(scores).reduce(function(a,b){ return scores[b]>scores[a]?b:a; });
  var r=R[best], res=document.getElementById('result');
  res.style.display='block';
- res.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free Starter Pack</b> — the build checklist + prompt pack (PDF). Enter your email and it is yours:</p>' + FORMHTML + '<p><small>We build what the quiz answers ask for — your result helps shape the first AI Product Build offer. No spam, unsubscribe anytime.</small></p>';
+ document.getElementById('result-text').innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free Starter Pack</b> — the build checklist + prompt pack (PDF). Enter your email and it is yours:</p>' + '<p><small>We build what the quiz answers ask for — your result helps shape the first AI Product Build offer. No spam, unsubscribe anytime.</small></p>';
  res.scrollIntoView({behavior:'smooth'});
 };
-var FORMHTML = '<scr'+'ipt async data-uid="131878a3e4" src="https://prateek-pannu.kit.com/131878a3e4/index.js"></scr'+'ipt>';
 </script>
 <script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </main></body></html>

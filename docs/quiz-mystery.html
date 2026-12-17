@@ -4,7 +4,7 @@
 <p class="sub">Some mysteries are famous because nobody knows. Ours are worked the other way: the story, the evidence board, the theories scored, and an honest verdict — from not knowing to knowing. Answer 5 questions and we will point you at your first case file. Your free sample — the complete Wow! Signal case file — is waiting at the end.</p>
 <div id="quiz"></div>
 <button id="go" style="display:none">Open my case file</button>
-<div id="result"></div>
+<div id="result"><div id="result-text"></div><script async data-uid="9f8b1fe0c8" src="https://prateek-pannu.kit.com/9f8b1fe0c8/index.js"></script></div>
 <script>
 var Q=[
  {q:"Which setting pulls you in most?",o:[["Deep space — signals from the dark","space"],["The ocean — sounds and things from the deep","ocean"],["Remote wild places — mountains, snow, silence","wild"],["A city street — an ordinary place, an impossible event","vanished"]]},
@@ -32,13 +32,12 @@ Q.forEach(function(item,qi){
  quiz.appendChild(d);
 });
 function check(){ if(Object.keys(picked).length===Q.length){ document.getElementById('go').style.display='block'; } }
-var FORMHTML = '<scr'+'ipt async data-uid="9f8b1fe0c8" src="https://prateek-pannu.kit.com/9f8b1fe0c8/index.js"></scr'+'ipt>';
 document.getElementById('go').onclick=function(){
  Object.values(picked).forEach(function(k){ scores[k]++; });
  var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
  var r=R[top], box=document.getElementById('result');
  box.style.display='block';
- box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get your free case file</b> — enter your email and Case File #001 is yours: the story, the evidence board, the theories scored, the honest verdict.</p>' + FORMHTML;
+ document.getElementById('result-text').innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get your free case file</b> — enter your email and Case File #001 is yours: the story, the evidence board, the theories scored, the honest verdict.</p>';
  box.scrollIntoView({behavior:'smooth'});
 };
 </script>

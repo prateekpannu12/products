@@ -4,7 +4,7 @@
 <p class="sub">Still using AI to write one email at a time? Most owners don't lose their evenings to one big job — they lose them to the same small jobs, repeated: the inbox, the follow-ups that never went out, the reviews sitting unanswered, the admin nobody sees. Answer 5 questions, find your biggest time drain, and get a free sample with 3 complete automations from <i>Automate the Busywork</i> — the exact setups and copy-paste prompts, not teasers.</p>
 <div id="quiz"></div>
 <button id="go" style="display:none">Show my biggest time drain</button>
-<div id="result"></div>
+<div id="result"><div id="result-text"></div><script async data-uid="109e018de5" src="https://prateek-pannu.kit.com/109e018de5/index.js"></script></div>
 <script>
 var Q=[
  {q:"Your day starts with email. What's true?",o:[["40+ unread, and the first hour is gone before real work starts","inbox"],["It's fine — the leaks are later in the day","leads"],["I batch it, but client messages still slip through","inbox"],["Email is handled. It's everything after that eats me alive","admin"]]},
@@ -37,10 +37,9 @@ document.getElementById('go').onclick=function(){
  var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
  var r=R[top], box=document.getElementById('result');
  box.style.display='block';
- box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Automate the Busywork</i> gives you 3 complete automations from the full 20-automation pack: email triage, lead follow-up drafts, and review replies — each with the problem, the tool stack, the numbered setup, and the copy-paste prompt. Enter your email and it is yours:</p>' + FORMHTML;
+ document.getElementById('result-text').innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Automate the Busywork</i> gives you 3 complete automations from the full 20-automation pack: email triage, lead follow-up drafts, and review replies — each with the problem, the tool stack, the numbered setup, and the copy-paste prompt. Enter your email and it is yours:</p>';
  box.scrollIntoView({behavior:'smooth'});
 };
-var FORMHTML = '<scr'+'ipt async data-uid="109e018de5" src="https://prateek-pannu.kit.com/109e018de5/index.js"></scr'+'ipt>';
 </script>
 <p><small>Educational material about using AI tools for small-business tasks. Automations draft, sort, and remind — a human reviews before anything sends. Nothing here guarantees income, clients, or business results, and it is not a substitute for professional advice about your specific business, tax, or legal situation.</small></p>
 </main><script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

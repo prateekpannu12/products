@@ -4,7 +4,7 @@
 <p class="sub">Here is the mistake almost everyone makes: they script the <i>getting</i> — the phone call, the offer, the whole anxious journey. Neville Goddard taught the opposite: one short scene from <i>after</i> it already happened — an ordinary morning in the life you want — impressed nightly in the State Akin To Sleep. Answer 5 questions, find your morning-after, then get the free sample with the exact AI prompt to script it.</p>
 <div id="quiz"></div>
 <button id="go" style="display:none">Show my scene</button>
-<div id="result"></div>
+<div id="result"><div id="result-text"></div><script async data-uid="b350c8259f" src="https://prateek-pannu.kit.com/b350c8259f/index.js"></script></div>
 <script>
 var Q=[
  {q:"A year from now, what do you most want to be different?",o:[["Money comes easily, and I feel calm about it","money"],["I am loved, chosen, and settled in a relationship","love"],["My work is recognised and well paid","career"],["I live in the home and place I keep picturing","home"],["I walk into any room calm and self-assured","self"]]},
@@ -38,10 +38,9 @@ document.getElementById('go').onclick=function(){
  var top=Object.keys(scores).reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
  var r=R[top], box=document.getElementById('result');
  box.style.display='block';
- box.innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Script Your Scene</i> gives you the exact AI prompt for your scene type, a worked example, and the nightly SATS practice. Enter your email and it is yours:</p>' + FORMHTML;
+ document.getElementById('result-text').innerHTML='<h2>'+r.t+'</h2><p>'+r.d+'</p><p><b>Get the free sample</b> — <i>Script Your Scene</i> gives you the exact AI prompt for your scene type, a worked example, and the nightly SATS practice. Enter your email and it is yours:</p>';
  box.scrollIntoView({behavior:'smooth'});
 };
-var FORMHTML = '<scr'+'ipt async data-uid="b350c8259f" src="https://prateek-pannu.kit.com/b350c8259f/index.js"></scr'+'ipt>';
 </script>
 <p><small>Educational material on a spiritual practice. Nothing here guarantees any outcome; your results are your own.</small></p>
 </main><script data-goatcounter="https://foreverai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
