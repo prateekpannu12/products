@@ -14,3 +14,10 @@ Times are UTC. Work began 17 December 2026 at 13:02:51. The target is a free, pl
 - Eight unit tests passed. The first browser trade took the pilot from 1,400 to 2,588 cr, with 92 of 100 fuel left. Reloading restored Cinder Forge and the balance. The extracted full ZIP ran from disk with networking disabled and jumped to Delta Reach in Vela. The demo grep check found no commercial elements or outer-system data.
 - Captured and visually inspected the production title, flight and trade views at 1280 × 800 in Chromium. Fixed a cropped wing, ring angle, wordmark contrast and a launch point that permitted immediate re-docking. All twelve rows and launch controls fit at that size.
 - Next steps are live verification, hour-long bot trials, art and movement polish, phone checks and performance measurements. The two larger hulls currently reuse the starter mesh. High-resolution software WebGL is slow on this CPU-only host. The long watch-mode check is pending.
+
+## 17 December · 13:41 · M2 — Recovered verification tools
+
+- Resumed after a host restart. Verified the M1 commit and retained the interrupted balance and browser work. The game and demo assets are unchanged.
+- Added a seeded one-hour run per edition with checks for positive bounded quotes, finite flight, stock limits, sale cadence, route variety, the goal and a ledger that charges even the last unrefilled fuel. Run `npm run balance -- 5` or `npm run --silent balance -- 5 --json`. One smoke seed reached the demo goal in 165 s, suggesting a short opening curve. The full pilot stayed in the starter ship.
+- The browser harness compares each production response with the checked-in demo using SHA-256. It also records failed requests. The optional `CURL_TRANSPORT=1` retries live HTTPS requests on proxy-constrained hosts and never supplies local files.
+- Type checking and all eight tests passed. Compared ten files from Vite preview with the checkout and inspected fresh title, flight and trade captures at 1280 × 800. Ship, station, twelve rows, order controls and launch are all visible. Next are the live Pages run and broader balance trials.
