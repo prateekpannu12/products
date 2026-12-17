@@ -1,0 +1,29 @@
+You're not using AI to automate your business. You're using it to give yourself another job.
+
+Imagine Maya runs a landscaping business. On Monday morning, she emails Alex a quote for eight hundred dollars to repair a patio. She wants to follow up on Wednesday if she hasn't heard back.
+
+She could open a chat window and ask AI to write a friendly reminder. But first she has to remember which quotes are due, find the right email thread, and check whether Alex already answered.
+
+Try a different design. Give the workflow responsibility for getting each quote to a clear outcome. Let software track the dates, let AI help with wording, and leave the decision to send with Maya.
+
+Here's how that would work. When Maya sends the quote, her system records the quote number, the customer, the email thread, and the time. It schedules a check for two days later.
+
+On Wednesday, the first step is to read the thread. Suppose Alex already asked whether the price includes hauling away the old stone. A generic reminder would ignore that question. Stop the sequence and put the question in front of Maya.
+
+Now rewind. This time there's no reply. Check the quote record too. If Maya marked it accepted after a phone call, close the reminder. If the record is missing or the inbox is unavailable, flag it for review.
+
+Let's say the quote is still open. Give AI the customer name, the scope, and the quoted amount. Ask for two short sentences. Tell it to use only those details and to leave out discounts and scheduling promises.
+
+Here's one possible draft. Hi Alex, did you get my eight hundred dollar patio repair quote? Happy to answer any questions. That's all Maya needs for a first reminder.
+
+Put the draft next to the original quote. Maya checks the address, scope, and amount. If the draft says eight hundred dollars including materials, but the quote doesn't mention materials, she removes that phrase before approving the exact text.
+
+What if Alex replies while Maya is reading? Check the thread and quote again just before sending. If either changed, cancel the pending send and show Maya what's new. Her approval applied to the earlier version.
+
+Otherwise, send the approved message. Save the message identifier and time with the quote. Mark this reminder complete so the next scheduled check skips it. If the send result is unclear, check the sent folder before trying again.
+
+Before connecting a real mailbox, test three fictional quotes with sending disabled. One already has a reply. One has a missing price. One is ready. Only the third should reach the approval screen with a draft.
+
+That's the difference between asking for an email and designing a follow-up job. The free sample from the AI Automation Pack covers email triage, lead follow-up drafts, and review replies. After the quiz, enter your email to request it.
+
+Take the free AI Automation Quiz and get the sample.
