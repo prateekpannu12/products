@@ -24,3 +24,8 @@
 - short3.mp4: H.264 1080x1920 30 fps yuv420p, 1520 frames, 50.667 s; audio = short3-narration.mp3 stream copy
   (2113/2113 packets bit-identical), A/V diff 0.002 s. 12 scenes.
 - Pass 1 OK. Pass 2: 12/12 scenes match narration. Pass 3: 0 blank frames, 11/11 cuts exact, overflow audit clean.
+
+### short4 — DONE (commit 27a6f91)
+- short4.mp4: H.264 1080x1920 30 fps yuv420p, 1508 frames, 50.267 s; audio = short4-narration.mp3 stream copy
+  (2096/2096 packets bit-identical), A/V diff 0.010 s. 11 scenes.
+- Pass 1 OK. Pass 2: 11/11 scenes match narration. Pass 3: 0 blank frames, 10/10 cuts exact, overflow audit clean.
