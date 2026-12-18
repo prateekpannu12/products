@@ -7,6 +7,8 @@ import { newGame } from '../src/sim/market.ts'
 import { start, open, capture } from './browser.mjs'
 const url = pathToFileURL(resolve(process.argv[2] || 'build/offline/index.html')).href + '?capture=1'
 const w = fullWorld()
+const planet = process.env.PLANET
+if (planet) assert.ok(w.planets.some((p) => p.id === planet), 'Unknown planet ' + planet)
 const browser = await start()
 try {
   const { page, errors } = await open(browser, url, 1152, 720)
@@ -24,7 +26,8 @@ try {
     const s = newGame(w)
     s.ship = index
     const p = w.planets[index]
-    if (index) {
+    if (planet && planet !== p.id) continue
+    if (index && !planet) {
       await load(s)
       await capture(page, hull.model + '-title')
       await page.click('[data-action="start"]')

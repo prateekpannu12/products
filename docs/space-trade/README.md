@@ -58,7 +58,7 @@ Progress saves automatically in browser storage. Use **Continue** on the title s
 
 Choose **Watch it play** for an opening trip with Juno, Brask’s radio call, a landing and a walk on Verdance. The trader then returns to orbit, loads cargo, delivers it and keeps trading. The sound button toggles synthesized tones. Keep the tab visible while recording.
 
-The game normally adjusts 3D resolution for frame rate. Append `?capture=1` to the game URL for a fixed pixel grid with anti-aliasing, at higher GPU cost. Use hardware acceleration. The HUD stays at browser resolution in both modes. The review screenshots are in `space-trade/review/` outside the Pages site.
+The game normally adjusts 3D resolution for frame rate. Append `?capture=1` to the game URL for a fixed pixel grid with anti-aliasing, at higher GPU cost. Use hardware acceleration. The HUD stays at browser resolution in both modes. The [review gallery](../../space-trade/review/) is outside the Pages site.
 
 ## Build from the repository root
 
@@ -85,6 +85,7 @@ After deployment, run `npm run journey -- live`. This always checks SHA-256 hash
 - `npm run watch -- live 600` starts a fresh pilot, returns to the title and chooses **Watch it play**. Leave the test running. It observes visible sales and compares each port, cargo receipt, credit balance and net worth with the seeded simulation. It checks for errors, gaps in trading and any change to the original pilot's save. It stops after a sale beyond ten minutes of both real and simulated time. Use `local` in place of `live` for preview.
 
 - `node_modules/.bin/tsx scripts/scenes.mjs` and `node scripts/touch.mjs` check the expansion in preview. `node_modules/.bin/tsx scripts/profile.mjs` measures complete WebGL frame counts and draw calls. Run it alone for useful timing. On this Linux host, use `MESA=1 xvfb-run -a` before a browser command for Mesa software rendering.
+- `node_modules/.bin/tsx scripts/offline.mjs` verifies a hull exchange, jump, goal and reload using pilot saves created through normal trading.
 - `node_modules/.bin/tsx scripts/fleet.mjs` and `node_modules/.bin/tsx scripts/finale.mjs` use seeded offline saves. Supply the extracted index.html path as the first argument to test the ZIP. The finale check walks to comms, completes each branch and verifies saved flags.
 
 To rebuild the original art with Blender 4.5 LTS, run these commands from `space-trade/` and build again.
