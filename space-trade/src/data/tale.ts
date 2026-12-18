@@ -5,7 +5,7 @@ export const crew: Person[] = [
   {
     id: 'juno',
     name: 'Juno Reyes',
-    role: 'Engineer · Kestrel',
+    role: 'Chief engineer',
     color: '#4fd1c1',
     idle: [
       'Reactor is purring. Mostly.',
@@ -311,7 +311,7 @@ export const chapterOne: Scene[] = [
     romance: false,
     sets: ['bloom-sent'],
     lines: [
-      { who: 'teo', text: 'Kestrel, Luma Spire lab here. Your scan of the bloom just landed. It is ringing at the same note as a seed vault seal.' },
+      { who: 'teo', text: 'Captain, Luma Spire lab here. Your scan of the bloom just landed. It is ringing at the same note as a seed vault seal.' },
       { who: 'teo', text: 'Probably coincidence. Probably. I have sent you a small research fee.' },
     ],
   },

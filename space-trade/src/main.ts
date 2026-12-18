@@ -57,6 +57,11 @@ async function boot() {
       mouseX += (cursor.x - mouseX) * 0.065
       mouseY += (cursor.y - mouseY) * 0.065
     }
+    if (ui.s.landed && !ui.inside && !ui.title && !ui.bot) {
+      const m = ui.me
+      document.getElementById('walker')?.setAttribute('transform',
+        `translate(${m.x} ${m.z}) rotate(${m.heading * 180 / Math.PI})`)
+    }
     const data = renderer.draw(ui.s, ui.title, time, mouseX, mouseY, view())
     if (!ui.title && !ui.s.dock && !ui.inside && !ui.s.landed) instruments(ui, data)
     requestAnimationFrame(frame)

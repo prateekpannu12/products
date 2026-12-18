@@ -87,7 +87,7 @@ function sector(ui: Interface) {
   return `<div class="sys-buttons">${sysbuttons}</div>
  <div class="map-layout"><div class="map">
  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${points.map((v) => v.x + ',' + v.y).join(' ')}"/></svg>
- ${map}${beacons}${pilot}</div>
+ ${map}${beaconRows ? beacons : ""}${pilot}</div>
  <div class="port-list">${rows}${beaconRows}</div></div>
  <p>${s.dock ? 'Choose a departure route. Rates can change during flight.' : 'Select a destination, then use autopilot or steer manually.'} ${w.demo ? 'Demo flights stay in Solis.' : !s.dock ? 'Jump between systems from a dock.' : ''}</p>`
 }
@@ -141,7 +141,7 @@ function help(ui: Interface) {
  <li><h3>Fly and sell</h3><p>Select a destination, then <b>Launch</b>. Autopilot docks for you. At the next port, select your cargo and press <b>Sell</b>. Refuel while docked for ${w.fuelRate} cr per unit.</p></li>
  <li><h3>Reach ${number(w.goal)} cr</h3><p>Net worth counts credits, cargo at cost and ship investments. Follow market news for opportunities. ${w.demo ? 'This demo covers three ports in Solis.' : 'Visit the shipyard for upgrades and select other systems at a dock.'}</p></li>
  </ol>
- <div class="controls-info"><b>Off the bridge</b><p>Press <b>Cabin</b> or ${key('C')} to walk the Kestrel. Talk to Juno, use the comms desk for story calls and the nav table to plot a course. Fly to a planet beacon to <b>Land</b> and explore on foot: harvest goods for your hold, run errands and meet the locals. Wrecks, anomalies and distress calls appear on the radar too.</p></div>
+ <div class="controls-info"><b>Off the bridge</b><p>Press <b>Cabin</b> or ${key('C')} to walk the ship. Talk to Juno, use the comms desk for story calls and the nav table to plot a course. Fly to a planet beacon to <b>Land</b> and explore on foot: harvest goods for your hold, run errands and meet the locals. Wrecks, anomalies and distress calls appear on the radar too.</p></div>
  <div class="controls-info"><b>Manual flight</b><p>Drag to steer, or use A / D to turn and ↑ / ↓ to pitch. W / S adjust throttle, Shift boosts and Space brakes. Press F for autopilot, M for the map and Esc to pause. On touchscreens use the stick and thrust buttons.</p></div>
  ${button('close', 'Got it', 'primary')}`
 }

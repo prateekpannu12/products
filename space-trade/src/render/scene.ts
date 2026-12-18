@@ -1,6 +1,8 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import kestrel from '../assets/kestrel.glb'
+import meridian from '../assets/meridian.glb?inline'
+import atlas from '../assets/atlas.glb?inline'
 import wheel from '../assets/wheel.glb'
 import forge from '../assets/forge.glb'
 import spire from '../assets/spire.glb'
@@ -21,7 +23,7 @@ import { cabinScene, type CabinView } from './cabin.ts'
 import { surfaceScene, type SurfaceView } from './surface.ts'
 
 const assets: Record<string, string> = { kestrel, wheel, forge, spire, rock, cabin, pilot, juno, settler, outpost, relics }
-if (!DEMO) Object.assign(assets, { fisher, keeper, captain })
+if (!DEMO) Object.assign(assets, { fisher, keeper, captain, meridian, atlas })
 export type View =
   | { place: 'space' }
   | { place: 'cabin'; cabin: CabinView; planet: Planet | null }
@@ -207,7 +209,8 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
   scene.add(key, rim, fill, new T.HemisphereLight(0xd8edff, 0x775b88, 1.12))
   const ship = new T.Group(),
     jets = trails()
-  ship.add(models.kestrel, jets.root)
+  const hulls = w.ships.map((h) => models[h.model])
+  ship.add(...hulls, jets.root)
   const stations = w.systems[0].stations.map((p) => {
     const body = models[p.model]
     const hub = glow(flare, 0x54d8ff, 48, 0.83)
@@ -272,11 +275,15 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
     camera.aspect = ratio
   }
   resize()
+  let previous = 0
   function draw(s: Game, title: boolean, time: number, mouseX = 0, mouseY = 0, view: View = { place: 'space' }) {
+    const dt = Math.max(0, time - previous)
+    previous = time
+    hulls.forEach((body, i) => (body.visible = i === s.ship))
     if (width !== window.innerWidth || height !== window.innerHeight) resize()
     if (!title && view.place === 'surface') {
 
-      const b = ground.frame(view.surface, time, ratio)
+      const b = ground.frame(view.surface, time, ratio, dt, w.ships[s.ship].model)
       renderer.render(b.scene, ground.camera)
       return { x: 0, y: 0, front: false, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }
     }
@@ -291,7 +298,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
       camera.rotation.set(0, 0, 0)
       const z = 24
       const wide = Math.min(1, ratio / 1.6)
-      ship.scale.setScalar(portrait ? ratio * 1.06 : wide * 0.99)
+      ship.scale.setScalar((portrait ? ratio * 1.06 : wide * 0.99) * (s.ship ? 0.9 : 1))
       ship.position.set(portrait ? 0.95 : ratio * 4.1, portrait ? 3.98 : -1.92, z * -1)
       ship.position.x += mouseX * 0.15
       ship.position.y += Math.sin(time * 0.63) * 0.13 - mouseY * 0.13
@@ -343,7 +350,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
       renderer.autoClear = false
       renderer.clear()
       if (view.planet) {
-        const out = ground.backdrop(view.planet, aboard.camera, time)
+        const out = ground.backdrop(view.planet, aboard.camera, w.ships[s.ship].model)
         renderer.render(out.scene, out.camera)
         out.restore()
       } else {

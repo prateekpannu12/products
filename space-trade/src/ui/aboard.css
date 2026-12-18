@@ -366,3 +366,67 @@
     max-height: calc(100dvh - 80px);
   }
 }
+
+@media (max-width: 760px) {
+  .aboard header, .surface header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aboard header .stats, .surface header .stats {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 7px 12px;
+  }
+  .foot-place {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .foot-place h2 {
+    font-size: 14px !important;
+  }
+  .foot-place > .icon, .foot-action .walk-hint { display: none; }
+  .foot-right {
+    top: calc(var(--top) + 119px);
+    display: flex;
+  }
+  .foot-bottom { gap: 6px; }
+  .heart { min-width: 110px; }
+  .talk { padding: 12px; gap: 9px; }
+  .talk .portrait { width: 36px; height: 36px; font-size: 16px; }
+  .talk .choice { font-size: 14px; }
+  .talk kbd { display: none; }
+}
+@media (max-width: 650px) {
+  .flight .cabin-btn { top: calc(var(--top) + 131px); }
+  .flight .bulletin { top: calc(var(--top) + 176px); }
+  .flight header .stats b { font-size: 16px; }
+}
+@media (max-width: 390px) {
+  .foot-place h2 { max-width: 37vw; }
+  .market-top h2 { display: none; }
+  .market-top { justify-content: space-between; }
+  .market-top .compact { min-height: 38px; }
+}
+@media (max-height: 540px) {
+  .aboard header .stats, .surface header .stats { display: none; }
+  .foot-right { top: calc(var(--top) + 58px); }
+  .foot-bottom { bottom: 8px; left: 126px; right: 104px; }
+  .foot-left { display: none; }
+}
+.survey {
+  position: absolute;
+  top: calc(var(--top) + 75px);
+  left: var(--edge);
+  width: clamp(88px, 13vw, 145px);
+  background: #041326c9;
+  border: 1px solid #abccee70;
+  border-radius: 8px;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .survey { top: calc(var(--top) + 119px); }
+}
+@media (max-height: 540px) {
+  .survey { top: calc(var(--top) + 58px); }
+}

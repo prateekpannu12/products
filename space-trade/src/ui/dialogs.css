@@ -363,3 +363,11 @@ article b {
 .beacon-list .port span {
   font-size: 12px;
 }
+
+/* Reserve sufficient vertical separation for a wreck beside a port. */
+.map-layout .map:has(.beacon-node) { min-height: 405px; }
+.node-label:disabled { pointer-events: none; }
+.map-layout .map:has(.beacon-node) .node-label {
+  padding-inline: 2px;
+  gap: 5px;
+}

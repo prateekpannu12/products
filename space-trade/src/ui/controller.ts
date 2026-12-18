@@ -246,7 +246,9 @@ export function session(w: World, root: HTMLElement) {
   }
 
   // ----- Moving between flight, the cabin and planet surfaces
+  const trail: [number, number][] = []
   function disembark() {
+    trail.length = 0
     const p = planet(w, ui.s.landed)!
     const ramp = p.spots.find((x) => x.kind === 'ship')!
     ui.me = walker(ramp.at[0] + 1.2, ramp.at[1] + 1.6, Math.PI * 0.85)
@@ -561,9 +563,21 @@ export function session(w: World, root: HTMLElement) {
       goal = [post[0], post[1]]
       stop = 0.3
     } else if (ui.inside) stop = 1.4
+    else {
+      // Follow the actual path round the pad and buildings, keeping enough
+      // distance to avoid stealing prompts from people or parcels.
+      const last = trail.at(-1)
+      if (!last || Math.hypot(last[0] - ui.me.x, last[1] - ui.me.z) > 0.6) trail.push(goal)
+      while (trail.length > 1 &&
+        Math.hypot(trail[0][0] - ui.juno.x, trail[0][1] - ui.juno.z) < 0.8) trail.shift()
+      if (trail.length > 6) {
+        goal = trail[0]
+        stop = 0.22
+      } else if (sceneAt(w, s, 'talk:juno@' + s.landed)) stop = 1.58
+    }
     const facing = ui.talk?.who === 'juno' || (ui.talk && !ui.inside)
     const j = facing ? { x: 0, z: 0, d: 0 } : seek(ui.juno, goal[0], goal[1], stop)
-    step(area, ui.juno, j.x, j.z, ui.inside ? 2.2 : 4.8)
+    step(area, ui.juno, j.x, j.z, ui.inside ? 2.2 : trail.length > 9 ? 7.5 : 4.8)
     if (facing || (j.d < stop + 0.1 && !ui.inside))
       ui.juno.heading = Math.atan2(ui.me.x - ui.juno.x, -(ui.me.z - ui.juno.z))
     if (ui.inside && !wants && j.d < 0.4) ui.juno.heading = junoPost()[2]

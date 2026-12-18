@@ -73,6 +73,13 @@ async function fetchLive(url) {
       }
       const body = stdout.subarray(0, end)
       console.log('HTTPS via curl', status, body.length, url)
+      // Chromium bypasses page.route for server redirects. Follow the
+      // canonical index.html redirect with the same HTTPS transport.
+      if (status === 308 && url === redirectURL + 'index.html') {
+        const to = new URL(headers.location, url).href
+        assert.equal(to, redirectURL)
+        return fetchLive(to)
+      }
       return { status, headers, body }
     } catch (error) {
       if (attempt >= 3) throw error

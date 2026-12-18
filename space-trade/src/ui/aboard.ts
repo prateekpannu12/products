@@ -22,14 +22,17 @@ export function prompt(ui: Interface) {
   if (ui.inside) {
     const c = cabinSpots.find((x) => x.id === ui.spot)!
     if (c.id === 'helm' && s.landed) return { verb: 'Lift off from', name: planet(w, s.landed)!.name }
-    if (c.id === 'airlock' && s.landed) return { verb: 'Step outside onto', name: planet(w, s.landed)!.name }
+    if (c.id === 'airlock' && s.landed)
+      return { verb: 'Step outside onto', name: planet(w, s.landed)!.name }
     if (c.id === 'airlock' && s.dock) return { verb: 'Step out to', name: 'the market' }
     return { verb: c.verb!, name: c.label }
   }
   const p = planet(w, s.landed)
   const spot = p?.spots.find((x) => x.id === ui.spot)
   if (!p || !spot) return null
-  if (spot.kind === 'gather' && !ready(s, p.id + '/' + spot.id)) return { verb: 'Regrowing ·', name: spot.name }
+  if (spot.kind === 'ship') return { verb: 'Board', name: w.ships[s.ship].name }
+  if (spot.kind === 'gather' && !ready(s, p.id + '/' + spot.id))
+    return { verb: 'Regrowing ·', name: spot.name }
   return { verb: spot.verb ?? 'Use', name: spot.name }
 }
 
@@ -43,8 +46,10 @@ function objectiveCard(ui: Interface) {
     ? next.scene.hint
     : w.demo
       ? 'Chapter one complete. Keep trading toward your goal.'
-      : sceneAt(w, s, 'talk:juno') ? 'Join Juno at the windscreen.' : 'The lantern story is complete. Fly on, captain.'
-  return `<div class="objective">${tag(next ? 'Chapter ' + ch : 'Story')}<p>${text}</p>${!ui.inside && s.landed && sceneAt(w,s,'talk:juno@'+s.landed) ? '<p>Juno would like a word before lift-off.</p>' : ''}</div>`
+      : sceneAt(w, s, 'talk:juno')
+        ? 'Join Juno at the windscreen.'
+        : 'The lantern story is complete. Fly on, captain.'
+  return `<div class="objective">${tag(next ? 'Chapter ' + ch : 'Story')}<p>${text}</p>${!ui.inside && s.landed && sceneAt(w, s, 'talk:juno@' + s.landed) ? '<p>Juno would like a word before lift-off.</p>' : ''}</div>`
 }
 
 export function heartMeter(ui: Interface) {
@@ -77,7 +82,7 @@ function footBar(ui: Interface, exit: string) {
 
 export function cabin(ui: Interface) {
   const { w, s } = ui
-  const where = `<div class="station foot-place" style="--port:#4fd1c1">${icon('ship', 23)}<div>${tag('Kestrel · Cabin')}<h2>${status(w, s)}</h2></div></div>`
+  const where = `<div class="station foot-place" style="--port:#4fd1c1">${icon('ship', 23)}<div>${tag(w.ships[s.ship].name + ' · Cabin')}<h2>${status(w, s)}</h2></div></div>`
   const exit = button(
     'leave',
     icon('left', 16) + (s.landed ? 'Step outside' : s.dock ? 'Market' : 'Cockpit') + key('C'),
@@ -86,12 +91,33 @@ export function cabin(ui: Interface) {
   return `<div class="aboard screen ${ui.bot ? 'watch' : ''}">${hud(ui, where)}${footBar(ui, exit)}${watchBar(ui)}</div>`
 }
 
+function survey(ui: Interface) {
+  const { w, s } = ui
+  const p = planet(w, s.landed)!
+  const active = errandOf(w, s)
+  const dots = p.spots
+    .map((spot) => {
+      if (spot.kind === 'feature') return ''
+      if (spot.kind === 'parcel' && (!active || s.tale.carried.includes(spot.id))) return ''
+      const [x, z] = spot.at
+      const color = { npc: '#acf786', parcel: '#ff964b', gather: '#ffd67c', ship: '#69e9ff' }[spot.kind]
+      const ring = spot.kind === 'gather' ? 2.3 : 4
+      return `<circle cx="${x}" cy="${z}" r="${ring}" fill="${color}"/>`
+    })
+    .join('')
+  return `<svg viewBox="-68 -68 136 136" class="survey" aria-label="Surface map. Green people, orange parcels, gold resources, blue ship.">
+    <path d="M-62 0H62 M0-62V62" stroke="#adccf533"/>
+    ${dots}
+    <path id="walker" fill="white" stroke="#062134" d="M0 -8L5 6L0 4L-5 6Z"/>
+  </svg>`
+}
+
 export function surface(ui: Interface) {
   const { w, s } = ui
   const p = planet(w, s.landed)!
   const where = `<div class="station foot-place" style="--port:${p.color}">${icon('globe', 23)}<div>${tag(local(w, s).name + ' · Surface')}<h2>${p.name}</h2></div></div>`
   const exit = button('cabin', icon('ship', 16) + 'Board' + key('C'), 'compact')
-  return `<div class="surface screen ${ui.bot ? 'watch' : ''}">${hud(ui, where)}${footBar(ui, exit)}${watchBar(ui)}</div>`
+  return `<div class="surface screen ${ui.bot ? 'watch' : ''}">${hud(ui, where)}${ui.bot ? '' : survey(ui)}${footBar(ui, exit)}${watchBar(ui)}</div>`
 }
 
 export function talkPanel(ui: Interface) {

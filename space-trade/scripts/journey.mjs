@@ -11,7 +11,11 @@ try {
   const { page, errors } = await open(browser, url, touch ? 390 : 1024, touch ? 844 : 720, touch)
   page.setDefaultTimeout(60000)
   const btn = (id) => page.locator('[data-action="' + id + '"]:visible').first()
-  const press = (id) => (touch ? btn(id).tap() : btn(id).click())
+  const press = async (id) => {
+    console.log('Press', id)
+    if (touch) await btn(id).tap()
+    else await btn(id).click()
+  }
   const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('driftline.v1.demo')))
   const snap = async (name) => {
     if (process.env.SNAPSHOTS) await capture(page, process.env.SNAPSHOTS + '-' + name)
@@ -40,6 +44,7 @@ try {
   await press('map')
   assert.equal(await page.locator('[data-action^="system-"]').count(), 1)
   assert.equal(await page.locator('.port-list button').count(), 3)
+  await snap('map')
   await press('port-cinder')
   await press('load')
   const loaded = await state()

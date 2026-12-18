@@ -46,6 +46,10 @@ export function heightAt(x: number, z: number, kind: Terrain = 'valley') {
   return ground + rise * rise * (10 + 26 * fbm(x * 0.018 + 4, z * 0.018)) * tall
 }
 
+function footing(x: number, z: number, kind: Terrain) {
+  return Math.hypot(x, z) < 9.1 ? 0.24 : heightAt(x, z, kind)
+}
+
 function terrain(p: Planet) {
   const size = 320,
     seg = 128
@@ -124,7 +128,7 @@ export function surfaceScene(models: Record<string, T.Object3D>, people: Person[
     eye = new T.Vector3()
   let placed = ''
 
-  function build(p: Planet) {
+  function build(p: Planet, model: string) {
     const scene = new T.Scene()
     const sky = new T.Color(p.palette[3])
     const ember = p.terrain === 'ember'
@@ -133,7 +137,10 @@ export function surfaceScene(models: Record<string, T.Object3D>, people: Person[
     if (p.terrain === 'coast') {
       const sea = new T.Mesh(
         new T.PlaneGeometry(1200, 1200),
-        new T.MeshLambertMaterial({ color: p.palette[0], emissive: new T.Color(p.palette[0]).multiplyScalar(0.18) }),
+        new T.MeshLambertMaterial({
+          color: p.palette[0],
+          emissive: new T.Color(p.palette[0]).multiplyScalar(0.18),
+        }),
       )
       sea.rotation.x = -Math.PI / 2
       sea.position.y = -0.6
@@ -165,17 +172,28 @@ export function surfaceScene(models: Record<string, T.Object3D>, people: Person[
     if (spring) {
       const pond = new T.Mesh(
         new T.CircleGeometry(4.2, 28),
-        new T.MeshLambertMaterial({ color: p.palette[0], emissive: new T.Color(p.palette[0]).multiplyScalar(0.25) }),
+        new T.MeshLambertMaterial({
+          color: p.palette[0],
+          emissive: new T.Color(p.palette[0]).multiplyScalar(0.25),
+        }),
       )
       pond.rotation.x = -Math.PI / 2
       pond.position.set(spring.at[0] + 3.5, 0.06, spring.at[1] + 2.5)
       scene.add(pond)
     }
-    // The Kestrel, parked on the pad with landing legs down.
-    const ship = models.kestrel.clone(true)
+    // Current hull, parked on the pad with landing legs down.
+    const ship = models[model].clone(true)
     ship.position.set(0, 1.55, 0)
     ship.rotation.y = 0.75
     scene.add(ship)
+    const shade = new T.Mesh(
+      new T.CircleGeometry(5.1, 32),
+      new T.MeshBasicMaterial({ color: 0x0c1022, transparent: true, opacity: 0.38, depthWrite: false }),
+    )
+    shade.rotation.x = -Math.PI / 2
+    shade.scale.y = 0.82
+    shade.position.set(0.38, 0.255, 0.6)
+    scene.add(shade)
     for (const [x, z] of [
       [0, -2.6],
       [-2.2, 2.2],
@@ -212,33 +230,57 @@ export function surfaceScene(models: Record<string, T.Object3D>, people: Person[
       tips.set(spot.id, tip)
       scene.add(tip)
     }
+    // Fade just the parked hull if it crosses the camera's line of sight.
+    const skin = meshes(ship).flatMap((mesh) => {
+      if (Array.isArray(mesh.material)) {
+        mesh.material = mesh.material.map((m) => m.clone())
+        return mesh.material
+      }
+      const material = mesh.material.clone()
+      mesh.material = material
+      return material
+    })
     const me = figure(models.pilot, 'pilot')
     const juno = figure(models.juno, 'juno')
     const ring = marker()
     const shadows = [me, juno, ...npcs.values()].map((f) => {
       const blob = new T.Mesh(
         new T.CircleGeometry(0.42, 16),
-        new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false }),
+        new T.MeshBasicMaterial({
+          color: 0x000000,
+          transparent: true,
+          opacity: 0.25,
+          depthWrite: false,
+        }),
       )
       blob.rotation.x = -Math.PI / 2
       scene.add(blob)
       return { f, blob }
     })
     scene.add(me.root, juno.root, ring)
-    return { scene, items, tips, npcs, me, juno, ring, shadows, ship }
+    return { scene, items, tips, npcs, me, juno, ring, shadows, ship, skin }
   }
 
-  function frame(v: SurfaceView, time: number, ratio: number) {
-    let b = built.get(v.planet.id)
+  function frame(v: SurfaceView, time: number, ratio: number, dt: number, model: string) {
+    let b = built.get(v.planet.id + model)
     if (!b) {
-      b = build(v.planet)
-      built.set(v.planet.id, b)
+      b = build(v.planet, model)
+      built.set(v.planet.id + model, b)
     }
     const { me, juno, ring } = b
     const kind = v.planet.terrain
-    me.set(v.me.x, heightAt(v.me.x, v.me.z, kind), v.me.z, v.me.heading, v.me.speed, v.me.phase, time)
+    me.set(v.me.x, footing(v.me.x, v.me.z, kind), v.me.z, v.me.heading, v.me.speed, v.me.phase, time)
     juno.root.visible = !!v.juno
-    if (v.juno) juno.set(v.juno.x, heightAt(v.juno.x, v.juno.z, kind), v.juno.z, v.juno.heading, v.juno.speed, v.juno.phase, time)
+    if (v.juno)
+      juno.set(
+        v.juno.x,
+        footing(v.juno.x, v.juno.z, kind),
+        v.juno.z,
+        v.juno.heading,
+        v.juno.speed,
+        v.juno.phase,
+        time,
+      )
     for (const spot of v.planet.spots) {
       const item = b.items.get(spot.id),
         tip = b.tips.get(spot.id)
@@ -251,57 +293,74 @@ export function surfaceScene(models: Record<string, T.Object3D>, people: Person[
       }
       if (tip) {
         tip.visible = !hidden && !spent
-        tip.position.y += (2.1 + (spot.kind === 'npc' ? 0.25 : spot.kind === 'ship' ? 1.3 : 0) + 0.1 * Math.sin(time * 2.2 + spot.at[0]) - tip.position.y) * 0.5
+        tip.position.y +=
+          (2.1 +
+            (spot.kind === 'npc' ? 0.25 : spot.kind === 'ship' ? 1.3 : 0) +
+            0.1 * Math.sin(time * 2.2 + spot.at[0]) -
+            tip.position.y) *
+          0.5
         tip.rotation.y = time * 1.4
       }
       const person = b.npcs.get(spot.id)
       if (person) {
         const face = Math.hypot(v.me.x - spot.at[0], v.me.z - spot.at[1]) < 7
         const heading = face ? Math.atan2(v.me.x - spot.at[0], -(v.me.z - spot.at[1])) : 0.6
-        person.set(spot.at[0], heightAt(spot.at[0], spot.at[1], kind), spot.at[1], heading, 0, 0, time)
+        person.set(spot.at[0], footing(spot.at[0], spot.at[1], kind), spot.at[1], heading, 0, 0, time)
       }
     }
     for (const { f, blob } of b.shadows) {
       blob.visible = f.root.visible
-      blob.position.set(f.root.position.x, heightAt(f.root.position.x, f.root.position.z, kind) + 0.03, f.root.position.z)
+      blob.position.set(
+        f.root.position.x,
+        footing(f.root.position.x, f.root.position.z, kind) + 0.03,
+        f.root.position.z,
+      )
     }
     const spot =
       v.spot === 'juno' && v.juno
         ? { at: [v.juno.x, v.juno.z] }
         : v.planet.spots.find((s) => s.id === v.spot)
     ring.visible = !!spot
-    if (spot) ring.position.set(spot.at[0], heightAt(spot.at[0], spot.at[1], kind) + 0.05, spot.at[1])
+    if (spot) ring.position.set(spot.at[0], footing(spot.at[0], spot.at[1], kind) + 0.05, spot.at[1])
     ring.scale.setScalar(1.3 + 0.08 * Math.sin(time * 4))
     // High third-person camera that eases after the player.
+    const occluded = v.me.z < 0 && v.me.z > -14 && Math.abs(v.me.x) < 7.6
+    for (const mat of b.skin) {
+      mat.opacity = T.MathUtils.damp(mat.opacity, occluded ? 0.16 : 1, 12, dt)
+      mat.transparent = mat.opacity < 0.995
+      mat.depthWrite = !mat.transparent
+    }
     const portrait = ratio < 1
-    camera.fov = portrait ? 60 : 50
+    camera.fov = portrait ? 64 : 56
     camera.aspect = ratio
     camera.updateProjectionMatrix()
-    const back = portrait ? 17 : 14,
-      up = portrait ? 14 : 10.5
+    const back = portrait ? 16 : 12,
+      up = portrait ? 7.9 : 5.1
     const snap = placed !== v.planet.id
     placed = v.planet.id
-    focus.lerp(new T.Vector3(v.me.x, 1, v.me.z - 1.6), snap ? 1 : 0.08)
-    eye.set(focus.x, focus.y + up, focus.z + back + 1.6)
+    focus.lerp(new T.Vector3(v.me.x, 1.45, v.me.z - 2.4), snap ? 1 : 1 - Math.exp(-dt * 9))
+    eye.set(focus.x, focus.y + up, focus.z + back + 2.4)
     camera.position.copy(eye)
     camera.lookAt(focus)
     return b
   }
   // For the cabin's view out of the windscreen while landed.
-  function backdrop(p: Planet, view: T.Camera, time: number) {
-    let b = built.get(p.id)
+  function backdrop(p: Planet, view: T.Camera, model: string) {
+    let b = built.get(p.id + model)
     if (!b) {
-      b = build(p)
-      built.set(p.id, b)
+      b = build(p, model)
+      built.set(p.id + model, b)
     }
     b.me.root.visible = b.juno.root.visible = b.ring.visible = false
     b.ship.visible = false
     camera.position.set(0, 2.4, 0)
-    camera.quaternion.copy(view.quaternion).premultiply(new T.Quaternion().setFromEuler(new T.Euler(0, 0.75, 0)))
+    camera.quaternion
+      .copy(view.quaternion)
+      .premultiply(new T.Quaternion().setFromEuler(new T.Euler(0, 0.75, 0)))
     camera.fov = (view as T.PerspectiveCamera).fov
     camera.aspect = (view as T.PerspectiveCamera).aspect
     camera.updateProjectionMatrix()
-    void time
+    placed = ''
     return { scene: b.scene, camera, restore: () => (b!.me.root.visible = b!.ship.visible = true) }
   }
   return { camera, frame, backdrop }

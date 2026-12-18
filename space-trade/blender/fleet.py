@@ -225,6 +225,86 @@ reset()
 kestrel()
 export('kestrel')
 
+# Larger freighters use the same four-drive mounting pattern and landing pad.
+def drives(side):
+    engine(side*3.17,-4.6,.025,.926)
+    engine(side*1.85,-3.65,.03,.43)
+    block(side*1.85,-2.1,0,1,2.6,.92,STEEL,.13)
+
+def meridian():
+    # Long split bow, forward canards and swept ventral stabilisers.
+    teal="109caa"
+    sea="12436b"
+    body([(-4.1,.75,-.52,.59,.23),(-2,1.37,-.9,.83,.35),
+          (2.5,1.09,-.63,.80,.28),(5.9,.29,-.27,.10,.21)],ALLOY)
+    cabin(0,.6)
+    block(0,-1.18,.91,1.6,4.2,.34,sea,.23)
+    for i in range(9):
+        block(0,-2.8+i*.39,1.1,1.24,.14,.08,teal if i%3 else GLOW)
+    for side in [-1,1]:
+        x=3.17*side
+        drives(side)
+        slab([(side*a,b) for a,b in [(1,-2.6),(4,-3.4),(7.7,-4.6),(7,-3),(2.8,2.4),(1,2.55)]],-.32,.1,sea)
+        slab([(side*a,b) for a,b in [(4.1,-2.9),(7.3,-4.2),(4.1,.43)]],.1,.19,teal)
+        slab([(side*a,b) for a,b in [(5.3,-3.4),(5.85,-3.58),(5.85,-2.56),(5.3,-1.7)]],.19,.21,WHITE)
+        block(side*7,-3.91,.15,.32,.52,.19,WARN,.1)
+        body([(-4.05,.83,-.77,.77,.36),(-1.5,1.03,-1.04,1.1,.32),
+              (2.7,1,-.81,.86,.32),(6.7,.38,-.21,.31,.32)],sea,x)
+        for a,b in [(-3.6,-2.7),(-2.63,-.45),(-.38,1.68),(1.75,2.96)]:
+            body([(y,1.06,-.84,1.15,.4) for y in [a,b]],teal if a < -2.65 or a > 1 else WHITE,x)
+            block(x,(a+b)/2,1.166,.34,b-a,.038,sea)
+        body([(3,.97,-.75,.94,.39),(6.37,.47,-.25,.44,.35)],teal,x)
+        block(x,6.69,0,.5,.14,.14,GLOW)
+        frame((x,-2,.89),y=side*.55)
+        body([(-1.9,.1,0,2.23,.1),(-1.24,.12,0,2.21,.1),(.85,.07,0,.1,.1)],teal)
+        block(0,-1.94,1.77,.15,.09,.58,GLOW)
+        frame()
+        rod((side*.8,2.9,.34),(x,4.1,.24),.14,STEEL)
+        block(side*1.62,-.73,.49,.3,3.35,.18,GOLD,.07)
+
+def atlas():
+    # Armoured tug with a raised bridge, gold gantry and ribbed cargo pods.
+    ochre="ed9726"
+    brick="a53a2c"
+    body([(-4.77,1.17,-1.1,1.48,.2),(-3,1.52,-1.22,1.62,.24),
+          (4.4,1.3,-1.04,1.32,.23),(6.04,.86,-.67,.82,.32)],STEEL)
+    block(0,-4.79,.22,1.7,.16,1.75,BLACK,.06)
+    for i in range(6):
+        block(0,-4.9,-.37+i*.23,1.37,.09,.12,GREY if i<5 else WARN)
+    block(0,2.9,1.66,3.82,2.67,1.1,ochre,.47)
+    block(0,3.5,2.3,3.43,1.9,.72,GLASS,.35)
+    block(0,3.42,2.69,3.72,2.34,.22,WHITE,.39)
+    for x in [-1,0,1]:
+        block(x,4.47,2.32,.09,.13,.61,BLACK)
+    for i in range(8):
+        block(0,-3.84+i*.59,1.68,2.04,.36,.24,ochre if i%3 else DARK,.06)
+    for side in [-1,1]:
+        drives(side)
+        block(side*3.23,.39,.05,2.43,8.68,1.96,DARK,.4)
+        block(side*2.26,.84,.89,2.47,6.85,.51,ochre,.16)
+        block(side*4.83,.3,-.42,3.93,8.26,.65,STEEL,.33)
+        for i in range(3):
+            y=-2.8+i*3
+            x=side*5.04
+            block(x,y,.44,2.64,2.89,2.71,brick,.19)
+            block(x,y,1.82,2.48,2.62,.12,ochre,.18)
+            for dy in [-1.17,1.17]:
+                block(x,y+dy,.45,2.79,.27,2.96,ICE,.05)
+            for j in range(5):
+                block(x,y-.74+j*.37,1.91,2.02,.13,.11,GOLD)
+            block(x,y-1.46,.43,2.17,.055,2.16,DARK)
+            for j in range(5):
+                block(x,y-1.52,-.22+j*.34,1.94,.09,.22,ochre)
+            block(x+side*.79,y-1.57,1.23,.26,.08,.16,WARN)
+        block(side*3.17,-3.2,1.2,1.04,1.5,.43,ALLOY,.18)
+        rod((1.23*side,2.98,2.7),(1.23*side,2.98,3.43),.036,DARK)
+        cylinder(1.23*side,2.98,3.42,.071,.11,WARN,6)
+
+for hull in [meridian, atlas]:
+    hull()
+    export(hull.__name__)
+
+
 def arc(r, width, height, z, lo, hi, color, n=16):
     # Wound around the local vertical. Four exposed bands plus the two caps.
     rings=[]
