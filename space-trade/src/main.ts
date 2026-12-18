@@ -34,6 +34,7 @@ async function boot() {
     ticks = 0
   let mouseX = 0,
     mouseY = 0
+  let backdrop = ''
   function frame(t: number) {
     const dt = Math.max(0, Math.min(1, (t - last) / 1000))
     last = t
@@ -59,9 +60,19 @@ async function boot() {
     }
     if (ui.s.landed && !ui.inside && !ui.title && !ui.bot) {
       const m = ui.me
-      document.getElementById('walker')?.setAttribute('transform',
-        `translate(${m.x} ${m.z}) rotate(${m.heading * 180 / Math.PI})`)
+      document
+        .getElementById('walker')
+        ?.setAttribute('transform', `translate(${m.x} ${m.z}) rotate(${(m.heading * 180) / Math.PI})`)
     }
+    // A stationary dock backdrop needs only one frame. Keep the market
+    // and autopilot ticking while avoiding work behind opaque menus.
+    const still = !ui.title && !ui.inside && ui.s.dock
+    const key = still ? [still, ui.s.ship, innerWidth, innerHeight].join('/') : ''
+    if ((key && key === backdrop) || (paused && !key && !backdrop)) {
+      requestAnimationFrame(frame)
+      return
+    }
+    backdrop = key
     const data = renderer.draw(ui.s, ui.title, time, mouseX, mouseY, view())
     if (!ui.title && !ui.s.dock && !ui.inside && !ui.s.landed) instruments(ui, data)
     requestAnimationFrame(frame)

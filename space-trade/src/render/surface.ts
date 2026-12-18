@@ -127,6 +127,8 @@ export function surfaceScene(models: Record<string, T.Object3D>, people: Person[
   const focus = new T.Vector3(),
     eye = new T.Vector3()
   let placed = ''
+  const sight = new T.Raycaster()
+  const towards = new T.Vector3()
 
   function build(p: Planet, model: string) {
     const scene = new T.Scene()
@@ -324,12 +326,6 @@ export function surfaceScene(models: Record<string, T.Object3D>, people: Person[
     if (spot) ring.position.set(spot.at[0], footing(spot.at[0], spot.at[1], kind) + 0.05, spot.at[1])
     ring.scale.setScalar(1.3 + 0.08 * Math.sin(time * 4))
     // High third-person camera that eases after the player.
-    const occluded = v.me.z < 0 && v.me.z > -14 && Math.abs(v.me.x) < 7.6
-    for (const mat of b.skin) {
-      mat.opacity = T.MathUtils.damp(mat.opacity, occluded ? 0.16 : 1, 12, dt)
-      mat.transparent = mat.opacity < 0.995
-      mat.depthWrite = !mat.transparent
-    }
     const portrait = ratio < 1
     camera.fov = portrait ? 64 : 56
     camera.aspect = ratio
@@ -342,6 +338,23 @@ export function surfaceScene(models: Record<string, T.Object3D>, people: Person[
     eye.set(focus.x, focus.y + up, focus.z + back + 2.4)
     camera.position.copy(eye)
     camera.lookAt(focus)
+    // A broadside wing can hide the pilot even on the near side of the pad.
+    // Cast toward the torso only while the camera is passing over the ship.
+    let occluded = false
+    if (Math.abs(v.me.x) < 9 && v.me.z > -22 && v.me.z < 9) {
+      towards.copy(me.root.position)
+      towards.y += 0.95
+      towards.sub(eye)
+      sight.far = towards.length()
+      sight.set(eye, towards.normalize())
+      b.ship.updateMatrixWorld()
+      occluded = sight.intersectObject(b.ship, true).length > 0
+    }
+    for (const mat of b.skin) {
+      mat.opacity = T.MathUtils.damp(mat.opacity, occluded ? 0.1 : 1, 12, dt)
+      mat.transparent = mat.opacity < 0.995
+      mat.depthWrite = !mat.transparent
+    }
     return b
   }
   // For the cabin's view out of the windscreen while landed.

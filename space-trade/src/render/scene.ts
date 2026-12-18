@@ -22,7 +22,19 @@ import { cosmos, flareTexture, glow, noise } from './cosmos.ts'
 import { cabinScene, type CabinView } from './cabin.ts'
 import { surfaceScene, type SurfaceView } from './surface.ts'
 
-const assets: Record<string, string> = { kestrel, wheel, forge, spire, rock, cabin, pilot, juno, settler, outpost, relics }
+const assets: Record<string, string> = {
+  kestrel,
+  wheel,
+  forge,
+  spire,
+  rock,
+  cabin,
+  pilot,
+  juno,
+  settler,
+  outpost,
+  relics,
+}
 if (!DEMO) Object.assign(assets, { fisher, keeper, captain, meridian, atlas })
 export type View =
   | { place: 'space' }
@@ -120,7 +132,15 @@ function trails() {
         gl_FragColor=vec4(mix(vec3(.055,.48,1.),vec3(.75,1.,1.),pow(a,6.)),a*(.5+power*.43));
       }`,
   })
-  const flares: T.Sprite[] = []
+  // All twelve engine glows share one texture and one instanced draw.
+  const plane = new T.PlaneGeometry()
+  const quads = new T.InstancedBufferGeometry()
+  quads.setIndex(plane.index)
+  quads.setAttribute('uv', plane.attributes.uv)
+  quads.setAttribute('position', plane.attributes.position)
+  const centers: number[] = [],
+    scales: number[] = [],
+    colors: number[] = []
   for (const side of [-1, 1]) {
     for (const [x, y, z, r] of [
       [3.17, 0.025, 4.88, 1],
@@ -129,22 +149,55 @@ function trails() {
       const engine = new T.Group()
       engine.position.set(x * side, y, z)
       engine.scale.setScalar(r)
-      const halo = glow(flare, 0x1fb2ff, 9, 1)
-      halo.position.z = 0.31
-      const core = glow(flare, 0x53efff, 3.2, 1)
-      core.position.z = 0.35
-      const flash = glow(flare, 0x53dafa, 8, 0.81)
-      flash.position.z = 0.39
-      flash.scale.y = 0.5
-      const plume = new T.Mesh(cone, exhaust)
-      flares.push(halo)
-      engine.add(plume, halo, core, flash)
+      for (const [size, height, dz, color, strength] of [
+        [9, 9, 0.31, 0x1fb2ff, -1],
+        [3.2, 3.2, 0.35, 0x53efff, 1],
+        [8, 0.5, 0.39, 0x53dafa, 0.81],
+      ]) {
+        centers.push(x * side, y, z + dz * r)
+        scales.push(size * r, height * r, strength)
+        colors.push(...new T.Color(color).toArray())
+      }
+      engine.add(new T.Mesh(cone, exhaust))
       root.add(engine)
     }
   }
+  quads.instanceCount = centers.length / 3
+  for (const [name, values] of Object.entries({ centers, scales, colors }))
+    quads.setAttribute(name, new T.InstancedBufferAttribute(new Float32Array(values), 3))
+  const lights = new T.Mesh(
+    quads,
+    new T.ShaderMaterial({
+      uniforms: { power, flare: { value: flare } },
+      transparent: true,
+      blending: T.AdditiveBlending,
+      depthWrite: false,
+      vertexShader: `
+      attribute vec3 centers, scales, colors;
+      varying vec2 coord;
+      varying vec4 tint;
+      uniform float power;
+      void main() {
+        coord = uv;
+        tint = vec4(colors, scales.z < 0. ? .38 + .72 * power : scales.z);
+        vec4 p = modelViewMatrix * vec4(centers, 1.);
+        p.xy += position.xy * scales.xy * length(modelMatrix[0].xyz);
+        gl_Position = projectionMatrix * p;
+      }`,
+      fragmentShader: `
+      varying vec2 coord;
+      varying vec4 tint;
+      uniform sampler2D flare;
+      void main() {
+        gl_FragColor = texture2D(flare, coord) * tint;
+        #include <colorspace_fragment>
+      }`,
+    }),
+  )
+  lights.frustumCulled = false
+  root.add(lights)
   function set(t: number, p: number) {
     power.value = p * (1 + 0.018 * Math.sin(t * 20))
-    for (const f of flares) f.material.opacity = 0.38 + 0.72 * power.value
   }
   return { root, set }
 }
@@ -177,16 +230,40 @@ function asteroids(model: T.Object3D) {
     mat.updateMatrix()
     stones.setMatrixAt(i, mat.matrix)
   }
-  return stones
+  // Three culls an InstancedMesh as a single object. Compact only the
+  // visible instances before submitting the belt to the GPU.
+  const belt = Array.from({ length: count }, (_, i) => {
+    const matrix = new T.Matrix4()
+    stones.getMatrixAt(i, matrix)
+    return { matrix, bounds: new T.Sphere(new T.Vector3(), 2).applyMatrix4(matrix) }
+  })
+  const bounds = new T.Frustum()
+  const projection = new T.Matrix4()
+  stones.frustumCulled = false
+  const cull = (camera: T.Camera) => {
+    camera.updateMatrixWorld()
+    stones.updateMatrixWorld()
+    projection
+      .multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+      .multiply(stones.matrixWorld)
+    bounds.setFromProjectionMatrix(projection)
+    stones.count = 0
+    for (const rock of belt)
+      if (bounds.intersectsSphere(rock.bounds)) stones.setMatrixAt(stones.count++, rock.matrix)
+    stones.instanceMatrix.needsUpdate = true
+  }
+  return Object.assign(stones, { cull })
 }
 
 export type Renderer = Awaited<ReturnType<typeof createRenderer>>
 export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
+  // Recording mode favours clean edges and a stable pixel grid over speed.
+  const capture = new URLSearchParams(location.search).get('capture') === '1'
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: false,
     powerPreference: 'high-performance',
-    antialias: true,
+    antialias: capture,
   })
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(46, 1, 0.28, 28500)
@@ -259,6 +336,9 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
   const offset = new T.Vector3()
   const projection = new T.Vector3()
   const angles = new T.Euler(0, 0, 0, 'YXZ')
+  let scale = 1,
+    slow = 0,
+    fast = 0
   let ratio = 0,
     density = 1,
     portrait = false,
@@ -269,23 +349,43 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
     height = window.innerHeight
     ratio = width / height
     portrait = ratio < 1
-    density = Math.min(window.devicePixelRatio || 1, 1.75, Math.sqrt(3100000 / (width * height)))
+    density = Math.min(window.devicePixelRatio || 1, 1.75, Math.sqrt(3100000 / (width * height))) * scale
     renderer.setPixelRatio(density)
     renderer.setSize(width, height, false)
     camera.aspect = ratio
   }
   resize()
   let previous = 0
-  function draw(s: Game, title: boolean, time: number, mouseX = 0, mouseY = 0, view: View = { place: 'space' }) {
+  function draw(
+    s: Game,
+    title: boolean,
+    time: number,
+    mouseX = 0,
+    mouseY = 0,
+    view: View = { place: 'space' },
+  ) {
     const dt = Math.max(0, time - previous)
     previous = time
+    // React to sustained frame pressure, ignoring single scene compilation stalls.
+    slow = dt > 1 / 36 ? slow + 1 : 0
+    fast = dt > 0 && dt < 1 / 55 ? fast + 1 : 0
+    if (!capture && ((slow >= 9 && scale > 0.55) || (fast >= 180 && scale < 1))) {
+      scale = slow ? Math.max(0.55, scale - 0.225) : Math.min(1, scale + 0.225)
+      slow = fast = 0
+      resize()
+    }
     hulls.forEach((body, i) => (body.visible = i === s.ship))
     if (width !== window.innerWidth || height !== window.innerHeight) resize()
     if (!title && view.place === 'surface') {
-
       const b = ground.frame(view.surface, time, ratio, dt, w.ships[s.ship].model)
       renderer.render(b.scene, ground.camera)
-      return { x: 0, y: 0, front: false, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }
+      return {
+        x: 0,
+        y: 0,
+        front: false,
+        calls: renderer.info.render.calls,
+        triangles: renderer.info.render.triangles,
+      }
     }
     const system = local(w, s)
     const fov = title ? 46 : s.warp > 0 ? 73 : 55
@@ -360,18 +460,26 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
         camera.updateProjectionMatrix()
         sky.root.position.copy(camera.position)
         rocks.position.copy(camera.position)
+        rocks.cull(camera)
         renderer.render(scene, camera)
       }
       renderer.clearDepth()
       renderer.render(aboard.scene, aboard.camera)
       renderer.autoClear = true
       ship.visible = true
-      return { x: 0, y: 0, front: false, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }
+      return {
+        x: 0,
+        y: 0,
+        front: false,
+        calls: renderer.info.render.calls,
+        triangles: renderer.info.render.triangles,
+      }
     }
     sky.root.position.copy(camera.position)
     rocks.position.copy(camera.position)
     rocks.rotation.y = 0.02 * Math.sin(time * 0.062)
     rocks.rotation.z = 0.027 * Math.cos(time * 0.097)
+    rocks.cull(camera)
     renderer.render(scene, camera)
     if (title) projection.set(0, 0, 0)
     else projection.fromArray(target(w, s).position).project(camera)

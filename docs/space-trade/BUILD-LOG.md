@@ -86,3 +86,19 @@ Times are UTC. Work began 17 December 2026 at 13:02:51. The target is a free, pl
 - All 25 tests passed. Both builds and demo grep passed. Inspected 1100 × 720 title, flight and trade, both new ships in orbit and all three landed hulls at 1152 × 720. At 390 × 844, Chromium touch emulation traded silk, gained 492 cr after fuel, reloaded and reset. Also tapped through Juno’s choices, used the stick aboard and ashore, navigated to Verdance, landed and reboarded.
 - M8 live check passed through the GitHub and Cloudflare redirects, with curl HTTPS transport in Chromium. All 16 hashes matched, profit after fuel was 486 cr, reload restored 1,886 cr and no browser errors occurred. The M8 real-time watch test passed after 619.3 seconds (615.8 simulated), including cabin, dialogue and planet. All 23 sales matched the reference across three ports. Longest interval between sales was 27.0 seconds, net worth reached 15,242 cr, no errors and no changes to the pilot’s save.
 - Next are software WebGL profiling and optimization, final release evidence and live acceptance.
+
+## 18 December · 01:22 · M10 — Release candidate
+
+- Batched twelve thruster lights into one draw, culled asteroids outside the view, stopped redrawing stationary dock backdrops and added adaptive resolution. Added `?capture=1` for a fixed pixel grid and antialiasing when recording. The DOM interface stays sharp at either setting. A camera ray now checks for a wing hiding the pilot on either side of the landing pad.
+- Measured complete frames in Chromium with Mesa llvmpipe at 960 × 640. The first column used a 960 × 640 buffer. In the final tuning trial the automatic setting reduced the 3D buffer to 528 × 352 and disabled multisampling. Keeping multisampling with the same smaller buffer gave 6.17 fps in flight. Counts include the cabin’s exterior view. These are CPU-only results. There is no physical GPU on this host, so 60 fps on a midrange laptop remains unverified.
+
+| Scene | Baseline fps | Tuned fps | Draws before | Draws after |
+| --- | ---: | ---: | ---: | ---: |
+| Title | 5.53 | 17.94 | 30 | 19 |
+| Flight at Haven | 4.24 | 9.08 | 41 | 30 |
+| Cabin | 4.74 | 16.35 | 39 | 39 |
+| Verdance | 7.48 | 21.33 | 53 | 53 |
+
+- Added a simulation campaign that starts at 1,400 cr, earns the goal, flies the actual destinations, restores in-progress errands, recovers the vaults and reaches the partnership ending. No injected credits or story flags. All 26 tests passed. Five more seeded hours per edition reached the goal every time. Demo net gains were 77,779–83,840 cr and FULL gains were 173,045–188,035 cr. FULL reached all nine ports and finished in Atlas on all five seeds.
+- Production demo grep passed at 3,180,724 bytes. Rebuilt and integrity-tested the separate offline archive with updated controls and story instructions. Updated the README for the redirect, both editions, recording, controls, local checks and off-site distribution. Vite warns about the large FULL chunk because the offline game embeds every GLB. The archive stays outside Pages and Git.
+- Inspected fresh 1280 × 800 title, flight and dock captures. The title hull and engine plumes fit, the flight instruments have clear space and the twelve trade rows, quantity and launch controls fit without scrolling. Next is the final public deployment check and review gallery.

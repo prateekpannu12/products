@@ -46,12 +46,21 @@ Up / Down     Pitch
 Drag          Steer
 Shift         Boost
 Space         Brake
-E             Dock within 340 m
+C             Walk the cabin, or board from the surface
+E             Dock, land or investigate within 340 m. Interact on foot
+WASD / arrows Walk. Hold Shift to jog outside
+1 / 2 / 3     Choose a reply. Space advances the dialogue
 F             Toggle autopilot
 R             Cycle local targets
 M             Sector map
 N             Market news
 Escape        Pause or close
+
+Talk to Juno in the cabin, then walk to the comms desk for Brask’s call.
+Choose a landing beacon or site on the map while in flight. On the surface
+look for green people, orange parcels, gold resources and the blue ship.
+Board and use the helm to lift off. Juno's optional story can be switched
+off from Pause. Keep flying after the goal to finish the lantern run.
 
 Progress is stored in this browser when local storage is allowed. Keep
 the extracted folder in the same location and use the same browser profile.

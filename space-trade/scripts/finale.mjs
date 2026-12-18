@@ -9,7 +9,7 @@ import { finish } from '../src/sim/story.ts'
 import { start, open, capture } from './browser.mjs'
 
 const world = fullWorld()
-const url = pathToFileURL(resolve(process.argv[2] || 'build/offline/index.html')).href
+const url = pathToFileURL(resolve(process.argv[2] || 'build/offline/index.html')).href + '?capture=1'
 const key = 'driftline.v1.full'
 const browser = await start()
 try {
@@ -28,6 +28,7 @@ try {
       s.tale.flags.push('r-partners')
     }
     const { page, errors } = await open(browser, url, 1080, 720)
+    page.setDefaultTimeout(120000)
     await page.context().setOffline(true)
     await page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, JSON.stringify(s)])
     await page.reload()

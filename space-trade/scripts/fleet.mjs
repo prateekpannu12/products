@@ -5,11 +5,12 @@ import { pathToFileURL } from 'node:url'
 import { fullWorld } from '../src/data/world.ts'
 import { newGame } from '../src/sim/market.ts'
 import { start, open, capture } from './browser.mjs'
-const url = pathToFileURL(resolve(process.argv[2] || 'build/offline/index.html')).href
+const url = pathToFileURL(resolve(process.argv[2] || 'build/offline/index.html')).href + '?capture=1'
 const w = fullWorld()
 const browser = await start()
 try {
   const { page, errors } = await open(browser, url, 1152, 720)
+  page.setDefaultTimeout(120000)
   await page.context().setOffline(true)
   async function load(s) {
     await page.evaluate((save) => {
