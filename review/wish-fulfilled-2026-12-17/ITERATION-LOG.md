@@ -78,3 +78,13 @@ Pipeline (kept from the previous sessions, verified sound on resume Dec 18):
   #1 t=2.70 "Yes, I have." bubble small → its cue word "and" is at 2.64, frame is 0.06 s into the pop-in;
   #8 t=32.33 shop not yet shown → "that afternoon" at 32.47; #11 t=46.30 highlight on point 1 → "it rarely" at 46.96.
 - Pass 3: 0 blank frames (min luma 26.6); 11/11 cuts exact; overflow audit clean.
+
+## short4
+- Pre-render: overflow fix (#4, see previews section). Audit before render: none.
+- Render: 1508 frames in 377 s, BUILD OK.
+- Pass 1: decode clean; h264 1080x1920 30/1 yuv420p, 1508 frames; video 50.267 s / audio 50.257 s, A/V diff
+  0.010 s; audio 2096/2096 packets bit-identical to short4-narration.mp3. OK.
+- Pass 2: 11 frames vs narration — all match. #8 checked further: a still at 36.6 s shows the apartment windows
+  dark at the turn start; they light on "move in" (37.59 s), so the 38.33 s pass-2 frame shows them lit — the
+  intended beat.
+- Pass 3: 0 blank frames (min luma 28.8); 10/10 cuts exact; overflow audit clean.
