@@ -1,32 +1,56 @@
 {
- "format": "short2",
- "voice": "avocado_v2:MAI_03",
- "speed": 95,
- "total_duration": 40.927,
+ "voice": "MAI_03",
+ "total": 44.75,
  "turns": [
   {
-   "turn": 1,
+   "text": "Your phone already knows how to do this.",
    "start": 0.0,
-   "duration": 11.758,
-   "text": "Your phone already knows how to do this. Open your voice recorder, and leave yourself a message from the future. Not a wish list. A thank-you note, after the fact. Hey. It worked."
+   "duration": 3.13
   },
   {
-   "turn": 2,
-   "start": 11.758,
-   "duration": 7.674,
-   "text": "The letter came this morning, and I signed it before my coffee went cold. Thank you for not giving up in November."
+   "text": "Open your voice recorder, and leave yourself a message from the future.",
+   "start": 3.13,
+   "duration": 4.73
   },
   {
-   "turn": 3,
-   "start": 19.432,
-   "duration": 11.169,
-   "text": "Play it back tonight, in that drowsy state before sleep, and listen the way you listen to any message about something that already happened. Because in the message, it has."
+   "text": "Not a wish list. A thank-you note, after the fact.",
+   "start": 7.85,
+   "duration": 4.53
   },
   {
-   "turn": 4,
-   "start": 30.601,
-   "duration": 10.326,
-   "text": "Neville Goddard taught that you do not think of your desire. You think from it. Your voice, speaking in the past tense, is thinking from it out loud."
+   "text": "Hey. It worked. The letter came this morning, and I signed it before my coffee went cold.",
+   "start": 12.38,
+   "duration": 5.78
+  },
+  {
+   "text": "Thank you for not giving up in November.",
+   "start": 18.16,
+   "duration": 3.29
+  },
+  {
+   "text": "Play it back tonight, in that drowsy state before sleep, and listen the way you listen to any message about something that already happened.",
+   "start": 21.45,
+   "duration": 8.6
+  },
+  {
+   "text": "Because in the message, it has.",
+   "start": 30.35,
+   "duration": 2.58
+  },
+  {
+   "text": "Neville Goddard taught that you do not think of your desire.",
+   "start": 32.93,
+   "duration": 5.03
+  },
+  {
+   "text": "You think from it.",
+   "start": 37.96,
+   "duration": 1.96
+  },
+  {
+   "text": "Your voice, speaking in the past tense, is thinking from it out loud.",
+   "start": 39.93,
+   "duration": 4.83
   }
  ]
 }

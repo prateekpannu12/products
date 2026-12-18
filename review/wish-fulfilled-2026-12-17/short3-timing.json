@@ -1,32 +1,66 @@
 {
- "format": "short3",
- "voice": "avocado_v2:MAI_01",
- "speed": 95,
- "total_duration": 46.527,
+ "voice": "MAI_01",
+ "total": 50.65,
  "turns": [
   {
-   "turn": 1,
+   "text": "A man once imagined a conversation, and the world answered it.",
    "start": 0.0,
-   "duration": 13.316,
-   "text": "A man once imagined a conversation, and the world answered it. In Neville Goddard's book, The Law and the Promise, a student called F.B. wanted a recording that had been out of print since June."
+   "duration": 4.52
   },
   {
-   "turn": 2,
-   "start": 13.316,
-   "duration": 14.958,
-   "text": "Every store said the same thing. Unavailable. So he lay down and imagined walking into his record shop and asking the salesman, do you have it? And in his imagination, the salesman answered, yes, I have."
+   "text": "In Neville Goddard's book, The Law and the Promise, a student called F.B. wanted a recording that had been out of print since June.",
+   "start": 4.52,
+   "duration": 9.02
   },
   {
-   "turn": 3,
-   "start": 28.274,
-   "duration": 12.179,
-   "text": "He repeated the scene until it felt real. That afternoon he went to the shop. The salesman said no. But as F.B. turned to leave, he spotted the album itself, sitting on a top shelf."
+   "text": "Every store said the same thing.",
+   "start": 13.54,
+   "duration": 2.54
   },
   {
-   "turn": 4,
-   "start": 40.453,
-   "duration": 6.074,
-   "text": "The scene did not play out exactly as he built it. It rarely does. The result did."
+   "text": "Unavailable.",
+   "start": 16.37,
+   "duration": 1.19
+  },
+  {
+   "text": "So he lay down and imagined walking into his record shop and asking the salesman,",
+   "start": 17.56,
+   "duration": 5.36
+  },
+  {
+   "text": "do you have it? And in his imagination, the salesman answered,",
+   "start": 22.92,
+   "duration": 4.73
+  },
+  {
+   "text": "yes, I have.",
+   "start": 27.65,
+   "duration": 1.63
+  },
+  {
+   "text": "He repeated the scene until it felt real. That afternoon he went to the shop.",
+   "start": 29.28,
+   "duration": 5.11
+  },
+  {
+   "text": "The salesman said no.",
+   "start": 34.38,
+   "duration": 2.37
+  },
+  {
+   "text": "But as F.B. turned to leave, he spotted the album itself, sitting on a top shelf.",
+   "start": 37.05,
+   "duration": 6.24
+  },
+  {
+   "text": "The scene did not play out exactly as he built it. It rarely does.",
+   "start": 43.29,
+   "duration": 5.0
+  },
+  {
+   "text": "The result did.",
+   "start": 48.84,
+   "duration": 1.81
   }
  ]
 }

@@ -1,158 +1,251 @@
 {
- "format": "long2",
- "voice": "avocado_v2:MAI_01",
- "speed": 95,
- "total_duration": 272.016,
+ "voice": "MAI_01",
+ "total": 299.68,
  "turns": [
   {
-   "turn": 1,
+   "text": "Neville Goddard published a different kind of book in nineteen sixty-one. It was called The Law and the Promise, and most of it is not teaching at all.",
    "start": 0.0,
-   "duration": 11.632,
-   "text": "Neville Goddard published a different kind of book in nineteen sixty-one. It was called The Law and the Promise, and most of it is not teaching at all. It is testimony."
+   "duration": 11.06
   },
   {
-   "turn": 2,
-   "start": 11.632,
-   "duration": 14.621,
-   "text": "Letters and accounts from his own students, people who assumed the feeling of the wish fulfilled, and then reported what happened next. Tonight, three of those stories, told in order, because together they show you the whole mechanism."
+   "text": "It is testimony.",
+   "start": 11.36,
+   "duration": 2.46
   },
   {
-   "turn": 3,
-   "start": 26.253,
-   "duration": 14.579,
-   "text": "The first is a small desire, and that is why it is perfect. A student Neville identifies only as F.B. was passionate about opera, and he wanted Kirsten Flagstad's complete recording of Tristan and Isolde."
+   "text": "Letters and accounts from his own students, people who assumed the feeling of the wish fulfilled, and then reported what happened next.",
+   "start": 13.83,
+   "duration": 7.75
   },
   {
-   "turn": 4,
-   "start": 40.832,
-   "duration": 15.379,
-   "text": "There was a problem. RCA Victor was not reissuing it, and no copies had been available since June. His friend tried over a dozen record stores before Christmas and heard the same sentence everywhere. On December twenty-seventh, F.B."
+   "text": "Tonight, three of those stories, told in order, because together they show you the whole mechanism.",
+   "start": 21.58,
+   "duration": 6.72
   },
   {
-   "turn": 5,
-   "start": 56.211,
-   "duration": 7.59,
-   "text": "decided to prove the principle again. Lying down in his living room, he mentally walked into the record shop he patronised."
+   "text": "The first is a small desire, and that is why it is perfect.",
+   "start": 28.3,
+   "duration": 4.98
   },
   {
-   "turn": 6,
-   "start": 63.801,
-   "duration": 10.832,
-   "text": "He saw the one salesman whose face and voice he could recall, and he asked him, do you have Flagstad's complete Isolde? And the salesman replied, yes, I have."
+   "text": "A student Neville identifies only as F.B. was passionate about opera, and he wanted Kirsten Flagstad's complete recording of Tristan and Isolde.",
+   "start": 33.28,
+   "duration": 10.85
   },
   {
-   "turn": 7,
-   "start": 74.633,
-   "duration": 11.59,
-   "text": "That ended the scene, and he repeated it until it was real to him. Late that same afternoon, he went to the shop in the flesh, to enact the scene. The salesman said no, we haven't."
+   "text": "There was a problem. RCA Victor was not reissuing it, and no copies had been available since June. His friend tried over a dozen record stores before Christmas and heard the same sentence everywhere.",
+   "start": 44.43,
+   "duration": 13.83
   },
   {
-   "turn": 8,
-   "start": 86.223,
-   "duration": 8.979,
-   "text": "And here is the detail I love. F.B. said nothing out loud, but inwardly he answered, that is not what I heard you say."
+   "text": "On December twenty-seventh, F.B. decided to prove the principle again.",
+   "start": 58.26,
+   "duration": 4.94
   },
   {
-   "turn": 9,
-   "start": 95.202,
-   "duration": 10.453,
-   "text": "As he turned to leave, he noticed what he thought was an advertisement for the set on a top shelf, and told the salesman they should not advertise what they did not have."
+   "text": "Lying down in his living room, he mentally walked into the record shop he patronised. He saw the one salesman whose face and voice he could recall, and he asked him,",
+   "start": 63.2,
+   "duration": 12.15
   },
   {
-   "turn": 10,
-   "start": 105.655,
-   "duration": 12.979,
-   "text": "The salesman reached up to take it down, and discovered it was the complete album, all five records. The scene had not played exactly as he constructed it. It rarely does. The result had."
+   "text": "do you have Flagstad's complete Isolde? And the salesman replied,",
+   "start": 75.35,
+   "duration": 5.25
   },
   {
-   "turn": 11,
-   "start": 118.634,
-   "duration": 5.821,
-   "text": "The second story is about a prominent New York woman who came to Neville with a practical problem."
+   "text": "yes, I have.",
+   "start": 80.59,
+   "duration": 1.77
   },
   {
-   "turn": 12,
-   "start": 124.455,
-   "duration": 8.432,
-   "text": "She kept a lovely city apartment and a country home, and she had to rent the apartment out, or the family could not spend the summer in the country."
+   "text": "That ended the scene, and he repeated it until it was real to him.",
+   "start": 82.36,
+   "duration": 4.85
   },
   {
-   "turn": 13,
-   "start": 132.887,
-   "duration": 10.79,
-   "text": "In previous years it had rented easily in the spring. This year the season for summer sublets was seemingly over. Neville told her what to do in her imagination."
+   "text": "Late that same afternoon, he went to the shop in the flesh, to enact the scene. The salesman said",
+   "start": 87.22,
+   "duration": 6.79
   },
   {
-   "turn": 14,
-   "start": 143.676,
-   "duration": 10.832,
-   "text": "That Thursday night, lying in her bed in the city, she imagined she was lying in her bed in the country home. She viewed the world from the country house, not toward it."
+   "text": "no, we haven't.",
+   "start": 94.01,
+   "duration": 1.69
   },
   {
-   "turn": 15,
-   "start": 154.508,
-   "duration": 7.884,
-   "text": "She smelled the fresh country air. She made it so real that she drifted off to sleep feeling that she was already there."
+   "text": "And here is the detail I love. F.B. said nothing out loud, but inwardly he answered,",
+   "start": 96.0,
+   "duration": 7.0
   },
   {
-   "turn": 16,
-   "start": 162.393,
-   "duration": 13.4,
-   "text": "On Friday, a highly desirable tenant who met all of her requirements rented the apartment, on the one condition that he could move in that very day. Saturday morning at nine, she phoned Neville from the country home."
+   "text": "that is not what I heard you say.",
+   "start": 103.0,
+   "duration": 2.37
   },
   {
-   "turn": 17,
-   "start": 175.793,
-   "duration": 13.274,
-   "text": "The third story is the one Neville told on a train. He had stopped in Chicago to visit friends. The husband was recovering from a severe illness, and his doctor had advised a move to a one-story house."
+   "text": "As he turned to leave, he noticed what he thought was an advertisement for the set on a top shelf, and told the salesman they should not advertise what they did not have. The salesman reached up to take it down,",
+   "start": 105.37,
+   "duration": 11.62
   },
   {
-   "turn": 18,
-   "start": 189.067,
-   "duration": 9.905,
-   "text": "Neville explained to them the difference between thinking of the new house, which confesses you are not in it, and thinking from it, which is proof that you are."
+   "text": "and discovered it was the complete album, all five records.",
+   "start": 117.29,
+   "duration": 4.09
   },
   {
-   "turn": 19,
-   "start": 198.972,
-   "duration": 12.684,
-   "text": "That night they fell asleep physically in the old house, but in imagination they were present in the new one, feeling that the old home had already been sold. They were awakened that same night with the news."
+   "text": "The scene had not played exactly as he constructed it. It rarely does.",
+   "start": 121.38,
+   "duration": 5.04
   },
   {
-   "turn": 20,
-   "start": 211.657,
-   "duration": 12.726,
-   "text": "The old house had sold. Neville received a telegram on the train. It read, house sold midnight last. Three stories. A record, an apartment, a house. Notice what none of them did."
+   "text": "The result had.",
+   "start": 126.98,
+   "duration": 1.9
   },
   {
-   "turn": 21,
-   "start": 224.383,
-   "duration": 10.074,
-   "text": "None of them worked out the route. None of them knew how. Each one chose the end, entered it as a present fact, and let the bridge of incident build itself."
+   "text": "The second story is about a prominent New York woman who came to Neville with a practical problem. She kept a lovely city apartment and a country home, and she had to rent the apartment out, or the family could not spend the summer in the country.",
+   "start": 128.87,
+   "duration": 15.19
   },
   {
-   "turn": 22,
-   "start": 234.457,
-   "duration": 8.516,
-   "text": "That is why the writing and the voice notes work, when they work. Not because ink is magic, and not because your phone is magic."
+   "text": "In previous years it had rented easily in the spring.",
+   "start": 144.07,
+   "duration": 3.83
   },
   {
-   "turn": 23,
-   "start": 242.973,
-   "duration": 8.979,
-   "text": "Because a page written in the past tense, and a message spoken from after, are two honest ways of doing what F.B. did on his living room floor."
+   "text": "This year the season for summer sublets was seemingly over.",
+   "start": 147.9,
+   "duration": 4.5
   },
   {
-   "turn": 24,
-   "start": 251.952,
-   "duration": 11.758,
-   "text": "They place you where the wish is already fulfilled, and they keep you there until it feels like memory. Tonight, pick the smallest desire you have been carrying, the way F.B. picked a record."
+   "text": "Neville told her what to do in her imagination.",
+   "start": 152.4,
+   "duration": 3.55
   },
   {
-   "turn": 25,
-   "start": 263.71,
-   "duration": 8.305,
-   "text": "Write its ending as a memory. Then sleep in it. The free Imaginal Act quiz is linked below if you want help choosing your scene."
+   "text": "That Thursday night, lying in her bed in the city, she imagined she was lying in her bed in the country home.",
+   "start": 155.94,
+   "duration": 8.48
+  },
+  {
+   "text": "She viewed the world from the country house, not toward it.",
+   "start": 164.43,
+   "duration": 4.67
+  },
+  {
+   "text": "She smelled the fresh country air. She made it so real that she drifted off to sleep feeling that she was already there.",
+   "start": 169.1,
+   "duration": 8.01
+  },
+  {
+   "text": "On Friday, a highly desirable tenant who met all of her requirements rented the apartment, on the one condition that he could move in that very day.",
+   "start": 177.41,
+   "duration": 9.99
+  },
+  {
+   "text": "Saturday morning at nine, she phoned Neville from the country home.",
+   "start": 187.4,
+   "duration": 4.61
+  },
+  {
+   "text": "The third story is the one Neville told on a train. He had stopped in Chicago to visit friends.",
+   "start": 192.01,
+   "duration": 5.86
+  },
+  {
+   "text": "The husband was recovering from a severe illness, and his doctor had advised a move to a one-story house.",
+   "start": 197.88,
+   "duration": 7.08
+  },
+  {
+   "text": "Neville explained to them the difference between thinking of the new house, which confesses you are not in it,",
+   "start": 204.96,
+   "duration": 6.99
+  },
+  {
+   "text": "and thinking from it, which is proof that you are.",
+   "start": 211.95,
+   "duration": 3.51
+  },
+  {
+   "text": "That night they fell asleep physically in the old house, but in imagination they were present in the new one, feeling that the old home had already been sold.",
+   "start": 215.46,
+   "duration": 10.3
+  },
+  {
+   "text": "They were awakened that same night with the news.",
+   "start": 226.06,
+   "duration": 3.69
+  },
+  {
+   "text": "The old house had sold.",
+   "start": 229.75,
+   "duration": 3.15
+  },
+  {
+   "text": "Neville received a telegram on the train. It read,",
+   "start": 232.91,
+   "duration": 3.3
+  },
+  {
+   "text": "house sold midnight last.",
+   "start": 236.5,
+   "duration": 2.63
+  },
+  {
+   "text": "Three stories. A record, an apartment, a house.",
+   "start": 239.13,
+   "duration": 4.41
+  },
+  {
+   "text": "Notice what none of them did. None of them worked out the route. None of them knew how.",
+   "start": 243.85,
+   "duration": 6.01
+  },
+  {
+   "text": "Each one chose the end, entered it as a present fact, and let the bridge of incident build itself.",
+   "start": 249.86,
+   "duration": 7.44
+  },
+  {
+   "text": "That is why the writing and the voice notes work, when they work.",
+   "start": 257.29,
+   "duration": 4.14
+  },
+  {
+   "text": "Not because ink is magic, and not because your phone is magic.",
+   "start": 261.43,
+   "duration": 4.4
+  },
+  {
+   "text": "Because a page written in the past tense, and a message spoken from after, are two honest ways of doing what F.B. did on his living room floor.",
+   "start": 265.83,
+   "duration": 10.32
+  },
+  {
+   "text": "They place you where the wish is already fulfilled, and they keep you there until it feels like memory.",
+   "start": 276.15,
+   "duration": 6.91
+  },
+  {
+   "text": "Tonight, pick the smallest desire you have been carrying, the way F.B. picked a record.",
+   "start": 283.06,
+   "duration": 6.3
+  },
+  {
+   "text": "Write its ending as a memory.",
+   "start": 289.36,
+   "duration": 3.01
+  },
+  {
+   "text": "Then sleep in it.",
+   "start": 292.92,
+   "duration": 1.85
+  },
+  {
+   "text": "The free Imaginal Act quiz is linked below if you want help choosing your scene.",
+   "start": 294.77,
+   "duration": 4.91
   }
  ]
 }

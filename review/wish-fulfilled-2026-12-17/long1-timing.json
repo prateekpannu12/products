@@ -1,122 +1,211 @@
 {
- "format": "long1",
- "voice": "avocado_v2:MAI_01",
- "speed": 95,
- "total_duration": 214.52,
+ "voice": "MAI_01",
+ "total": 232.55,
  "turns": [
   {
-   "turn": 1,
+   "text": "There is a way of writing that does not ask for anything.",
    "start": 0.0,
-   "duration": 5.232,
-   "text": "There is a way of writing that does not ask for anything. It remembers."
+   "duration": 4.68
   },
   {
-   "turn": 2,
-   "start": 5.232,
-   "duration": 11.337,
-   "text": "Tonight we are going to talk about how getting your wish fulfilled works when you write it, or speak it, as though it were already true. In the past tense."
+   "text": "It remembers.",
+   "start": 5.23,
+   "duration": 1.94
   },
   {
-   "turn": 3,
-   "start": 16.569,
-   "duration": 11.127,
-   "text": "The way you would describe something that happened last week, because to the part of you that creates, that is exactly where it needs to live. First, an honest word about where this comes from."
+   "text": "Tonight we are going to talk about how getting your wish fulfilled works when you write it, or speak it, as though it were already true.",
+   "start": 7.17,
+   "duration": 8.64
   },
   {
-   "turn": 4,
-   "start": 27.695,
-   "duration": 9.19,
-   "text": "Neville Goddard, whose teaching sits underneath everything on this channel, never handed anyone a writing method. He taught a state."
+   "text": "In the past tense.",
+   "start": 16.12,
+   "duration": 2.05
   },
   {
-   "turn": 5,
-   "start": 36.885,
-   "duration": 8.221,
-   "text": "His instruction was to assume the feeling of the wish fulfilled, and to think from the end rather than of the end."
+   "text": "The way you would describe something that happened last week, because to the part of you that creates, that is exactly where it needs to live.",
+   "start": 18.17,
+   "duration": 8.92
   },
   {
-   "turn": 6,
-   "start": 45.106,
-   "duration": 9.695,
-   "text": "Writing came later, as a tool his students and the generations after them picked up, because a page is very good at one thing Neville insisted on."
+   "text": "First, an honest word about where this comes from. Neville Goddard, whose teaching sits underneath everything on this channel, never handed anyone a writing method.",
+   "start": 27.09,
+   "duration": 11.08
   },
   {
-   "turn": 7,
-   "start": 54.801,
-   "duration": 15.927,
-   "text": "It forces you to be specific, and it forces you to choose the moment after. So here is the method, exactly as it is practised. Take one desire. Not five. One. Now ask the only question that matters."
+   "text": "He taught a state. His instruction was to assume the feeling of the wish fulfilled, and to think from the end rather than of the end.",
+   "start": 38.47,
+   "duration": 9.69
   },
   {
-   "turn": 8,
-   "start": 70.728,
-   "duration": 14.284,
-   "text": "If this were already done, what ordinary moment would prove it? Not the celebration. The ordinary moment after. The signature already on the letter. The keys already in your pocket. Your name already on the schedule."
+   "text": "Writing came later, as a tool his students and the generations after them picked up, because a page is very good at one thing Neville insisted on.",
+   "start": 48.16,
+   "duration": 10.92
   },
   {
-   "turn": 9,
-   "start": 85.012,
-   "duration": 12.642,
-   "text": "Now write that moment as a journal entry, dated in the future, written in the past tense. Today was my third Monday. The work already feels like mine. Keep it plain. Keep it ordinary."
+   "text": "It forces you to be specific, and it forces you to choose the moment after.",
+   "start": 59.08,
+   "duration": 4.99
   },
   {
-   "turn": 10,
-   "start": 97.654,
-   "duration": 11.548,
-   "text": "A fulfilled wish is not dramatic to the person living it. It is just Tuesday. The ordinariness is the evidence that you are writing from the end and not begging toward it."
+   "text": "So here is the method, exactly as it is practised.",
+   "start": 64.07,
+   "duration": 3.88
   },
   {
-   "turn": 11,
-   "start": 109.202,
-   "duration": 14.495,
-   "text": "Then there is the voice note, and for many people this one lands deeper, because it is your own voice you have to believe. Record a short message to yourself, from after. Hey, it worked. Describe one detail."
+   "text": "Take one desire. Not five. One.",
+   "start": 67.94,
+   "duration": 3.65
   },
   {
-   "turn": 12,
-   "start": 123.697,
-   "duration": 13.063,
-   "text": "Thank the version of you who kept going. Then play it in the drowsy minutes before sleep, the state Neville called the state akin to sleep, where the guard is down and the assumption sinks in."
+   "text": "Now ask the only question that matters.",
+   "start": 71.6,
+   "duration": 3.39
   },
   {
-   "turn": 13,
-   "start": 136.76,
-   "duration": 9.99,
-   "text": "Now the warning, and it matters. Neville said it is not the words that make it effective. It is the consciousness of being the thing that makes it effective."
+   "text": "If this were already done, what ordinary moment would prove it?",
+   "start": 75.28,
+   "duration": 4.96
   },
   {
-   "turn": 14,
-   "start": 146.75,
-   "duration": 12.6,
-   "text": "A page written from lack is a description of lack, however pretty its sentences are. So the writing has one job only. It chooses the scene, and it walks you into the state."
+   "text": "Not the celebration. The ordinary moment after.",
+   "start": 80.24,
+   "duration": 4.25
   },
   {
-   "turn": 15,
-   "start": 159.35,
-   "duration": 13.19,
-   "text": "Once you are in the state, put the pen down. Close the recorder. The state does the rest, in its own way, across what Neville called a bridge of incident that you do not get to design."
+   "text": "The signature already on the letter. The keys already in your pocket. Your name already on the schedule.",
+   "start": 84.49,
+   "duration": 8.1
   },
   {
-   "turn": 16,
-   "start": 172.54,
-   "duration": 11.127,
-   "text": "Do it for seven nights. Same page, same note, same end. Not to convince the world. To convince yourself, because self-persuasion is the whole mechanism."
+   "text": "Now write that moment as a journal entry, dated in the future, written in the past tense.",
+   "start": 92.59,
+   "duration": 6.16
   },
   {
-   "turn": 17,
-   "start": 183.666,
-   "duration": 14.116,
-   "text": "Assume the feeling of your wish fulfilled, and observe the route that your attention follows. You begin receiving as soon as you begin asking. And asking, done properly, sounds a great deal like remembering."
+   "text": "Today was my third Monday. The work already feels like mine.",
+   "start": 98.75,
+   "duration": 4.48
   },
   {
-   "turn": 18,
-   "start": 197.782,
-   "duration": 13.821,
-   "text": "If you want help building your scene, the free Imaginal Act quiz is linked below. It walks you through choosing the moment after, and putting it into words that feel like yours. Write it like it already happened."
+   "text": "Keep it plain. Keep it ordinary.",
+   "start": 103.24,
+   "duration": 3.06
   },
   {
-   "turn": 19,
-   "start": 211.604,
-   "duration": 2.916,
-   "text": "Then go and live from the page."
+   "text": "A fulfilled wish is not dramatic to the person living it.",
+   "start": 106.3,
+   "duration": 4.55
+  },
+  {
+   "text": "It is just Tuesday.",
+   "start": 111.15,
+   "duration": 2.12
+  },
+  {
+   "text": "The ordinariness is the evidence that you are writing from the end and not begging toward it.",
+   "start": 113.27,
+   "duration": 6.72
+  },
+  {
+   "text": "Then there is the voice note, and for many people this one lands deeper, because it is your own voice you have to believe.",
+   "start": 119.99,
+   "duration": 7.75
+  },
+  {
+   "text": "Record a short message to yourself, from after.",
+   "start": 127.74,
+   "duration": 3.54
+  },
+  {
+   "text": "Hey, it worked.",
+   "start": 131.58,
+   "duration": 1.73
+  },
+  {
+   "text": "Describe one detail. Thank the version of you who kept going.",
+   "start": 133.31,
+   "duration": 4.53
+  },
+  {
+   "text": "Then play it in the drowsy minutes before sleep, the state Neville called the state akin to sleep, where the guard is down and the assumption sinks in.",
+   "start": 137.83,
+   "duration": 10.82
+  },
+  {
+   "text": "Now the warning, and it matters. Neville said it is not the words that make it effective.",
+   "start": 148.65,
+   "duration": 6.72
+  },
+  {
+   "text": "It is the consciousness of being the thing that makes it effective.",
+   "start": 155.37,
+   "duration": 4.87
+  },
+  {
+   "text": "A page written from lack is a description of lack, however pretty its sentences are.",
+   "start": 160.24,
+   "duration": 5.92
+  },
+  {
+   "text": "So the writing has one job only. It chooses the scene, and it walks you into the state.",
+   "start": 166.46,
+   "duration": 6.81
+  },
+  {
+   "text": "Once you are in the state, put the pen down. Close the recorder.",
+   "start": 173.27,
+   "duration": 4.94
+  },
+  {
+   "text": "The state does the rest, in its own way, across what Neville called a bridge of incident that you do not get to design.",
+   "start": 178.76,
+   "duration": 8.41
+  },
+  {
+   "text": "Do it for seven nights. Same page, same note, same end.",
+   "start": 187.17,
+   "duration": 4.26
+  },
+  {
+   "text": "Not to convince the world.",
+   "start": 191.44,
+   "duration": 2.72
+  },
+  {
+   "text": "To convince yourself, because self-persuasion is the whole mechanism.",
+   "start": 194.46,
+   "duration": 5.1
+  },
+  {
+   "text": "Assume the feeling of your wish fulfilled, and observe the route that your attention follows.",
+   "start": 199.56,
+   "duration": 6.26
+  },
+  {
+   "text": "You begin receiving as soon as you begin asking.",
+   "start": 205.82,
+   "duration": 3.74
+  },
+  {
+   "text": "And asking, done properly, sounds a great deal like remembering.",
+   "start": 209.85,
+   "duration": 5.18
+  },
+  {
+   "text": "If you want help building your scene, the free Imaginal Act quiz is linked below. It walks you through choosing the moment after, and putting it into words that feel like yours.",
+   "start": 215.03,
+   "duration": 11.08
+  },
+  {
+   "text": "Write it like it already happened.",
+   "start": 226.12,
+   "duration": 2.78
+  },
+  {
+   "text": "Then go and live from the page.",
+   "start": 229.2,
+   "duration": 3.36
   }
  ]
 }

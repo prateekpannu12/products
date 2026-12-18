@@ -1,32 +1,61 @@
 {
- "format": "short1",
- "voice": "avocado_v2:MAI_01",
- "speed": 95,
- "total_duration": 43.748,
+ "voice": "MAI_01",
+ "total": 49.15,
  "turns": [
   {
-   "turn": 1,
+   "text": "Write it like it already happened.",
    "start": 0.0,
-   "duration": 12.684,
-   "text": "Write it like it already happened. Not, I want. Not, I hope. Not, someday. Open your journal and date it three months from now. Then write the most ordinary page you can."
+   "duration": 2.54
   },
   {
-   "turn": 2,
-   "start": 12.684,
-   "duration": 10.326,
-   "text": "Today was my first full week in the new role. The commute already feels normal. Notice what you just did. You stopped asking, and started remembering."
+   "text": "Not, I want. Not, I hope. Not, someday.",
+   "start": 2.54,
+   "duration": 4.31
   },
   {
-   "turn": 3,
-   "start": 23.011,
-   "duration": 12.811,
-   "text": "You wrote from the end, in the past tense, the way you would write about anything that was already yours. Neville Goddard called it assuming the feeling of the wish fulfilled. The page does not do the work."
+   "text": "Open your journal and date it three months from now. Then write the most ordinary page you can.",
+   "start": 6.84,
+   "duration": 6.72
   },
   {
-   "turn": 4,
-   "start": 35.822,
-   "duration": 7.926,
-   "text": "The page puts you in the state where the work is already done. Write the page. Then close the book, and live from it."
+   "text": "Today was my first full week in the new role. The commute already feels normal.",
+   "start": 13.56,
+   "duration": 5.64
+  },
+  {
+   "text": "Notice what you just did.",
+   "start": 19.21,
+   "duration": 2.45
+  },
+  {
+   "text": "You stopped asking, and started remembering.",
+   "start": 21.96,
+   "duration": 3.8
+  },
+  {
+   "text": "You wrote from the end, in the past tense, the way you would write about anything that was already yours.",
+   "start": 25.76,
+   "duration": 6.72
+  },
+  {
+   "text": "Neville Goddard called it assuming the feeling of the wish fulfilled.",
+   "start": 32.48,
+   "duration": 4.52
+  },
+  {
+   "text": "The page does not do the work. The page puts you in the state where the work is already done.",
+   "start": 37.0,
+   "duration": 7.01
+  },
+  {
+   "text": "Write the page.",
+   "start": 44.0,
+   "duration": 1.36
+  },
+  {
+   "text": "Then close the book, and live from it.",
+   "start": 45.66,
+   "duration": 3.49
   }
  ]
 }

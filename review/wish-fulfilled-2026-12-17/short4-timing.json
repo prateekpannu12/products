@@ -1,38 +1,61 @@
 {
- "format": "short4",
- "voice": "avocado_v2:MAI_03",
- "speed": 95,
- "total_duration": 45.864,
+ "voice": "MAI_03",
+ "total": 50.25,
  "turns": [
   {
-   "turn": 1,
+   "text": "She rented out her apartment in less than a day, without placing a single ad.",
    "start": 0.0,
-   "duration": 9.274,
-   "text": "She rented out her apartment in less than a day, without placing a single ad. Her story is in Neville Goddard's, The Law and the Promise."
+   "duration": 5.53
   },
   {
-   "turn": 2,
-   "start": 9.274,
-   "duration": 11.042,
-   "text": "The season for summer rentals was over, and she needed a tenant before she could leave for her country home. Neville told her to sleep that night imagining she was already there."
+   "text": "Her story is in Neville Goddard's, The Law and the Promise.",
+   "start": 5.53,
+   "duration": 4.53
   },
   {
-   "turn": 3,
-   "start": 20.316,
-   "duration": 9.653,
-   "text": "Lying in her city bed, she pictured the country house. She smelled the fresh country air. She fell asleep feeling that she was already there."
+   "text": "The season for summer rentals was over, and she needed a tenant before she could leave for her country home.",
+   "start": 10.05,
+   "duration": 6.42
   },
   {
-   "turn": 4,
-   "start": 29.969,
-   "duration": 12.895,
-   "text": "The next day, a tenant appeared who met every requirement, and asked to move in that very day. She did not chase the result. She moved, in imagination, to where the result already was."
+   "text": "Neville told her to sleep that night imagining she was already there.",
+   "start": 16.47,
+   "duration": 4.52
   },
   {
-   "turn": 5,
-   "start": 42.864,
-   "duration": 3.0,
-   "text": "Tonight, sleep from the end."
+   "text": "Lying in her city bed, she pictured the country house.",
+   "start": 20.99,
+   "duration": 4.86
+  },
+  {
+   "text": "She smelled the fresh country air. She fell asleep feeling that she was already there.",
+   "start": 25.85,
+   "duration": 6.3
+  },
+  {
+   "text": "The next day, a tenant appeared who met every requirement,",
+   "start": 32.15,
+   "duration": 4.3
+  },
+  {
+   "text": "and asked to move in that very day.",
+   "start": 36.45,
+   "duration": 3.15
+  },
+  {
+   "text": "She did not chase the result.",
+   "start": 39.6,
+   "duration": 2.71
+  },
+  {
+   "text": "She moved, in imagination, to where the result already was.",
+   "start": 42.6,
+   "duration": 4.81
+  },
+  {
+   "text": "Tonight, sleep from the end.",
+   "start": 47.41,
+   "duration": 2.84
   }
  ]
 }

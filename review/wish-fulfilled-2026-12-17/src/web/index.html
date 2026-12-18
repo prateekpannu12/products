@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Wish Fulfilled — frame renderer</title>
+<script type="importmap">
+{"imports": {"three": "/node_modules/three/build/three.module.js",
+             "three/addons/": "/node_modules/three/examples/jsm/"}}
+</script>
+<link rel="stylesheet" href="/src/web/style.css">
+</head>
+<body>
+<div id="frame">
+  <canvas id="sky"></canvas>
+  <div id="moon"></div>
+  <canvas id="gl"></canvas>
+  <canvas id="snow"></canvas>
+  <header>
+    <div id="label">FOREVER AI <span>/</span> WISH FULFILLED</div>
+    <div id="counter"></div>
+    <div id="bars"></div>
+  </header>
+  <div id="headwrap"><div id="eyebrow"></div><h1 id="head"></h1></div>
+  <section id="card">
+    <div id="kicker"></div>
+    <div id="rule"></div>
+    <ol id="pts"></ol>
+  </section>
+  <div id="source"></div>
+</div>
+<script type="module" src="/src/web/app.js"></script>
+</body>
+</html>
