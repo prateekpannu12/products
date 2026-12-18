@@ -9,6 +9,9 @@ import cabin from '../assets/cabin.glb'
 import pilot from '../assets/pilot.glb'
 import juno from '../assets/juno.glb'
 import settler from '../assets/settler.glb'
+import fisher from '../assets/fisher.glb?inline'
+import keeper from '../assets/keeper.glb?inline'
+import captain from '../assets/captain.glb?inline'
 import outpost from '../assets/outpost.glb'
 import relics from '../assets/relics.glb'
 import type { Planet, World } from '../sim/schema.ts'
@@ -18,6 +21,7 @@ import { cabinScene, type CabinView } from './cabin.ts'
 import { surfaceScene, type SurfaceView } from './surface.ts'
 
 const assets: Record<string, string> = { kestrel, wheel, forge, spire, rock, cabin, pilot, juno, settler, outpost, relics }
+if (!DEMO) Object.assign(assets, { fisher, keeper, captain })
 export type View =
   | { place: 'space' }
   | { place: 'cabin'; cabin: CabinView; planet: Planet | null }
@@ -247,7 +251,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, w: World) {
     return { site, node, body }
   })
   const aboard = cabinScene(models)
-  const ground = surfaceScene(models)
+  const ground = surfaceScene(models, w.people)
   const attitude = new T.Quaternion()
   const offset = new T.Vector3()
   const projection = new T.Vector3()

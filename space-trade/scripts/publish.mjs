@@ -20,7 +20,7 @@ const text = files.filter((name) => /\.(js|css|html)$/.test(name))
 
 // No links to a store, access controls, payment copy or outer-system content.
 // This grep also checks the final minified JavaScript, including library code.
-const forbidden = String.raw`paypal|checkout|stripe\.com|itch\.io|affiliate|payment|buy now|full access|access[ -]?code|licen[cs]e[ -]?key|(^|[^[:alnum:]_])(buy|prices?|usd|eur|gbp)([^[:alnum:]_]|$)|[$£€][0-9]+\.[0-9]{2}|<a[[:space:]]|<form[[:space:]]|Delta Reach|Glass Shoal|Aurora Gate|Heavy hauler|Meridian`
+const forbidden = String.raw`paypal|checkout|stripe\.com|itch\.io|affiliate|payment|buy now|full access|access[ -]?code|licen[cs]e[ -]?key|(^|[^[:alnum:]_])(buy|prices?|usd|eur|gbp)([^[:alnum:]_]|$)|[$£€][0-9]+\.[0-9]{2}|<a[[:space:]]|<form[[:space:]]|Delta Reach|Glass Shoal|Aurora Gate|Heavy hauler|Meridian|Tidewater|Emberfall|Corvin|Ostrander|Sister Aya|lantern veil|Keeper skiff`
 try {
   const hits = execFileSync('grep', ['-Eio', forbidden, ...text], {
     encoding: 'utf8',
@@ -43,6 +43,6 @@ for (const name of assets) await copyFile(join(src, 'assets', name), join(dst, '
 await copyFile(join(src, 'index.html'), join(dst, 'index.html'))
 await copyFile('node_modules/three/LICENSE', join(dst, 'THREE-LICENSE.txt'))
 for (const name of await readdir(join(dst, 'assets'))) {
-  if (owned.test(name) && !assets.includes(name)) await unlink(join(dst, 'assets', name))
+  if ((owned.test(name) || /^(fisher|keeper|captain)-[\w-]{8}\.glb$/.test(name)) && !assets.includes(name)) await unlink(join(dst, 'assets', name))
 }
 console.log(`DEMO · ${size.toLocaleString('en-US')} bytes · ${dst}`)

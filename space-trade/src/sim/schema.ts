@@ -62,6 +62,7 @@ export type Planet = {
   palette: [string, string, string, string]
   color: string
   blurb: string
+  terrain?: 'valley' | 'coast' | 'ember'
   spots: Spot[]
   errand: Errand
 }
@@ -79,7 +80,7 @@ export type Site = {
 }
 // Anything the flight computer can aim at: a port, a planet beacon or a point of interest.
 export type Mark = { id: string; name: string; color: string; position: Vec }
-export type Person = { id: string; name: string; role: string; color: string; idle: string[] }
+export type Person = { id: string; name: string; role: string; color: string; idle: string[]; model?: string }
 export type Choice = { text: string; reply: string; heart?: number; sets?: string[] }
 export type Line = { who: string; text: string; choices?: Choice[] }
 export type Scene = {

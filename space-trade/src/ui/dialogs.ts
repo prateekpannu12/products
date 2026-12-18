@@ -1,6 +1,6 @@
 import { leg } from '../sim/flight.ts'
 import { nextUpgrade, rate } from '../sim/market.ts'
-import { capacity, distance, HZ, local, NEWS_TICKS, speed, station, worth } from '../sim/state.ts'
+import { capacity, distance, HZ, local, marks, NEWS_TICKS, speed, station, worth } from '../sim/state.ts'
 import { button, cr, dist, key, number, progress, square, tag, type Interface } from './common.ts'
 import { icon } from './icons.ts'
 import { ascentBody, holdBody } from './aboard.ts'
@@ -19,8 +19,9 @@ function sector(ui: Interface) {
       ),
     )
     .join('')
-  const xs = system.stations.map((p) => p.position[0]),
-    zs = system.stations.map((p) => p.position[2])
+  const all = marks(w, system.id)
+  const xs = all.map((p) => p.position[0]),
+    zs = all.map((p) => p.position[2])
   const coord = (a: number, b: number[]) =>
     18 + ((a - Math.min(...b)) * 64) / (Math.max(...b) - Math.min(...b))
   const points = system.stations.map((p) => ({
@@ -34,6 +35,28 @@ function sector(ui: Interface) {
         `<div style="--posx:${x}%;--posy:${y}%;--dot:${p.color}" class="node ${target === p.id ? 'aimed' : ''}">${button('port-' + p.id, `<i></i>${p.name}`, 'node-label', s.dock === p.id)}</div>`,
     )
     .join('')
+  const extras = [...w.planets, ...w.sites].filter((p) => p.system === system.id)
+  const beacons = extras
+    .map((p) => {
+      const x = coord(p.position[0], xs),
+        y = coord(p.position[2], zs)
+      const kind = 'kind' in p ? p.kind : 'planet'
+      return `<div style="--posx:${x}%;--posy:${y}%;--dot:${p.color}" class="node beacon-node ${kind} ${target === p.id ? 'aimed' : ''}">${button('port-' + p.id, `<i></i>${p.name}`, 'node-label', !!s.dock || !!s.landed || !!s.warp || system.id !== s.system)}</div>`
+    })
+    .join('')
+  const beaconRows =
+    !s.dock && !s.landed && system.id === s.system
+      ? `<div class="beacon-list">${extras
+          .map((p) =>
+            button(
+              'port-' + p.id,
+              `<div><b>${p.name}</b><em>${dist(distance(s.pos, p.position))}</em></div><span>${'kind' in p ? p.blurb : 'Landing beacon · ' + p.blurb}</span>`,
+              'port' + (target === p.id ? ' on' : ''),
+              !!s.warp,
+            ),
+          )
+          .join('')}</div>`
+      : ''
   const pilot = !s.dock
     ? `<div class="you" style="left:${Math.max(3, Math.min(97, coord(s.pos[0], xs)))}%;top:${Math.max(5, Math.min(95, coord(s.pos[2], zs)))}%;transform:translate(-50%,-50%) rotate(${s.yaw}rad)">${icon('launch', 18)}</div>`
     : ''
@@ -63,8 +86,8 @@ function sector(ui: Interface) {
   return `<div class="sys-buttons">${sysbuttons}</div>
  <div class="map-layout"><div class="map">
  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${points.map((v) => v.x + ',' + v.y).join(' ')}"/></svg>
- ${map}${pilot}</div>
- <div class="port-list">${rows}</div></div>
+ ${map}${beacons}${pilot}</div>
+ <div class="port-list">${rows}${beaconRows}</div></div>
  <p>${s.dock ? 'Choose a departure route. Rates can change during flight.' : 'Select a destination, then use autopilot or steer manually.'} ${w.demo ? 'Demo flights stay in Solis.' : !s.dock ? 'Jump between systems from a dock.' : ''}</p>`
 }
 

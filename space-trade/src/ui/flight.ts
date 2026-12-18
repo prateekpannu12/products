@@ -1,6 +1,6 @@
 import { inRange } from '../sim/flight.ts'
 import { nearby } from '../sim/places.ts'
-import { local, target, distance, HZ, speed, station } from '../sim/state.ts'
+import { local, target, distance, HZ, marks, speed, station } from '../sim/state.ts'
 import { button, dist, hud, key, number, progress, tag, watchBar, type Interface } from './common.ts'
 import { icon } from './icons.ts'
 
@@ -36,9 +36,9 @@ export function flight(ui: Interface) {
     </div>
     <div class="flight-action">
       ${
-        near
+        near && near.id === s.target
           ? `<span class="ready">${near.name} · In range</span>${button('dock', icon('dock') + 'Dock' + key('E'), 'primary')}`
-          : mark
+          : mark && mark.id === s.target
             ? `<span class="ready">${mark.name} · In range</span>${button('dock', icon(verb === 'Land' ? 'globe' : 'scan') + verb + key('E'), 'primary')}`
           : button(
               'auto',
@@ -125,14 +125,28 @@ export function instruments(ui: Interface, project: Target) {
   ctx.moveTo(0, 0)
   ctx.arc(0, 0, 59, -2.2, -0.94)
   ctx.fill()
-  for (const p of local(w, s).stations) {
+  const ports = local(w, s).stations
+  for (const p of marks(w, s.system)) {
     const [dx, , dz] = p.position.map((x, i) => x - s.pos[i])
     const angle = Math.atan2(dx, -dz) - s.yaw
     const t = Math.min(53, Math.max(12, Math.hypot(dx, dz) * 0.012))
     const x = Math.sin(angle) * t,
       y = -Math.cos(angle) * t
     ctx.fillStyle = p.color
-    circle(x, y, 3.5, true)
+    if (ports.some((port) => port.id === p.id)) circle(x, y, 3.5, true)
+    else if (w.planets.some((planet) => planet.id === p.id)) {
+      ctx.strokeStyle = p.color
+      ctx.lineWidth = 1.6
+      circle(x, y, 3.6)
+      ctx.lineWidth = 1
+    } else {
+      ctx.beginPath()
+      ctx.moveTo(x, y - 4)
+      ctx.lineTo(x + 3.2, y)
+      ctx.lineTo(x, y + 4)
+      ctx.lineTo(x - 3.2, y)
+      ctx.fill()
+    }
     if (p.id === s.target) {
       ctx.strokeStyle = p.color
       circle(x, y, 6.5)

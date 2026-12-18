@@ -158,3 +158,81 @@ test('both editions validate their places and the demo keeps outer content out',
   assert.ok(w.planets.every((x) => x.system === 'solis'))
   assert.ok(w.sites.every((x) => x.system === 'solis'))
 })
+
+test('the full story reaches its ending with and without romance, at real places', () => {
+  const full = fullWorld()
+  const ports = full.systems.flatMap((x) => x.stations.map((p) => p.id))
+  const npcs = full.planets.flatMap((p) => p.spots.filter((x) => x.kind === 'npc').map((x) => x.person))
+  for (const sc of full.scenes) {
+    const [kind, rest] = sc.where.split(':')
+    const [who, at] = (rest ?? '').split('@')
+    const ok =
+      kind === 'comms' ||
+      (kind === 'dock' && ports.includes(rest)) ||
+      (kind === 'land' && full.planets.some((p) => p.id === rest)) ||
+      (kind === 'site' && full.sites.some((p) => p.id === rest)) ||
+      (kind === 'talk' && (who === 'juno' || npcs.includes(who)) && (!at || full.planets.some((p) => p.id === at)))
+    assert.ok(ok, 'unreachable place ' + sc.where)
+  }
+  for (const romance of [true, false]) {
+    const s = newGame(full)
+    s.tale.romance = romance
+    for (let guard = 0; guard < 100 && !s.tale.flags.includes('ending'); guard++) {
+      const sc = full.scenes.find((x) => eligible(full, s, x) && !x.romance && x.below === undefined)
+      if (sc) {
+        // Pick the warmest reply, as an attentive player would.
+        for (const line of sc.lines)
+          if (line.choices) choose(s, [...line.choices].sort((a, b) => (b.heart ?? 0) - (a.heart ?? 0))[0])
+        finish(s, sc)
+        const romanceScene = full.scenes.find((x) => eligible(full, s, x) && x.romance)
+        if (romanceScene) {
+          for (const line of romanceScene.lines)
+            if (line.choices) choose(s, [...line.choices].sort((a, b) => (b.heart ?? 0) - (a.heart ?? 0))[0])
+          finish(s, romanceScene)
+        }
+        continue
+      }
+      const next = objective(full, s)!.scene
+      const errand = full.planets.find((p) => next.needs.includes(p.errand.done))
+      if (errand) s.tale.flags.push(errand.errand.done)
+      else if (next.worth) s.credits = full.goal
+      else assert.fail('story stuck before ' + next.id)
+    }
+    assert.ok(s.tale.flags.includes('ending'), 'no ending')
+    if (process.env.DEBUG_STORY) console.log(romance, s.tale.heart, s.tale.seen.join(' '))
+    const coda = sceneAt(full, s, 'talk:juno')
+    if (romance) {
+      assert.ok(s.tale.seen.includes('c3-together'))
+      assert.ok(!s.tale.seen.includes('c3-friends') && !coda)
+      assert.ok(s.tale.heart >= 60)
+    } else {
+      assert.equal(coda?.id, 'c3-friends')
+      assert.equal(s.tale.heart, 0)
+      assert.ok(!s.tale.seen.some((id) => full.scenes.find((x) => x.id === id)!.romance))
+    }
+  }
+})
+
+test('autopilot reaches all seven sites and all three planets from a local port', () => {
+  const full = fullWorld()
+  for (const mark of [...full.planets, ...full.sites]) {
+    const s = newGame(full)
+    s.system = mark.system
+    const port = full.systems.find((sys) => sys.id === mark.system)!.stations[0]
+    s.pos = [...port.position]
+    s.pos[2] += 300
+    s.target = mark.id
+    s.auto = true
+    for (let i = 0; i < HZ * 75 && s.auto; i++) tick(full, s)
+    assert.equal(nearby(full, s)?.id, mark.id)
+    if ('spots' in mark) {
+      assert.ok(land(full, s) && startErrand(full, s))
+      for (const id of mark.errand.parcels) assert.ok(pickUp(full, s, id))
+      assert.equal(finishErrand(full, s), mark.errand.reward)
+    } else {
+      assert.equal(visitSite(full, s)?.site.id, mark.id)
+      assert.ok(s.tale.flags.includes(mark.flag))
+    }
+    assert.ok(restore(full, JSON.stringify(s)))
+  }
+})

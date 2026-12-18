@@ -37,6 +37,25 @@ try {
     await page.waitForTimeout(ms)
     await page.keyboard.up(code)
   }
+  if (process.env.ONLY === 'surfaces') {
+    for (const p of world.planets) {
+      const l = newGame(world)
+      l.system = p.system
+      l.landed = p.id
+      l.target = p.id
+      l.pos = [...p.position]
+      await load(l)
+      await page.waitForSelector('.surface')
+      await page.waitForTimeout(2500)
+      await shoot('surface-' + p.id)
+      await hold('ArrowUp', 2600)
+      await hold('ArrowLeft', 900)
+      await shoot('surface-' + p.id + '-walk')
+    }
+    assert.deepEqual(errors, [])
+    console.log('Surfaces passed', shots.join(', '))
+    process.exit(0)
+  }
   // 1. Fresh pilot: step into the cabin from flight and meet Juno.
   const s = newGame(world)
   await load(s)

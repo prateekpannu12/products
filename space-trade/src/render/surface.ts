@@ -1,5 +1,5 @@
 import * as T from 'three'
-import type { Planet } from '../sim/schema.ts'
+import type { Person, Planet } from '../sim/schema.ts'
 import { scenery, type Walker } from '../sim/walk.ts'
 import { beacon, figure, marker, type Figure } from './figures.ts'
 
@@ -31,11 +31,19 @@ function value(x: number, z: number) {
 }
 const fbm = (x: number, z: number) =>
   value(x, z) * 0.5 + value(x * 2.03, z * 2.03) * 0.25 + value(x * 4.1, z * 4.1) * 0.125
-// Flat where people walk, rising into hills that frame the valley.
-export function heightAt(x: number, z: number) {
+type Terrain = Planet['terrain']
+// Flat where people walk. Valleys rise into hills, coasts fall into the sea,
+// ember worlds climb into tall crags.
+export function heightAt(x: number, z: number, kind: Terrain = 'valley') {
   const r = Math.max(Math.abs(x), Math.abs(z))
   const rise = Math.min(1, Math.max(0, (r - 70) / 60))
-  return (fbm(x * 0.05, z * 0.05) - 0.45) * 0.3 + rise * rise * (10 + 26 * fbm(x * 0.018 + 4, z * 0.018))
+  const ground = (fbm(x * 0.05, z * 0.05) - 0.45) * 0.3
+  if (kind === 'coast') {
+    const fall = Math.min(1, Math.max(0, (r - 66) / 30))
+    return ground + (fbm(x * 0.03, z * 0.03) - 0.5) * 0.5 - fall * 7
+  }
+  const tall = kind === 'ember' ? 1.7 : 1
+  return ground + rise * rise * (10 + 26 * fbm(x * 0.018 + 4, z * 0.018)) * tall
 }
 
 function terrain(p: Planet) {
@@ -52,7 +60,7 @@ function terrain(p: Planet) {
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i),
       z = pos.getZ(i)
-    const h = heightAt(x, z)
+    const h = heightAt(x, z, p.terrain)
     pos.setY(i, h)
     const n = fbm(x * 0.09 + 9, z * 0.09)
     c.copy(low).lerp(high, Math.min(1, Math.max(0, (h - 3) / 22)))
@@ -62,7 +70,7 @@ function terrain(p: Planet) {
     const t = Math.max(0, Math.min(1, (x * dome[0] + z * dome[1]) / (dome[0] ** 2 + dome[1] ** 2)))
     const off = Math.hypot(x - dome[0] * t, z - dome[1] * t)
     if (off < 2.2) c.lerp(path, 0.55 * (1 - off / 2.2))
-    if (h < -0.1) c.lerp(ocean, 0.3)
+    if (h < -0.1) c.lerp(ocean, p.terrain === 'coast' ? Math.min(0.7, -h * 0.4) : 0.3)
     colors.set([c.r, c.g, c.b], i * 3)
   }
   geo.setAttribute('color', new T.BufferAttribute(colors, 3))
@@ -72,6 +80,7 @@ function terrain(p: Planet) {
 
 function skyDome(p: Planet) {
   const sky = new T.Color(p.palette[3])
+  const sunY = p.terrain === 'ember' ? '.12' : '.42'
   return new T.Mesh(
     new T.SphereGeometry(420, 32, 16),
     new T.ShaderMaterial({
@@ -80,13 +89,14 @@ function skyDome(p: Planet) {
       fog: false,
       uniforms: { sky: { value: sky } },
       vertexShader: `varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-      fragmentShader: `uniform vec3 sky; varying vec3 vDir;
+      fragmentShader: /* glsl */ `#define SUNY ${sunY}
+      uniform vec3 sky; varying vec3 vDir;
         void main(){
           float h=max(vDir.y,0.);
           vec3 horizon=mix(sky,vec3(1.,.95,.86),.45);
           vec3 zen=sky*.62;
           vec3 c=mix(horizon,zen,pow(h,.55));
-          vec3 sun=normalize(vec3(-.5,.42,-.75));
+          vec3 sun=normalize(vec3(-.5,SUNY,-.75));
           float d=max(dot(vDir,sun),0.);
           c+=vec3(1.,.86,.62)*(pow(d,180.)*1.6+pow(d,8.)*.18);
           gl_FragColor=vec4(c,1.);
@@ -105,7 +115,7 @@ function meshes(part: T.Object3D) {
   return list
 }
 
-export function surfaceScene(models: Record<string, T.Object3D>) {
+export function surfaceScene(models: Record<string, T.Object3D>, people: Person[]) {
   const camera = new T.PerspectiveCamera(50, 1, 0.2, 900)
   const kit = models.outpost
   const part = (name: string) => kit.getObjectByName(name)!
@@ -117,10 +127,20 @@ export function surfaceScene(models: Record<string, T.Object3D>) {
   function build(p: Planet) {
     const scene = new T.Scene()
     const sky = new T.Color(p.palette[3])
-    scene.fog = new T.Fog(new T.Color(sky).lerp(new T.Color('#fff2dc'), 0.45), 70, 330)
+    const ember = p.terrain === 'ember'
+    scene.fog = new T.Fog(new T.Color(sky).lerp(new T.Color('#fff2dc'), ember ? 0.2 : 0.45), 70, 330)
     scene.add(skyDome(p), terrain(p))
-    const sun = new T.DirectionalLight(0xfff1d6, 2.3)
-    sun.position.set(-50, 60, -70)
+    if (p.terrain === 'coast') {
+      const sea = new T.Mesh(
+        new T.PlaneGeometry(1200, 1200),
+        new T.MeshLambertMaterial({ color: p.palette[0], emissive: new T.Color(p.palette[0]).multiplyScalar(0.18) }),
+      )
+      sea.rotation.x = -Math.PI / 2
+      sea.position.y = -0.6
+      scene.add(sea)
+    }
+    const sun = new T.DirectionalLight(ember ? 0xffc49a : 0xfff1d6, ember ? 1.8 : 2.3)
+    sun.position.set(-50, ember ? 18 : 60, -70)
     scene.add(sun, new T.HemisphereLight(sky.getHex(), 0x5a4a3a, 1.25))
     // Scenery: one instanced mesh per material group of each model.
     const props = scenery(p)
@@ -131,7 +151,7 @@ export function surfaceScene(models: Record<string, T.Object3D>) {
       for (const mesh of meshes(part(model))) {
         const inst = new T.InstancedMesh(mesh.geometry, mesh.material, list.length)
         list.forEach((q, i) => {
-          tmp.position.set(q.x, heightAt(q.x, q.z), q.z)
+          tmp.position.set(q.x, heightAt(q.x, q.z, p.terrain), q.z)
           tmp.rotation.set(0, q.turn, 0)
           tmp.scale.setScalar(q.scale * (model === 'pad' ? 1.3 : 1))
           tmp.updateMatrix()
@@ -171,18 +191,19 @@ export function surfaceScene(models: Record<string, T.Object3D>) {
     // Interactable things.
     const items = new Map<string, T.Object3D>()
     const tips = new Map<string, T.Object3D>()
-    const people = new Map<string, Figure>()
+    const npcs = new Map<string, Figure>()
     const tint = { gather: 0xffc56e, npc: 0x9ee06b, parcel: 0xff964b, ship: 0x6fe7ff, feature: 0 }
     for (const spot of p.spots) {
       if (spot.kind === 'feature') continue
       const [x, z] = spot.at
       if (spot.kind === 'npc') {
-        const f = figure(models.settler, 'settler')
-        people.set(spot.id, f)
+        const kind = people.find((x) => x.id === spot.person)?.model ?? 'settler'
+        const f = figure(models[kind], kind)
+        npcs.set(spot.id, f)
         scene.add(f.root)
       } else if (spot.model) {
         const obj = part(spot.model).clone(true)
-        obj.position.set(x, heightAt(x, z), z)
+        obj.position.set(x, heightAt(x, z, p.terrain), z)
         items.set(spot.id, obj)
         scene.add(obj)
       }
@@ -194,7 +215,7 @@ export function surfaceScene(models: Record<string, T.Object3D>) {
     const me = figure(models.pilot, 'pilot')
     const juno = figure(models.juno, 'juno')
     const ring = marker()
-    const shadows = [me, juno, ...people.values()].map((f) => {
+    const shadows = [me, juno, ...npcs.values()].map((f) => {
       const blob = new T.Mesh(
         new T.CircleGeometry(0.42, 16),
         new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false }),
@@ -204,7 +225,7 @@ export function surfaceScene(models: Record<string, T.Object3D>) {
       return { f, blob }
     })
     scene.add(me.root, juno.root, ring)
-    return { scene, items, tips, people, me, juno, ring, shadows, ship }
+    return { scene, items, tips, npcs, me, juno, ring, shadows, ship }
   }
 
   function frame(v: SurfaceView, time: number, ratio: number) {
@@ -214,9 +235,10 @@ export function surfaceScene(models: Record<string, T.Object3D>) {
       built.set(v.planet.id, b)
     }
     const { me, juno, ring } = b
-    me.set(v.me.x, heightAt(v.me.x, v.me.z), v.me.z, v.me.heading, v.me.speed, v.me.phase, time)
+    const kind = v.planet.terrain
+    me.set(v.me.x, heightAt(v.me.x, v.me.z, kind), v.me.z, v.me.heading, v.me.speed, v.me.phase, time)
     juno.root.visible = !!v.juno
-    if (v.juno) juno.set(v.juno.x, heightAt(v.juno.x, v.juno.z), v.juno.z, v.juno.heading, v.juno.speed, v.juno.phase, time)
+    if (v.juno) juno.set(v.juno.x, heightAt(v.juno.x, v.juno.z, kind), v.juno.z, v.juno.heading, v.juno.speed, v.juno.phase, time)
     for (const spot of v.planet.spots) {
       const item = b.items.get(spot.id),
         tip = b.tips.get(spot.id)
@@ -232,23 +254,23 @@ export function surfaceScene(models: Record<string, T.Object3D>) {
         tip.position.y += (2.1 + (spot.kind === 'npc' ? 0.25 : spot.kind === 'ship' ? 1.3 : 0) + 0.1 * Math.sin(time * 2.2 + spot.at[0]) - tip.position.y) * 0.5
         tip.rotation.y = time * 1.4
       }
-      const person = b.people.get(spot.id)
+      const person = b.npcs.get(spot.id)
       if (person) {
         const face = Math.hypot(v.me.x - spot.at[0], v.me.z - spot.at[1]) < 7
         const heading = face ? Math.atan2(v.me.x - spot.at[0], -(v.me.z - spot.at[1])) : 0.6
-        person.set(spot.at[0], 0, spot.at[1], heading, 0, 0, time)
+        person.set(spot.at[0], heightAt(spot.at[0], spot.at[1], kind), spot.at[1], heading, 0, 0, time)
       }
     }
     for (const { f, blob } of b.shadows) {
       blob.visible = f.root.visible
-      blob.position.set(f.root.position.x, heightAt(f.root.position.x, f.root.position.z) + 0.03, f.root.position.z)
+      blob.position.set(f.root.position.x, heightAt(f.root.position.x, f.root.position.z, kind) + 0.03, f.root.position.z)
     }
     const spot =
       v.spot === 'juno' && v.juno
         ? { at: [v.juno.x, v.juno.z] }
         : v.planet.spots.find((s) => s.id === v.spot)
     ring.visible = !!spot
-    if (spot) ring.position.set(spot.at[0], heightAt(spot.at[0], spot.at[1]) + 0.05, spot.at[1])
+    if (spot) ring.position.set(spot.at[0], heightAt(spot.at[0], spot.at[1], kind) + 0.05, spot.at[1])
     ring.scale.setScalar(1.3 + 0.08 * Math.sin(time * 4))
     // High third-person camera that eases after the player.
     const portrait = ratio < 1

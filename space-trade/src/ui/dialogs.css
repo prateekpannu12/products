@@ -338,3 +338,28 @@ article b {
     font-size: 14px;
   }
 }
+.beacon-node .node-label {
+  font-size: 11px;
+  color: var(--sub);
+}
+.beacon-node i {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 10px var(--dot);
+}
+.beacon-node.planet i {
+  background: none;
+  border: 2px solid var(--dot);
+  width: 14px;
+  height: 14px;
+}
+.beacon-node:not(.planet) i {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.beacon-list {
+  display: contents;
+}
+.beacon-list .port span {
+  font-size: 12px;
+}
