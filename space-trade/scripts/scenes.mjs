@@ -92,7 +92,7 @@ try {
   await load(l)
   await page.waitForSelector('.surface')
   await shoot('surface')
-  await page.keyboard.press('KeyE').catch(() => {})
+  await click('skip')
   await hold('ArrowLeft', 1600)
   await hold('ArrowUp', 1500)
   await shoot('surface-walk')
@@ -115,6 +115,11 @@ try {
   await click('dock')
   await page.waitForTimeout(400)
   await shoot('site-visited')
+  for (const sel of ['.speedo', '.flight-panel']) {
+    const hud = await page.locator(sel).boundingBox()
+    const panel = await page.locator('.talk').boundingBox()
+    assert.ok(panel.y + panel.height <= hud.y, 'Dialogue overlaps ' + sel)
+  }
   assert.deepEqual(errors, [])
   console.log('Scenes passed', shots.join(', '))
 } finally {

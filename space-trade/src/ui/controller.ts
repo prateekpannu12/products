@@ -116,7 +116,7 @@ export function session(w: World, root: HTMLElement) {
   }
   function start(reset: boolean, watch = false) {
     const prev = watch || reset ? null : load()
-    ui.bot = watch ? trader() : null
+    ui.bot = watch ? trader(true) : null
     ui.s = prev ?? newGame(w)
     ui.title = false
     ui.modal = null
@@ -128,6 +128,8 @@ export function session(w: World, root: HTMLElement) {
     ui.spot = null
     if (ui.s.landed) disembark()
     if (ui.s.dock) selectLot(ui)
+    if (ui.s.landed) cue('land:' + ui.s.landed)
+    if (ui.s.dock) cue('dock:' + ui.s.dock)
     save()
   }
   function home() {
@@ -156,12 +158,17 @@ export function session(w: World, root: HTMLElement) {
   function arrive() {
     selectLot(ui)
     sound('dock')
-    cue('dock:' + ui.s.dock)
+    if (!ui.bot && !ui.talk) cue('dock:' + ui.s.dock)
     save()
   }
 
   // ----- Story playback
   function play(sc: Scene) {
+    if (ui.inside && sc.needs.includes('ending')) {
+      ui.me = walker(-0.65, -1.6, 0.24)
+      ui.juno = walker(0.65, -1.6, -0.24)
+      ui.spot = null
+    }
     const first = sc.lines[0]
     ui.talk = { scene: sc.id, line: 0, who: first.who, text: first.text, choosing: !!first.choices, reply: null, at: ui.s.tick }
     if (sc.errand && startErrand(w, ui.s)) say('New errand · ' + errandOf(w, ui.s)!.title)
@@ -186,11 +193,15 @@ export function session(w: World, root: HTMLElement) {
       ui.talk = null
       return
     }
+    const reply = sc.lines[t.line].choices?.find((c) => c.reply === t.reply)
+    if (reply) choose(ui.s, reply)
     t.line++
     t.at = ui.s.tick
     if (t.line >= sc.lines.length) {
       finish(ui.s, sc)
       ui.talk = null
+      if (sc.sets.includes('ending')) cue('talk:juno')
+      else if (ui.s.dock && !ui.bot) cue('dock:' + ui.s.dock)
       victory()
       return
     }
@@ -205,7 +216,7 @@ export function session(w: World, root: HTMLElement) {
       sc = sceneOf()
     const c = t && sc?.lines[t.line].choices?.[i]
     if (!t || !c) return
-    choose(ui.s, c)
+    if (!t.choosing) return
     t.choosing = false
     t.reply = t.text = c.reply
     t.at = ui.s.tick
@@ -280,6 +291,7 @@ export function session(w: World, root: HTMLElement) {
     if (land(w, s)) return arriveSurface()
     const r = visitSite(w, s)
     if (!r) return
+    if (r.wait && cue('site:' + r.site.id)) return
     if (r.wait) return say(`${r.site.name} · come back in ${r.wait} s`)
     const g = r.good ? w.goods.find((x) => x.id === r.good)! : null
     say(
@@ -376,7 +388,7 @@ export function session(w: World, root: HTMLElement) {
   function action(id: string) {
     const s = ui.s
     if (ui.bot && !['home', 'stop', 'audio', 'pause', 'close', 'help', 'news'].includes(id)) return
-    if (ui.talk && !['say', 'skip', 'audio', 'pause', 'close', 'help', 'home', 'reset', 'confirm'].includes(id) && !id.startsWith('choice-'))
+    if (ui.talk && !ui.bot && !['romance', 'say', 'skip', 'audio', 'pause', 'close', 'help', 'home', 'reset', 'confirm'].includes(id) && !id.startsWith('choice-'))
       return
     if (id !== 'audio') sound('tap')
     switch (id) {
@@ -435,10 +447,15 @@ export function session(w: World, root: HTMLElement) {
         const sc = sceneOf()
         if (sc) finish(s, sc)
         ui.talk = null
+        if (s.dock) cue('dock:' + s.dock)
         break
       }
       case 'romance':
         setRomance(s, !s.tale.romance)
+        if (!s.tale.romance && sceneOf()?.romance) {
+          ui.talk = null
+          if (s.tale.flags.includes('ending')) cue('talk:juno')
+        }
         say(s.tale.romance ? "Juno's story is on" : "Juno's story is off · the main story continues")
         break
       case 'hold':
@@ -559,6 +576,10 @@ export function session(w: World, root: HTMLElement) {
     const { s, bot } = ui
     if (ui.title || ui.modal) return false
     const onFoot = ui.inside || !!s.landed
+    if (bot?.stage === 'walk') {
+      const field = planet(w, s.landed)!.spots.find((x) => x.kind === 'gather')!
+      stride = { ...seek(ui.me, ...field.at, 1), run: false }
+    }
     const moved = onFoot ? walk(stride) : false
     const talking = ui.talk?.at
     const docked = s.dock,
@@ -566,7 +587,21 @@ export function session(w: World, root: HTMLElement) {
       warping = !!s.warp,
       reports = s.news[0]?.at,
       stage = bot?.stage
-    if (bot) pilot(w, s, bot)
+    if (bot) {
+      pilot(w, s, bot)
+      if (ui.talk && (s.tick - ui.talk.at >= HZ * 3.5 || stage !== bot.stage)) {
+        if (ui.talk.choosing) pick(0)
+        else proceed()
+      }
+      if (stage !== bot.stage) {
+        if (bot.stage === 'aboard') board()
+        if (bot.stage === 'greeting') cue('talk:juno')
+        if (bot.stage === 'radio') cue('comms')
+        if (bot.stage === 'descent') leave()
+        if (bot.stage === 'valley') arriveSurface()
+        if (stage === 'walk') ui.spot = null
+      }
+    }
     tick(w, s, input)
     if (!docked && s.dock) arrive()
     if (bot && s.dock && stage !== bot.stage && bot.cargo) {

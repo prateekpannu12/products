@@ -1,3 +1,4 @@
+import { pilot, trader } from '../src/sim/trader.ts'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { demoWorld, fullWorld } from '../src/data/world.ts'
@@ -178,7 +179,7 @@ test('the full story reaches its ending with and without romance, at real places
     const s = newGame(full)
     s.tale.romance = romance
     for (let guard = 0; guard < 100 && !s.tale.flags.includes('ending'); guard++) {
-      const sc = full.scenes.find((x) => eligible(full, s, x) && !x.romance && x.below === undefined)
+      const sc = full.scenes.find((x) => eligible(full, s, x) && !x.romance && !x.fallbackFor)
       if (sc) {
         // Pick the warmest reply, as an attentive player would.
         for (const line of sc.lines)
@@ -234,5 +235,45 @@ test('autopilot reaches all seven sites and all three planets from a local port'
       assert.ok(s.tale.flags.includes(mark.flag))
     }
     assert.ok(restore(full, JSON.stringify(s)))
+  }
+})
+
+test('the finale honours a reached goal and gives exactly one coda, including skipped or declined romance', () => {
+  const full = fullWorld()
+  for (const choice of ['accept', 'friends', 'skip', 'off']) {
+    const s = newGame(full)
+    s.tale.flags.push('vaults-found', 'lanterns-lit')
+    s.tale.seen.push('c1-juno')
+    s.tale.heart = 100
+    const scene = sceneAt(full, s, 'talk:juno@emberfall')!
+    if (choice !== 'skip') choose(s, scene.lines[1].choices![Number(choice === 'friends')])
+    finish(s, scene)
+    s.tale.romance = choice !== 'off'
+    assert.equal(sceneAt(full, s, 'comms'), null)
+    s.completed = true
+    finish(s, sceneAt(full, s, 'comms')!)
+    const coda = sceneAt(full, s, 'talk:juno')!
+    assert.equal(coda.id, choice === 'accept' ? 'c3-together' : 'c3-friends')
+    finish(s, coda)
+    s.tale.romance = !s.tale.romance
+    assert.ok(!eligible(full, s, full.scenes.find((x) => x.id === 'c3-together')!))
+    assert.ok(!eligible(full, s, full.scenes.find((x) => x.id === 'c3-friends')!))
+  }
+})
+
+test('the watch itinerary returns from a landing to sustained trade in each edition', () => {
+  for (const world of [w, fullWorld()]) {
+    const s = newGame(world)
+    const bot = trader(true)
+    const stages = new Set()
+    for (let i = 0; i < 600 * HZ; i++) {
+      pilot(world, s, bot)
+      stages.add(bot.stage)
+      if (bot.stage === 'walk') assert.equal(s.landed, world.planets[0].id)
+      tick(world, s)
+    }
+    for (const stage of ['aboard', 'greeting', 'radio', 'valley', 'walk', 'cruise', 'load', 'sell'])
+      assert.ok(stages.has(stage), stage)
+    assert.ok(bot.trades >= 15 && worth(world, s) > world.start)
   }
 })

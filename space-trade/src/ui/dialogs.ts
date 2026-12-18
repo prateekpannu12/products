@@ -1,3 +1,4 @@
+import { objective } from '../sim/story.ts'
 import { leg } from '../sim/flight.ts'
 import { nextUpgrade, rate } from '../sim/market.ts'
 import { capacity, distance, HZ, local, marks, NEWS_TICKS, speed, station, worth } from '../sim/state.ts'
@@ -191,7 +192,7 @@ export function dialog(ui: Interface) {
       break
     case 'win':
       body = `<div class="trophy">${icon('trophy', 46)}<h3>${cr(worth(w, s))}</h3>
-    <p>You reached ${number(w.goal)} cr in net worth after ${s.trips} flights and ${s.sold} tonnes sold.</p></div>
+    <p>You reached ${number(w.goal)} cr in net worth after ${s.trips} flights and ${s.sold} tonnes sold.</p>${!w.demo && objective(w,s) ? '<p>Lantern run · ' + objective(w,s)!.scene.hint + '</p>' : ''}</div>
     ${button('close', 'Keep flying', 'primary')}${button('home', 'Title screen', 'subtle')}`
       break
   }

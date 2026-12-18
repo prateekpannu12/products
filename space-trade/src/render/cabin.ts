@@ -3,7 +3,7 @@ import { cabinSpots } from '../data/cabin.ts'
 import type { Walker } from '../sim/walk.ts'
 import { beacon, figure, marker } from './figures.ts'
 
-export type CabinView = { me: Walker; juno: Walker; spot: string | null }
+export type CabinView = { me: Walker; juno: Walker; spot: string | null; festival: boolean }
 
 // A cutaway of the Kestrel's cabin. The camera looks in from the open stern;
 // space (or the planet outside) is drawn behind it by the main renderer.
@@ -28,7 +28,12 @@ export function cabinScene(models: Record<string, T.Object3D>) {
   }
   // Hologram above the nav table: a slowly turning sector chart.
   const holo = new T.Group()
-  const glass = new T.MeshBasicMaterial({ color: 0x7ff3ff, transparent: true, opacity: 0.55, wireframe: true })
+  const glass = new T.MeshBasicMaterial({
+    color: 0x7ff3ff,
+    transparent: true,
+    opacity: 0.55,
+    wireframe: true,
+  })
   holo.add(new T.Mesh(new T.IcosahedronGeometry(0.34, 1), glass))
   const orbit = new T.Mesh(
     new T.TorusGeometry(0.55, 0.012, 6, 48),
@@ -52,13 +57,18 @@ export function cabinScene(models: Record<string, T.Object3D>) {
   const junoTip = beacon(0x4fd1c1)
   scene.add(junoTip)
   const look = new T.Vector3()
+  const lights = DEMO ? null : procession(scene)
   function frame(v: CabinView, time: number, ratio: number) {
+    lights?.(time, v.festival)
     me.set(v.me.x, 0, v.me.z, v.me.heading, v.me.speed, v.me.phase, time)
     juno.set(v.juno.x, 0, v.juno.z, v.juno.heading, v.juno.speed, v.juno.phase, time)
     holo.rotation.y = time * 0.4
     holo.children[0].rotation.x = time * 0.13
-    const spot = v.spot === 'juno' ? { at: [v.juno.x, v.juno.z] } : cabinSpots.find((s) => s.id === v.spot)
-    ring.visible = !!spot
+    const spot =
+      v.spot === 'juno' ? { at: [v.juno.x, v.juno.z] } : cabinSpots.find((s) => s.id === v.spot)
+    ring.visible = !!spot && !v.festival
+    for (const tip of tips) tip.visible = !v.festival
+    junoTip.visible = !v.festival
     if (spot) ring.position.set(spot.at[0], 0.03, spot.at[1])
     ring.scale.setScalar(1 + 0.06 * Math.sin(time * 4))
     tips.forEach((t, i) => (t.position.y = 2.0 + 0.08 * Math.sin(time * 2 + i)))
@@ -73,7 +83,41 @@ export function cabinScene(models: Record<string, T.Object3D>) {
       cz = v.me.z * 0.5
     camera.position.set(cx, portrait ? 9.5 : 6.9, cz + back)
     look.set(cx, 0.6, cz - (portrait ? 0.6 : 1.4))
+    if (v.festival) {
+      camera.position.set(0, 2.45, portrait ? 5.5 : 3.4)
+      look.set(0, 0.75, -1.85)
+    }
     camera.lookAt(look)
   }
   return { scene, camera, frame }
+}
+
+// A light for each recovered vault, drifting beyond the canopy.
+function procession(scene: T.Scene) {
+  const lanterns = new T.InstancedMesh(new T.OctahedronGeometry(1), new T.MeshBasicMaterial(), 40)
+  const pose = new T.Object3D()
+  const color = new T.Color()
+  for (let i = 0; i < lanterns.count; i++) {
+    lanterns.setColorAt(i, color.setHSL(0.045 + (i % 6) * 0.015, 1, 0.56 + (i % 4) * 0.08))
+  }
+  lanterns.frustumCulled = false
+  scene.add(lanterns)
+  return (time: number, enabled: boolean) => {
+    lanterns.visible = enabled
+    if (!enabled) return
+    for (let i = 0; i < lanterns.count; i++) {
+      const phase = i * 2.4 + time * 0.38
+      const size = 0.07 + (i % 5) * 0.025
+      pose.position.set(
+        10 * Math.sin(i * 7.7) + Math.cos(phase),
+        ((i * 3.75 + time * 0.45) % 8) - 3,
+        -8 - (i % 6),
+      )
+      pose.rotation.y = phase
+      pose.scale.set(size, size * 1.55, size)
+      pose.updateMatrix()
+      lanterns.setMatrixAt(i, pose.matrix)
+    }
+    lanterns.instanceMatrix.needsUpdate = true
+  }
 }

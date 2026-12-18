@@ -2,16 +2,21 @@
 import type { Choice, Scene, World } from './schema.ts'
 import { clamp, worth, type Game } from './state.ts'
 
-export function eligible(w: World, s: Game, sc: Scene) {
+export function eligible(w: World, s: Game, sc: Scene): boolean {
   const t = s.tale
   return (
     !t.seen.includes(sc.id) &&
-    (!sc.romance || t.romance) &&
+    (!sc.romance ||
+      (t.romance &&
+        !t.flags.includes('r-friends') &&
+        (!t.flags.includes('ending') || sc.needs.includes('ending')))) &&
+    (!sc.needs.includes('ending') || (!t.flags.includes('r-crew') && !t.flags.includes('r-together'))) &&
     sc.needs.every((f) => t.flags.includes(f)) &&
     (sc.trips === undefined || s.trips >= sc.trips) &&
-    (sc.worth === undefined || worth(w, s) >= sc.worth * w.goal) &&
+    (sc.worth === undefined || s.completed || worth(w, s) >= sc.worth * w.goal) &&
     (sc.heart === undefined || t.heart >= sc.heart) &&
-    (sc.below === undefined || t.heart < sc.below || !t.romance)
+    (!sc.fallbackFor ||
+      !w.scenes.some((x) => x.id === sc.fallbackFor && !x.fallbackFor && eligible(w, s, x)))
   )
 }
 // The next scene for a place key: talk:juno, talk:juno@verdance, comms, land:verdance, site:x, dock:y.
@@ -23,9 +28,7 @@ export function waiting(w: World, s: Game, prefix: string) {
 }
 // Main-line objective: the first unseen scene with a hint. Side and romance scenes never block it.
 export function objective(w: World, s: Game) {
-  const next = w.scenes.find(
-    (sc) => !!sc.hint && !sc.romance && !s.tale.seen.includes(sc.id),
-  )
+  const next = w.scenes.find((sc) => !!sc.hint && !sc.romance && !s.tale.seen.includes(sc.id))
   return next ? { scene: next, ready: eligible(w, s, next) } : null
 }
 export function chapter(w: World, s: Game) {

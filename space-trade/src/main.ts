@@ -18,7 +18,12 @@ async function boot() {
   function view(): View {
     if (ui.title) return space
     const p = planet(w, ui.s.landed) ?? null
-    const cabin = { me: ui.me, juno: ui.juno, spot: ui.spot }
+    const cabin = {
+      me: ui.me,
+      juno: ui.juno,
+      spot: ui.spot,
+      festival: !!ui.talk && ui.s.tale.flags.includes('ending'),
+    }
     if (ui.inside) return { place: 'cabin', cabin, planet: p }
     if (p) return { place: 'surface', surface: { planet: p, ...cabin, ...surfaceState(p) } }
     return space

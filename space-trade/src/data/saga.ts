@@ -32,7 +32,7 @@ export const outerCast: Person[] = [
     role: 'Courier captain',
     color: '#ff8a65',
     model: 'captain',
-    idle: ['My leg will heal. My pride might not.', 'You fly that Kestrel better than I did at your age.'],
+    idle: ['My leg will heal. My pride might not.', 'I miss the sound of the Wren’s engines.'],
   },
 ]
 
@@ -138,7 +138,7 @@ export const outerSites: Site[] = [
     name: 'Ion current',
     color: '#7fe0ff',
     position: [1400, 1300, -4800],
-    blurb: 'A river of charged dust. Scans pay well at Luma Spire.',
+    blurb: 'A river of charged dust. Scans pay well at Delta Reach.',
     goods: ['cells'],
     reward: 400,
     flag: 'scanned-current',
@@ -314,7 +314,7 @@ export const laterChapters: Scene[] = [
     needs: ['chapter-2'],
     sets: ['nyx'],
     lines: [
-      { who: 'aya', text: 'Kestrel, this is Sister Aya of the lantern keepers. We have been expecting you.' },
+      { who: 'aya', text: 'Captain, this is Sister Aya of the lantern keepers. We have been expecting you.' },
       { who: 'aya', text: 'Ines Calder is with us on Emberfall. Injured, safe, and very cross. Come down.' },
     ],
   },
@@ -373,9 +373,9 @@ export const laterChapters: Scene[] = [
       { who: 'juno', text: 'Can I say something before I lose my nerve?' },
       {
         who: 'juno',
-        text: 'Somewhere between Verdance and here, the Kestrel stopped being a job and started being home. And that is mostly because of you.',
+        text: 'Somewhere between Verdance and here, this ship stopped being a job and started being home. And that is mostly because of you.',
         choices: [
-          { text: 'It is home because you are in it.', reply: 'Okay. Okay. Good. I was hoping you would say something like that.', heart: 20 },
+          { text: 'It is home because you are in it.', reply: 'Okay. Okay. Good. I was hoping you would say something like that.', heart: 20, sets: ['r-partners'] },
           { text: 'You are my best friend, Juno.', reply: 'Best friend. I can work with that. I really can.', heart: -30, sets: ['r-friends'] },
         ],
       },
@@ -405,8 +405,8 @@ export const laterChapters: Scene[] = [
     sets: ['ending'],
     lines: [
       { who: 'odile', text: 'You did it, captain. The vaults are found, and your stake can fund this solstice’s lantern run.' },
-      { who: 'ines-here', text: 'Forty vaults, nine ports, one stubborn Kestrel. The colonies will plant this spring because of you.' },
-      { who: 'odile', text: 'Haven Port will name the lead lantern after your ship. Fly safe. And come home for the festival.' },
+      { who: 'ines-here', text: 'Forty vaults, nine ports, one stubborn crew. The colonies will plant this spring because of you.' },
+      { who: 'odile', text: 'The first lantern is rising over Haven. Mara just called. Her children have already picked out their rows in the greenhouse.' },
     ],
   },
   {
@@ -414,7 +414,7 @@ export const laterChapters: Scene[] = [
     chapter: 3,
     where: 'talk:juno',
     hint: '',
-    needs: ['ending', 'r-lanterns'],
+    needs: ['ending', 'r-partners'],
     romance: true,
     heart: 60,
     sets: ['r-together'],
@@ -437,11 +437,11 @@ export const laterChapters: Scene[] = [
     where: 'talk:juno',
     hint: '',
     needs: ['ending'],
-    below: 60,
+    fallbackFor: 'c3-together',
     sets: ['r-crew'],
     lines: [
       { who: 'juno', text: 'Ines wants me back on the Wren once she is patched. Said I have earned a captain’s chair.' },
-      { who: 'juno', text: 'But I think I will stay a while, if the Kestrel will have me. Best crew I ever flew with.' },
+      { who: 'juno', text: 'But I think I will stay a while, if you’ll have me. Best crew I ever flew with.' },
     ],
   },
 ]

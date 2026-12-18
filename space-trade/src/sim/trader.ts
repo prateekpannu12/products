@@ -1,3 +1,4 @@
+import { land, liftoff } from './places.ts'
 import { dock, leg, launch } from './flight.ts'
 import { lot, maxLoad, maxSell, nextUpgrade, rate, refill, relief, trade, upgrade } from './market.ts'
 import { capacity, cargo, HZ, LIMIT, ports, type Game } from './state.ts'
@@ -59,16 +60,31 @@ export function best(w: World, s: Game, goods = w.goods) {
 }
 export type Bot = {
   due: number
-  stage: 'start' | 'sell' | 'choose' | 'fit' | 'load' | 'leave' | 'cruise'
+  stage:
+    | 'depart'
+    | 'approach'
+    | 'aboard'
+    | 'greeting'
+    | 'radio'
+    | 'descent'
+    | 'valley'
+    | 'walk'
+    | 'start'
+    | 'sell'
+    | 'choose'
+    | 'fit'
+    | 'load'
+    | 'leave'
+    | 'cruise'
   cargo: string
   to: string
   message: string
   trades: number
 }
-export function trader(): Bot {
+export function trader(intro = false): Bot {
   return {
-    due: HZ * 2,
-    stage: 'start',
+    due: intro ? 0 : HZ * 2,
+    stage: intro ? 'depart' : 'start',
     cargo: '',
     to: '',
     message: 'Approaching port',
@@ -83,6 +99,10 @@ export function pilot(w: World, s: Game, b: Bot) {
     b.due = s.tick + Math.round(seconds * HZ)
     b.message = msg
   }
+  if (
+    ['depart', 'approach', 'aboard', 'greeting', 'radio', 'descent', 'valley', 'walk'].includes(b.stage)
+  )
+    return tour(w, s, b)
   if (!s.dock) {
     s.auto = true
     if (b.stage === 'start') dock(w, s)
@@ -151,4 +171,36 @@ export function pilot(w: World, s: Game, b: Bot) {
   }
   if (launch(w, s, b.to)) wait('cruise', 0, 'Autopilot engaged')
   else wait('choose', 1, 'Recalculating route')
+}
+
+// Watch opens with a short voyage. The balancing pilot can run the same
+// itinerary without a renderer. Presentation follows the stages in the UI.
+function tour(w: World, s: Game, b: Bot) {
+  const p = w.planets[0]
+  const next = (stage: Bot['stage'], seconds: number, message: string) => {
+    b.stage = stage
+    b.message = message
+    b.due = s.tick + seconds * HZ
+  }
+  switch (b.stage) {
+    case 'depart':
+      s.target = p.id
+      s.auto = true
+      return next('approach', 4, 'Course set for ' + p.name)
+    case 'approach':
+      return next('aboard', 3, 'Checking in with the crew')
+    case 'aboard':
+      return next('greeting', 11, 'A message from Haven Port')
+    case 'greeting':
+      return next('radio', 19, 'The missing courier')
+    case 'radio':
+      return next('descent', 3, 'Approaching the landing beacon')
+    case 'descent':
+      if (land(w, s)) next('valley', 8, 'Touchdown on ' + p.name)
+      return
+    case 'valley':
+      return next('walk', 7, 'Exploring the settlement')
+    case 'walk':
+      if (liftoff(w, s, w.systems[0].stations[0].id)) next('cruise', 0, 'Returning to orbit')
+  }
 }

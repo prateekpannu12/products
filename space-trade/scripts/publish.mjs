@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 const src = 'build/demo'
 const dst = '../docs/space-trade'
 const markup = await readFile(join(src, 'index.html'), 'utf8')
-assert.match(markup, /src="\/products\/space-trade\//)
+assert.match(markup, /src="\.\/assets\//)
 const assets = await readdir(join(src, 'assets'))
 const owned =
   /^(?:index|kestrel|wheel|forge|spire|rock|bands|dust|cabin|pilot|juno|settler|outpost|relics)-[\w-]{8}\.(?:js|css|glb|webp)$/
@@ -15,6 +15,7 @@ assert.ok(
   assets.every((name) => owned.test(name)),
   'Unexpected files in the demo',
 )
+assert.ok(!assets.some((name) => /^(fisher|captain|keeper|meridian|atlas)-/.test(name)))
 const files = [join(src, 'index.html'), ...assets.map((name) => join(src, 'assets', name))]
 const text = files.filter((name) => /\.(js|css|html)$/.test(name))
 

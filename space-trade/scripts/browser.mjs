@@ -23,6 +23,8 @@ export const start = () =>
   })
 export const demoURL = 'http://localhost:5173/products/space-trade/'
 export const liveURL = 'https://prateekpannu12.github.io/products/space-trade/'
+const redirectURL = 'https://foreverai-products.pages.dev/space-trade/'
+const publicGame = (url) => url.startsWith(liveURL) || url.startsWith(redirectURL)
 export const out = resolve(process.env.EVIDENCE || 'build/screens')
 export async function capture(page, name) {
   await mkdir(out, { recursive: true })
@@ -33,7 +35,7 @@ export async function capture(page, name) {
 // Fetch only Pages URLs, retaining response status and headers. Nothing reads a
 // local build here. A fresh process on retry keeps error bodies out of binaries.
 async function fetchLive(url) {
-  assert.ok(url.startsWith(liveURL))
+  assert.ok(publicGame(url))
   const marker = '\n--driftline-curl--'
   for (let attempt = 0; ; attempt++) {
     try {
@@ -118,14 +120,14 @@ export async function open(browser, url = demoURL, width = 1440, height = 900, t
   page.on('response', (res) => {
     const { pathname, protocol } = new URL(res.url())
     if (protocol.startsWith('http')) {
-      const key = pathname.replace(/^\/products\/space-trade\//, '') || 'index.html'
-      responses.set(key, res)
+      const key = pathname.replace(/^\/(?:products\/)?space-trade\//, '') || 'index.html'
+      if (res.status() < 300 || res.status() >= 400) responses.set(key, res)
     }
     if (res.status() >= 400) errors.push([res.url(), res.status()])
   })
   const curl = process.env.CURL_TRANSPORT === '1' && url.startsWith(liveURL)
   if (curl) {
-    await page.route(liveURL + '**', async (route) => {
+    await page.route((url) => publicGame(url.href), async (route) => {
       try {
         await route.fulfill(await fetchLive(route.request().url()))
       } catch (error) {

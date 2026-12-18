@@ -2,7 +2,7 @@
 import { cabinSpots } from '../data/cabin.ts'
 import { ascent, errandOf, ready } from '../sim/places.ts'
 import { capacity, cargo, local, planet, station, target, type Game } from '../sim/state.ts'
-import { chapter, objective } from '../sim/story.ts'
+import { chapter, objective, sceneAt } from '../sim/story.ts'
 import type { World } from '../sim/schema.ts'
 import { button, hud, key, number, tag, watchBar, type Interface } from './common.ts'
 import { icon } from './icons.ts'
@@ -35,14 +35,16 @@ export function prompt(ui: Interface) {
 
 function objectiveCard(ui: Interface) {
   const { w, s } = ui
+  if (ui.talk && s.tale.flags.includes('ending'))
+    return '<div class="objective">' + tag('Solstice') + '<p>Forty vaults · Nine ports</p></div>'
   const next = objective(w, s)
   const ch = chapter(w, s)
   const text = next
     ? next.scene.hint
     : w.demo
       ? 'Chapter one complete. Keep trading toward your goal.'
-      : 'The lantern story is complete. Fly on, captain.'
-  return `<div class="objective">${tag(next ? 'Chapter ' + ch : 'Story')}<p>${text}</p></div>`
+      : sceneAt(w, s, 'talk:juno') ? 'Join Juno at the windscreen.' : 'The lantern story is complete. Fly on, captain.'
+  return `<div class="objective">${tag(next ? 'Chapter ' + ch : 'Story')}<p>${text}</p>${!ui.inside && s.landed && sceneAt(w,s,'talk:juno@'+s.landed) ? '<p>Juno would like a word before lift-off.</p>' : ''}</div>`
 }
 
 export function heartMeter(ui: Interface) {
@@ -59,6 +61,7 @@ function errandCard(ui: Interface) {
 }
 
 function footBar(ui: Interface, exit: string) {
+  if (ui.bot) return ''
   const p = prompt(ui)
   const use = p
     ? button('use', `<span>${p.verb} <b>${p.name}</b></span>${key('E')}`, 'primary use')
@@ -100,7 +103,7 @@ export function talkPanel(ui: Interface) {
   const scene = t.scene ? w.scenes.find((sc) => sc.id === t.scene) : null
   const line = scene?.lines[t.line]
   const choices =
-    t.choosing && line?.choices
+    !ui.bot && t.choosing && line?.choices
       ? `<div class="choices-list">${line.choices.map((c, i) => button('choice-' + i, `${key(String(i + 1))}<span>${c.text}</span>${c.heart && s.tale.romance ? icon('heart', 14) : ''}`, 'choice')).join('')}</div>`
       : ''
   const romance = scene?.romance
@@ -110,7 +113,7 @@ export function talkPanel(ui: Interface) {
     <div class="talk-head"><strong>${name}</strong>${person ? `<span>${person.role}</span>` : ''}${romance ? `<em>${icon('heart', 13)} Juno's story</em>` : ''}</div>
     <p>${t.text}</p>
     ${choices}
-    <div class="talk-buttons">${t.choosing ? '' : button('say', 'Continue' + key('Space'), 'compact on')}${scene && !ui.bot ? button('skip', 'Skip scene', 'compact subtle') : ''}</div>
+    <div class="talk-buttons">${ui.bot || t.choosing ? '' : button('say', 'Continue' + key('Space'), 'compact on')}${scene && !ui.bot ? button('skip', 'Skip scene', 'compact subtle') : ''}</div>
    </div>
   </section>`
 }

@@ -93,9 +93,9 @@ export type Scene = {
   trips?: number
   worth?: number
   romance?: boolean
-  // Affection gates for the romance payoff: at least `heart`, or below `below`.
+  // A fallback is available when the preferred ending is unavailable.
   heart?: number
-  below?: number
+  fallbackFor?: string
   // Starting this scene hands the player the landed planet's errand.
   errand?: boolean
   sets: string[]

@@ -15,7 +15,7 @@ export function controls(ui: Interface, action: (id: string) => void) {
     x = y = 0
   }
   function active() {
-    return !ui.title && !ui.modal && !ui.bot && !ui.s.dock && !ui.inside && !ui.s.landed
+    return !ui.title && !ui.modal && !ui.bot && !ui.talk && !ui.s.dock && !ui.inside && !ui.s.landed
   }
   function walking() {
     return !ui.title && !ui.modal && !ui.bot && !ui.talk && (ui.inside || !!ui.s.landed)

@@ -18,7 +18,7 @@ const world = url.startsWith('file:') ? fullWorld() : demoWorld()
 const key = 'driftline.v1.' + (world.demo ? 'demo' : 'full')
 const expected = []
 const s = newGame(world),
-  b = trader()
+  b = trader(true)
 while ((expected.at(-1)?.at ?? 0) < seconds + 60) {
   assert.ok(s.tick < (seconds + 150) * HZ, 'No reference sale')
   const before = b.trades
@@ -55,7 +55,17 @@ try {
   const before = await save()
   assert.ok(before)
   const report = await page.evaluateHandle(() => {
-    const data = { receipts: [], loads: 0, departures: 0, failures: [], started: 0, message: '' }
+    const data = {
+      cabin: false,
+      story: false,
+      surface: false,
+      receipts: [],
+      loads: 0,
+      departures: 0,
+      failures: [],
+      started: 0,
+      message: '',
+    }
     const num = (sel) => Number.parseInt(document.querySelector(sel).textContent.replaceAll(',', ''), 10)
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) data.failures.push('hidden tab')
@@ -65,6 +75,9 @@ try {
       .addEventListener('webglcontextlost', () => data.failures.push('lost WebGL'))
     let last = ''
     new MutationObserver(() => {
+      data.cabin ||= !!document.querySelector('.aboard')
+      data.story ||= !!document.querySelector('.talk')
+      data.surface ||= !!document.querySelector('.surface')
       const msg = document.querySelector('.watch-bar span')?.textContent
       if (!msg || msg === last) return
       if (!data.started) data.started = performance.now()
@@ -90,6 +103,7 @@ try {
     previous = 0,
     nextReport = 60
   const ports = new Set()
+  const shots = new Set()
   for (;;) {
     await delay(3000)
     const sample = await report.evaluate((d) => ({
@@ -107,7 +121,7 @@ try {
         reference,
         'Receipt differs at sale ' + (current + 1) + ' · ' + JSON.stringify({ sale, reference }),
       )
-      longest = Math.max(longest, at - previous)
+      if (current) longest = Math.max(longest, at - previous)
       previous = at
       ports.add(sale.port)
       console.log(
@@ -121,7 +135,10 @@ try {
         'cr worth',
       )
     }
-    assert.ok(Math.max(longest, sample.elapsed - previous) < 60, 'Stuck · ' + sample.message)
+    assert.ok(
+      Math.max(longest, sample.elapsed - previous) < (current ? 60 : 150),
+      'Stuck · ' + sample.message,
+    )
     if (sample.elapsed >= nextReport) {
       console.log(
         'Elapsed',
@@ -136,11 +153,17 @@ try {
       )
       nextReport += 60
     }
-    if (process.env.SNAPSHOTS && sample.elapsed > 10 && nextReport === 60 && !current) {
-      await capture(page, process.env.SNAPSHOTS + '-watch-flight')
-      nextReport = 61
+    if (process.env.SNAPSHOTS) {
+      const scene = await page.evaluate(() =>
+        ['talk', 'surface', 'flight', 'market'].find((id) => document.querySelector('.' + id)),
+      )
+      if (scene && !shots.has(scene)) {
+        await capture(page, process.env.SNAPSHOTS + '-watch-' + scene)
+        shots.add(scene)
+      }
     }
     if (sample.elapsed >= seconds && (expected[current - 1]?.at ?? 0) >= seconds) {
+      assert.ok(sample.cabin && sample.story && sample.surface)
       assert.ok(sample.departures >= current && sample.loads >= current)
       if (seconds >= 600) {
         assert.ok(ports.size >= 3)
@@ -152,6 +175,7 @@ try {
         JSON.stringify({
           elapsed: sample.elapsed,
           simSeconds: expected[current - 1].at,
+          intro: [sample.cabin, sample.story, sample.surface],
           sales: current,
           ports: [...ports],
           longestGap: longest,
