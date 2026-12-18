@@ -71,7 +71,7 @@ header { position: absolute; }
 .h header { left: 96px; right: 96px; top: 56px; }
 .h #label { font-size: 26px; }
 .h #counter { font-size: 30px; top: -2px; }
-.h #bars { top: 54px; gap: 8px; }
+.h #bars { top: 54px; gap: 5px; }
 .h #bars i { height: 7px; }
 .h #headwrap { left: 96px; width: 820px; top: 170px; }
 .h #eyebrow { font-size: 24px; margin-bottom: 14px; }

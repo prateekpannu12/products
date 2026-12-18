@@ -30,7 +30,8 @@ def finish(c,r=0,rot=(0,0,0),smooth=False):
  o=bpy.context.object
  o.data.materials.append(mat(c))
  if r:
-  o.data.use_auto_smooth=True;o.data.auto_smooth_angle=rad(35)
+  if hasattr(o.data,'use_auto_smooth'):o.data.use_auto_smooth=True;o.data.auto_smooth_angle=rad(35)  # Blender 4.0
+  else:B.object.shade_smooth_by_angle(angle=rad(35))  # Blender 4.1+ (auto smooth removed)
   m=o.modifiers.new('Roundovers','BEVEL');m.width=r;m.segments=4;m.harden_normals=True
   o.modifiers.new('Normals','WEIGHTED_NORMAL')
  if smooth:
@@ -163,7 +164,7 @@ def build():
  B.object.select_all(action='SELECT');B.object.delete()
  parts={'desk':plinth,'snowbase':lambda:plinth(True),'lamp':lamp,'mug':mug,'journal':journal,'pen':pen,'book':book,
         'law':lambda:book('The Law and\nthe Promise','wine'),'letter':letter}
- for name in ['Week 1','Monday','Tuesday','7 nights','Dec 27','Friday','Spring','Thursday','Saturday','June','March']:
+ for name in ['Week 1','Monday','Tuesday','7 nights','Dec 27','Friday','Spring','Thursday','Saturday','June','March','November']:
   parts[name.replace(' ','')]=lambda n=name:calendar(n)
  from stories import add_parts
  add_parts(parts,globals())

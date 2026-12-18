@@ -182,13 +182,13 @@ def add_parts(parts, g):
         # Offer card: the free Imaginal Act quiz, tied with a ribbon.
         box('cream', 0, 0, .04, 3.0, 2.0, .08, .06)
         box('night', 0, .62, .085, 2.84, .62, .01, .02)
-        typeface('gold', 'IMAGINAL ACT', 0, .62, .095, 2.3, .28, False, 'SerifDisplay-Bold')
-        typeface('night', 'FREE QUIZ', 0, .02, .09, 1.7, .34, False, 'SansDisplay-Bold')
-        typeface('wine', 'choose your scene', 0, -.42, .09, 1.6, .17, False, 'SerifDisplay-Italic')
-        box('coral', -1.05, 0, .1, .18, 2.04, .04, .01)
-        ring('coral', -1.25, -.68, .14, .18, .05, (0, 0, 30))
-        ring('coral', -.85, -.68, .14, .18, .05, (0, 0, -30))
-        ball('wine', -1.05, -.68, .16, .08)
+        typeface('gold', 'IMAGINAL ACT', .14, .62, .095, 2.05, .26, False, 'SerifDisplay-Bold')
+        typeface('night', 'FREE QUIZ', .14, .02, .09, 1.6, .34, False, 'SansDisplay-Bold')
+        typeface('wine', 'choose your scene', .14, -.42, .09, 1.5, .17, False, 'SerifDisplay-Italic')
+        box('coral', -1.3, 0, .1, .16, 2.04, .04, .01)      # ribbon clear of the lettering
+        ring('coral', -1.48, -.68, .14, .16, .045, (0, 0, 30))
+        ring('coral', -1.12, -.68, .14, .16, .045, (0, 0, -30))
+        ball('wine', -1.3, -.68, .16, .075)
         for k in range(3):
             disk('gold', .3 + k * .45, -.75, .09, .12, .02, 0)
 
@@ -233,7 +233,25 @@ def add_parts(parts, g):
         ring('gold', -.2, 0, 1.2, .2, .05, (90, 0, 25))
         ring('gold', .2, 0, 1.2, .2, .05, (90, 0, -25))
 
+    def keys():
+        # House keys on a brass ring, lying flat: "the keys already in your pocket".
+        ring('brass', 0, 0, .04, .42, .035)
+        for k, (ang, col) in enumerate([(-25, 'brass'), (35, 'stone')]):
+            a = ang * pi / 180
+            cx, cy = sin(a) * .42, -cos(a) * .42
+            dx, dy = sin(a), -cos(a)
+            disk(col, cx + dx * .28, cy + dy * .28, .04, .26, .06, .01)         # bow
+            disk('night', cx + dx * .28, cy + dy * .28, .072, .07, .02, 0)      # bow hole
+            rod(col, (cx + dx * .5, cy + dy * .5, .04), (cx + dx * 1.55, cy + dy * 1.55, .04), .07)  # shank
+            for j in range(3):
+                t = 1.0 + j * .18
+                px, py = cx + dx * t, cy + dy * t
+                box(col, px + dy * .12, py - dx * .12, .04, .12, .12, .07, .01, rot=(0, 0, ang))  # bit teeth
+        box('wine', .1, .62, .03, .55, .32, .05, .04, rot=(0, 0, 12))           # leather tag
+        ring('brass', .1, .45, .04, .06, .015)
+
     new = {
+        'keys': keys,
         'phone': phone, 'stand': stand, 'vinyl': vinyl, 'album': album, 'shelf': shelf,
         'counter': counter, 'fb': person('blue', 'cream'), 'salesman': person('wine', 'cream'),
         'woman': person('plum', 'cream'), 'cottage': cottage, 'apartment': apartment,

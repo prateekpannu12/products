@@ -5,6 +5,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(os.path.join(root, 'src/data'), exist_ok=True)
 for piece in ['short1', 'short2', 'short3', 'short4', 'long1', 'long2']:
     timing = json.load(open(os.path.join(root, piece + '-timing.json')))
+    for k, t in enumerate(timing['turns']): t['turn'] = k + 1
     words = []
     lines = open(os.path.join(root, '.build', piece + '.words')).read().strip().split('\n')
     for ln, turn in zip(lines, timing['turns']):
@@ -25,4 +26,4 @@ for piece in ['short1', 'short2', 'short3', 'short4', 'long1', 'long2']:
     out = {'piece': piece, 'audio_duration': dur, 'turns': timing['turns'], 'words': words,
            'env': [round(float(v), 3) for v in env]}
     json.dump(out, open(os.path.join(root, 'src/data', piece + '.json'), 'w'))
-    print(piece, 'audio', dur, 'timing', timing['total_duration'], 'words', len(words))
+    print(piece, 'audio', dur, 'timing', timing['total'], 'words', len(words))

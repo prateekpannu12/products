@@ -9,7 +9,8 @@ for f in sorted(glob.glob('*-timing.json'),reverse=True):
  n=f.split('-')[0]
  a=subprocess.check_output(['ffmpeg','-loglevel','error','-i',n+'-narration.mp3','-f','s16le','-ar','16000','-'])
  with open('.build/'+n+'.words','w') as out:
-  for t in json.load(open(f))['turns']:
+  for k,t in enumerate(json.load(open(f))['turns']):
+   t['turn']=k+1
    s=t['start']
    words=re.findall("[a-z']+",t['text'].lower().replace("'s","").replace('RCA','R C A'))
    unknown=[w for w in words if not d.lookup_word(w)]

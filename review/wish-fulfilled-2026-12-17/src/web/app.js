@@ -23,11 +23,18 @@ function cue(turnIdx, phrase) {
   const ws = data.words.filter(w => w[0] === turn.turn), p = norm(phrase);
   for (let i = 0; i < ws.length; i++)
     if (p.every((x, k) => ws[i + k] && ws[i + k][1] === x)) return ws[i][2];
+  // fallback: proportional position of the phrase among the turn's script words
+  const tw = norm(turn.text);
+  for (let i = 0; i < tw.length; i++)
+    if (p.every((x, k) => tw[i + k] === x)) { console.log(`cue fallback: turn ${turn.turn} "${phrase}"`); return turn.start + turn.duration * i / tw.length; }
   throw new Error(`cue not found: turn ${turn.turn} "${phrase}"`);
 }
 // resolve every cue up-front so a bad cue fails the build, not a frame
 scenes.forEach((s, i) => {
   const t = data.turns[i];
+  // scenes share spec objects (MOOD, DONE1, PEN_WRITE...): clone so per-scene cue times don't clobber each other
+  s.props = (s.props || []).map(p => ({ ...p })); s.bubbles = (s.bubbles || []).map(b => ({ ...b }));
+  if (s.write) s.write = { ...s.write }; if (s.phone) s.phone = { ...s.phone }; if (s.lights) s.lights = { ...s.lights };
   s.start = t.start; s.end = t.start + t.duration;
   s.pts = (s.points || []).map(([text, c]) => ({ text, t: cue(i, c) }));
   for (const p of s.props || []) { p.t = p.at === undefined ? s.start : cue(i, p.at); p.tOut = p.out === undefined ? Infinity : cue(i, p.out); }
@@ -207,11 +214,11 @@ function drawWriter(wr, t) {
   wr.tex.needsUpdate = true; if (t < spec.t0) return;
   g.font = '64px Hand'; g.fillText(spec.date || '', 30, 80);
   g.fillRect(30, 100, g.measureText(spec.date || '').width, 4);
-  g.font = '70px Hand';
+  g.font = '80px Hand';
   const lines = wrap(g, spec.text, c.width - 60);
   let n = Math.floor(spec.text.length * k), y = 190, last = [30, 190];
   for (const ln of lines) {
-    if (n <= 0) break; const part = ln.slice(0, n); g.fillText(part, 30, y); last = [30 + g.measureText(part).width, y]; n -= ln.length + 1; y += 96;
+    if (n <= 0) break; const part = ln.slice(0, n); g.fillText(part, 30, y); last = [30 + g.measureText(part).width, y]; n -= ln.length + 1; y += 106;
   }
   wr.tex.needsUpdate = true;
   if (wr.pen) { // nib follows the last written letter (canvas px -> journal-local -> stage)
@@ -237,6 +244,16 @@ function drawPhone(ph, t) {
     const a = env(t - (N - 1 - i) * .06); const bh = 12 + a * 260;
     g.fillStyle = i === N - 1 ? '#ffb65c' : `rgba(255,${180 + i * 2},${92 + i * 3},${.35 + i / N * .65})`;
     g.fillRect(30 + i * 13.2, 600 - bh / 2, 8, bh);
+  }
+  if (spec.mode === 'idle') { // lock screen: clock, date, one notification
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fff3df'; g.font = '700 150px UI'; g.fillText('9:41', w / 2, 330);
+    g.fillStyle = '#bcd3ff'; g.font = '700 38px UI'; g.fillText('Thursday, December 17', w / 2, 170);
+    g.fillStyle = 'rgba(188,211,255,.18)'; g.beginPath(); g.roundRect(40, 520, w - 80, 170, 34); g.fill();
+    g.fillStyle = '#e0414f'; g.beginPath(); g.arc(110, 605, 38, 0, 7); g.fill();
+    g.fillStyle = '#fff3df'; g.textAlign = 'left'; g.font = '700 34px UI'; g.fillText('Voice Memos', 170, 590);
+    g.fillStyle = '#bcd3ff'; g.font = '30px UI'; g.fillText('Tap to record', 170, 640);
+    g.textAlign = 'left'; ph.tex.needsUpdate = true; return;
   }
   if (spec.mode === 'play') {
     const u = Math.min(1, (t - spec.t0) / spec.len);
@@ -275,7 +292,7 @@ window.renderAt = function (t) {
   // drift are applied to the stage canvas as a compositor transform.
   const c = Object.assign({ az: 0, el: 24, d: 1, tx: 0, ty: 1, tz: 0, drift: 5, push: .05 }, s.cam || {});
   const az = c.az * Math.PI / 180, el = c.el * Math.PI / 180;
-  const D = (V ? 27 : 18.5) * c.d * (1 - c.push * .5);
+  const D = (V ? 27 : 17) * c.d * (1 - c.push * .5);
   camera.position.set(c.tx + D * Math.cos(el) * Math.sin(az), c.ty + D * Math.sin(el), c.tz + D * Math.cos(el) * Math.cos(az));
   camera.lookAt(c.tx, c.ty, c.tz);
   canvas.style.transform = `translateX(${(-c.drift * 4 * (u - .5)).toFixed(2)}px) scale(${(1 + c.push * (u - .5)).toFixed(5)})`;

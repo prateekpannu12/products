@@ -73,6 +73,20 @@ if (arg('--stills')) {
     }
   }
   console.log(JSON.stringify({ table, problems: report }, null, 1));
+} else if (arg('--range')) {
+  // Resumable chunk: frames [a, b) -> .build/frames/<piece>/NNNNN.jpg, existing frames skipped.
+  // Each chunk runs in a fresh browser (src/build.py), so a Chrome death costs one chunk at most.
+  const i = process.argv.indexOf('--range'), a = +process.argv[i + 1], b = +process.argv[i + 2];
+  const dir = path.join(root, '.build/frames', piece); fs.mkdirSync(dir, { recursive: true });
+  const t0 = Date.now(); let n = 0;
+  for (let f = a; f < b; f++) {
+    const out = path.join(dir, String(f).padStart(5, '0') + '.jpg');
+    if (fs.existsSync(out)) continue;
+    await page.evaluate(x => window.renderAt(x), f / 30);
+    const buf = await shot();
+    fs.writeFileSync(out + '.tmp', buf); fs.renameSync(out + '.tmp', out); n++;
+  }
+  console.log(`${piece} chunk ${a}-${b}: ${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 } else {
   const frames = Math.ceil(data.audio_duration * 30);
   const out = path.join(root, piece + '.mp4');
