@@ -13,3 +13,9 @@
   (2050/2050 packets bit-identical), A/V diff 0.014 s. 11 scenes (one per turn), Three.js + Blender .glb props.
 - Pass 1 decode/specs/durations: OK. Pass 2 frame-per-scene vs narration: 11/11 match. Pass 3: 0 blank frames,
   10/10 cuts exact on turn frames, layout overflow audit clean (1 overflow found + fixed before final).
+
+### short2 — DONE (commit 2499f8e)
+- short2.mp4: H.264 1080x1920 30 fps yuv420p, 1343 frames, 44.767 s; audio = short2-narration.mp3 stream copy
+  (1867/1867 packets bit-identical), A/V diff 0.006 s. 10 scenes.
+- Pass 1 OK. Pass 2: 10/10 scenes match narration (2 early-looking frames verified correct against word times).
+  Pass 3: 0 blank frames, 9/9 cuts exact, overflow audit clean.
