@@ -19,3 +19,8 @@
   (1867/1867 packets bit-identical), A/V diff 0.006 s. 10 scenes.
 - Pass 1 OK. Pass 2: 10/10 scenes match narration (2 early-looking frames verified correct against word times).
   Pass 3: 0 blank frames, 9/9 cuts exact, overflow audit clean.
+
+### short3 — DONE (commit c4c271b)
+- short3.mp4: H.264 1080x1920 30 fps yuv420p, 1520 frames, 50.667 s; audio = short3-narration.mp3 stream copy
+  (2113/2113 packets bit-identical), A/V diff 0.002 s. 12 scenes.
+- Pass 1 OK. Pass 2: 12/12 scenes match narration. Pass 3: 0 blank frames, 11/11 cuts exact, overflow audit clean.
