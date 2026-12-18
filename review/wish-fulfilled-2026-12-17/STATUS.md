@@ -7,3 +7,9 @@
 
 ## Pieces
 (appended as each piece finishes)
+
+### short1 — DONE (commit 62424d8)
+- short1.mp4: H.264 1080x1920 30 fps yuv420p, 1475 frames, 49.167 s; audio = short1-narration.mp3 stream copy
+  (2050/2050 packets bit-identical), A/V diff 0.014 s. 11 scenes (one per turn), Three.js + Blender .glb props.
+- Pass 1 decode/specs/durations: OK. Pass 2 frame-per-scene vs narration: 11/11 match. Pass 3: 0 blank frames,
+  10/10 cuts exact on turn frames, layout overflow audit clean (1 overflow found + fixed before final).
