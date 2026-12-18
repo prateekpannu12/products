@@ -186,7 +186,7 @@ SCENES.short3 = [
     card: 'The story',
     points: [['A man imagined a conversation', null], ['The world answered it', 'and the world']],
     set: 'snow', props: [{ m: 'fb', x: -1.0, z: .4, s: 1.1, ry: 40 }, { m: 'salesman', x: 1.0, z: -.2, s: 1.1, ry: -40, at: 'and the world' }],
-    bubbles: [{ text: '?', at: 0, x: -1.0, y: 2.9, z: .4, w: 1.4 }, { text: '!', at: 'answered', x: 1.0, y: 2.9, z: -.2, w: 1.4 }],
+    bubbles: [{ text: 'Do you have it?', at: 0, x: -1.0, y: 3.1, z: .4, w: 3.2 }, { text: 'Yes, I have.', at: 'and the world', x: 1.4, y: 2.5, z: -.2, w: 3.0 }],
     moon: true, cam: { el: 20, ty: 1.3 },
   },
   { // 2  In Neville Goddard's book, The Law and the Promise, a student called F.B. wanted a recording that had been out of print since June.
@@ -246,7 +246,7 @@ SCENES.short3 = [
     card: 'In the flesh',
     points: [['The salesman said no', null]],
     set: 'none', props: SHOP(),
-    bubbles: [{ text: 'No.', at: 'said no', x: 1.9, y: 3.2, z: -.3, w: 1.6 }],
+    bubbles: [{ text: 'No.', at: 'said no', x: 1.9, y: 3.3, z: -.3, w: 2.9 }],
     cam: { el: 16, d: 1.05, ty: 1.8 },
   },
   { // 10 But as F.B. turned to leave, he spotted the album itself, sitting on a top shelf.
@@ -268,7 +268,7 @@ SCENES.short3 = [
     card: 'Remember',
     points: [['The result did', null]],
     props: [{ m: 'album', x: 0, z: .3, s: 1.0, ry: -8 }],
-    moon: true, cam: { el: 36, d: .85, ty: .5, push: .1 },
+    moon: true, cam: { el: 36, d: .95, ty: .5, push: .08 },
   },
 ];
 

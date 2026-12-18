@@ -37,3 +37,33 @@ Pipeline (kept from the previous sessions, verified sound on resume Dec 18):
 - Pass 3: 0 blank/flat frames (min mean luma 26.1); all 10 cuts land exactly on ceil(start×30) (peak
   frame-difference = wanted frame for every boundary); overflow audit clean; at phone size the smallest
   on-screen text is the 28 px kicker/eyebrow, focus points are 46 px, headlines 82 px.
+
+## Pre-render previews for short2–4, long1, long2 (done while short1/short2 rendered)
+- long1 (41 scenes) and long2 (49 scenes) had no scenes at all from the dead session; written fresh in
+  `src/web/scenes.js` with the existing prop library + new `keys` prop (Blender, for "the keys already in your
+  pocket"). `node src/cues.mjs` validates every cue against the aligned words: all cues resolve on real word
+  times (no proportional fallbacks), point cues strictly increasing, none in the last 0.3 s of a turn.
+- Layout audit on all pieces: overflow when highlighted (bold) in short2 #4 "Signed before the coffee went cold"
+  → "Signed before coffee went cold"; short4 #4 "…imagining she was already there" → "…as if already there".
+  long1/long2/short3: clean.
+- Preview sheets (one still per scene from the live renderer) reviewed against the turn text:
+  - quiz prop: ribbon covered the "I" of "IMAGINAL ACT" → lettering shifted right, ribbon moved to the card
+    edge (stories.py, re-exported with Blender 4.0.2); quiz scenes' camera pulled back (plinth was cropped).
+  - pen stood upright where the line says "put the pen down" (long1 #31) / "not because ink is magic"
+    (long2 #43) → laid flat (rz 88°).
+  - long1 #33 phone too small to read → larger; long-form camera distance 18.5 → 17 (stage read small).
+  - long2 #29: removed an invented "It rented!" bubble — the narration doesn't say what she said on the call.
+  - short3 #1: "?" / "!" bubbles were unreadably small → real imagined lines "Do you have it?" / "Yes, I have.",
+    second bubble lowered so it never touches the headline; #9 "No." bubble enlarged; #12 camera pulled back
+    (plinth cropped at both edges).
+  - short2, short4: all scenes matched the narration; no changes.
+
+## short2
+- Pre-render: overflow fix (#4, see above); layout audit before render: none.
+- Render: 1343 frames in 585 s, BUILD OK (single pass, no re-render needed).
+- Pass 1: decode clean; h264 1080x1920 30/1 yuv420p, 1343 frames; video 44.767 s / audio 44.761 s, A/V diff
+  0.006 s; audio 1867/1867 packets bit-identical to short2-narration.mp3. OK.
+- Pass 2: 10 frames from the MP4 vs narration — all match. Two looked early and were verified against word
+  times: #5 t=20.13 no November calendar yet → "in November" is spoken at 20.35 (prop enters on that word);
+  #7 t=31.90 highlight still "In the message…" → "it has" starts at 32.11. Both correct.
+- Pass 3: 0 blank frames (min luma 26.6); 9/9 cuts exact on turn frames; overflow audit clean.
