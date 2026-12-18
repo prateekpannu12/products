@@ -67,3 +67,14 @@ Pipeline (kept from the previous sessions, verified sound on resume Dec 18):
   times: #5 t=20.13 no November calendar yet → "in November" is spoken at 20.35 (prop enters on that word);
   #7 t=31.90 highlight still "In the message…" → "it has" starts at 32.11. Both correct.
 - Pass 3: 0 blank frames (min luma 26.6); 9/9 cuts exact on turn frames; overflow audit clean.
+
+## short3
+- Pre-render: preview found tiny "?"/"!" bubbles (#1), small "No." (#9), cropped plinth (#12) → fixed (see
+  previews section); a check still showed the 2nd bubble touching the headline → lowered, re-checked. Audit: none.
+- Render: 1520 frames in 671 s, BUILD OK.
+- Pass 1: decode clean; h264 1080x1920 30/1 yuv420p, 1520 frames; video 50.667 s / audio 50.665 s, A/V diff
+  0.002 s; audio 2113/2113 packets bit-identical to short3-narration.mp3. OK.
+- Pass 2: 12 frames vs narration — all match. Verified against word times where the frame looked early:
+  #1 t=2.70 "Yes, I have." bubble small → its cue word "and" is at 2.64, frame is 0.06 s into the pop-in;
+  #8 t=32.33 shop not yet shown → "that afternoon" at 32.47; #11 t=46.30 highlight on point 1 → "it rarely" at 46.96.
+- Pass 3: 0 blank frames (min luma 26.6); 11/11 cuts exact; overflow audit clean.
